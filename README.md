@@ -58,7 +58,7 @@ All public, no API keys.
 ## Third-party and AI tools
 - Runtime: Relate (`@relate/relate-wasm`, Apache-2.0). No other libraries; the pipeline uses only the Python standard library.
 - Data: FDA.gov pages and openFDA (public, no keys). Not affiliated with FDA.
-- AI: Claude Code (Anthropic) helped write the pipeline, queries and site. _TODO: list any other AI tools used._
+- AI: Claude Code (Anthropic) and Codex (OpenAI) helped write the pipeline, queries and site.
 
 ## License
-_TODO: choose MIT or Apache-2.0._
+MIT. See [LICENSE](LICENSE). Relate itself is Apache-2.0. Recall data comes from FDA.gov and openFDA, which are public domain U.S. government works.
