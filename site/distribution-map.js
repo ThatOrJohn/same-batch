@@ -81,6 +81,7 @@ export function setupDistributionMap({ h, link }) {
     }
     // Put the selected boundary above its neighbors, which share the same outline.
     if (state) chart.append(paths.get(state).path);
+    panel.classList.toggle("no-states", !allStates.size);
     const missing = records.filter(r => !r.entries.some(entry => entry.states.length)).length;
     summary.textContent = allStates.size
       ? `${allStates.size} state${allStates.size === 1 ? "" : "s"} explicitly listed${missing ? ` · ${missing} notice${missing === 1 ? "" : "s"} without mapped states` : ""}`

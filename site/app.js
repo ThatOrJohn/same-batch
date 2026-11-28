@@ -13,7 +13,10 @@ worker.onmessage = ({ data: m }) => {
   if (m.type === "status") return setStatus(m.text);
   if (m.type === "ready") {
     const how = m.mode === "opfs" ? "stored in your browser (OPFS)" : "in memory (another tab holds the stored copy)";
-    setStatus(`${m.nodes.toLocaleString()} nodes ${how} · ${m.loaded ? "loaded" : "reopened"} in ${(m.ms / 1000).toFixed(1)} s`);
+    // Once the graph is up, the engine line belongs with "How it runs", not under the map.
+    document.getElementById("engine-status").textContent =
+      `This visit: ${m.nodes.toLocaleString()} nodes ${how}, ${m.loaded ? "loaded" : "reopened"} in ${(m.ms / 1000).toFixed(1)} s.`;
+    $status.hidden = true;
     console.log(`[same-batch] ready: ${m.mode}, ${m.loaded ? "loaded" : "reopened"}, init ${m.initMs.toFixed(0)} ms, open ${m.openMs.toFixed(0)} ms (${m.attempts} tries), load ${m.loadMs.toFixed(0)} ms, total ${m.ms.toFixed(0)} ms`);
     return readyResolve(m);
   }
@@ -28,6 +31,7 @@ worker.onerror = (e) => setStatus(`Worker error: ${e.message}`, true);
 addEventListener("pagehide", () => worker.terminate());
 
 function setStatus(text, bad = false) {
+  $status.hidden = false;
   $status.textContent = text;
   $status.classList.toggle("bad", bad);
 }
@@ -181,6 +185,7 @@ async function showCascade(id, scroll = false) {
   const out = document.getElementById("reach-out");
   const sel = document.getElementById("cascade-pick");
   sel.value = id;
+  if (scroll) openTool("reach");
   if (scroll) document.getElementById("reach").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   const c = cascades.get(id);
   fill(out, note("Loading…", "muted"));
@@ -332,3 +337,38 @@ document.getElementById("reset").addEventListener("click", () => {
   const sync = await setupStore();
   await Promise.all([connect(), showCascade("rizo-lopez-2024"), showStore(sync()), showRepeat(), cart()]);
 })().catch((e) => setStatus(`Something went wrong: ${e.message}`, true));
+
+// ---- theme: System / Dark / Light, mirrored into <meta name="color-scheme"> ----
+{
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const pick = document.getElementById("theme");
+  pick.value = meta.content;
+  const apply = (value) => {
+    meta.content = value;
+    pick.value = value;
+  };
+  pick.addEventListener("change", () => {
+    apply(pick.value);
+    try { pick.value === "light dark" ? localStorage.removeItem("color-scheme") : localStorage.setItem("color-scheme", pick.value); } catch {}
+  });
+  addEventListener("storage", (e) => { if (e.key === "color-scheme") apply(e.newValue ?? "light dark"); });
+}
+
+// ---- tools accordion: a link to #cart (etc.) opens that tool ----------------
+function openTool(id) {
+  const el = id && document.getElementById(id);
+  if (el instanceof HTMLDetailsElement) el.open = true;
+}
+// An open tool puts its id in the address bar, so the link can be shared.
+document.addEventListener("toggle", (e) => {
+  if (!e.target.matches?.("details.tool")) return;
+  const id = e.target.id, here = location.hash === `#${id}`;
+  if (e.target.open && !here) history.replaceState(null, "", `#${id}`);
+  else if (!e.target.open && here) history.replaceState(null, "", location.pathname + location.search);
+}, { capture: true });
+document.addEventListener("click", (e) => {
+  const a = e.target.closest?.('a[href^="#"]');
+  if (a) openTool(decodeURIComponent(a.hash.slice(1)));
+});
+addEventListener("hashchange", () => openTool(decodeURIComponent(location.hash.slice(1))));
+openTool(decodeURIComponent(location.hash.slice(1)));

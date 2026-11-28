@@ -28,6 +28,9 @@
   }
 
   color-scheme: light dark;
+  /* The theme picker writes the <meta>; map it back so CSS follows the override. */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+  &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
   accent-color: var(--accent);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.5;
@@ -229,18 +232,73 @@ button.map-back { background: none; color: #ffca81; border: 0; min-height: 2rem;
 .distribution-controls label { font-size: .8rem; }
 .distribution-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: .75rem 1.5rem; margin-top: .85rem; }
 #distribution-plot { width: 100%; display: block; }
-#distribution-plot path { fill: #dedfd4; stroke: #fffdf5; stroke-width: .75; cursor: pointer; }
-#distribution-plot path.reported { fill: #28775f; }
-#distribution-plot path:hover, #distribution-plot path.chosen { stroke: #9b491d; stroke-width: 2; }
+#distribution-plot path { fill: light-dark(#dedfd4, #353a3f); stroke: var(--card); stroke-width: .75; cursor: pointer; }
+#distribution-plot path.reported { fill: light-dark(#28775f, #3f9d7f); }
+#distribution-plot path:hover, #distribution-plot path.chosen { stroke: light-dark(#9b491d, #ffca81); stroke-width: 2; }
 #distribution-summary { margin: 0; font-weight: 650; }
 #distribution-matches { max-height: 19rem; overflow-y: auto; }
 .distribution-notice { padding: .55rem 0; border-bottom: 1px solid var(--line); }
 .distribution-notice p, .distribution-legend { margin: .2rem 0; font-size: .85rem; }
-.distribution-legend span { display: inline-block; width: .7rem; height: .7rem; background: #28775f; border-radius: .15rem; }
+.distribution-legend span { display: inline-block; width: .7rem; height: .7rem; background: light-dark(#28775f, #3f9d7f); border-radius: .15rem; }
 .distribution > p:last-child { margin-bottom: 0; }
 @media (width < 48rem) {
   .distribution-body { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   #map-viewport:has(.cascade-plot) { max-height: 26rem; }
+}
+
+/* No explicit state list: dim the map and say so on top of it. */
+.distribution-figure { position: relative; }
+.distribution-empty { display: none; }
+.distribution.no-states #distribution-plot { opacity: .3; filter: grayscale(1); }
+.distribution.no-states .distribution-legend { visibility: hidden; }
+.distribution.no-states .distribution-empty {
+  display: grid; gap: .35rem; position: absolute; inset: 50% auto auto 50%; translate: -50% -60%;
+  inline-size: min(22rem, 90%); padding: 1rem 1.2rem; text-align: center;
+  background: var(--card); border: 1.5px dashed var(--sus); border-radius: .8rem;
+  box-shadow: 0 .5rem 1.5rem #0003;
+}
+.distribution-empty strong { font-size: 1.05rem; color: var(--sus); }
+.distribution-empty span { font-size: .87rem; color: var(--muted); }
+.distribution.no-states #distribution-summary { color: var(--sus); }
+
+/* Theme picker in the masthead */
+.theme-pick { display: flex; align-items: center; gap: .4rem; flex: none; font-size: .8rem; font-weight: 500; color: var(--muted); }
+.theme-pick select { min-block-size: 2rem; padding: .2rem .45rem; font-size: .8rem; }
+@media (width < 48rem) {
+  /* Keep the masthead on one line: the select still carries the label for assistive tech. */
+  .theme-word { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .mast-row { flex-wrap: nowrap; }
+  .mast-row nav { flex-wrap: nowrap; gap: .75rem; }
+  .theme-pick select { padding-inline: .3rem; }
+}
+@media (width < 26rem) { .mast-row { flex-wrap: wrap; } .mast-row nav { gap: .55rem; } }
+
+/* Tools accordion */
+.tools > .hint { margin-top: 0; }
+details.tool { border: 1px solid var(--line); border-radius: .75rem; background: var(--card); margin-block: .5rem; scroll-margin-top: 4rem; }
+details.tool[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+details.tool > summary {
+  list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .8rem;
+  padding: .85rem 1rem; border-radius: .75rem;
+  &::-webkit-details-marker { display: none; }
+  &::before {
+    content: ""; align-self: center; inline-size: .55rem; block-size: .55rem; flex: none;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    rotate: -45deg; margin-inline-end: .2rem;
+  }
+  &:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+details.tool[open] > summary::before { rotate: 45deg; }
+.tool-name { font-weight: 700; font-size: 1.05rem; }
+.tool-desc { color: var(--muted); font-size: .88rem; }
+.tool-body { padding: 0 1rem 1rem; }
+.tool-body > .hint:first-child { margin-top: 0; }
+details.tool::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+details.tool:not([open])::details-content { block-size: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  details.tool > summary::before { transition: rotate .2s; }
+  details.tool::details-content { transition: block-size .25s ease-in-out, content-visibility .25s allow-discrete; }
 }
