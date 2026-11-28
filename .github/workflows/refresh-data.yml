@@ -1,14 +1,17 @@
-# Weekly: re-fetch FDA major-recall pages and openFDA enforcement records, rebuild the
+# Every 6 hours (ish): re-fetch FDA major-recall pages and openFDA enforcement records, rebuild the
 # Relate store, run the query checks, and commit any data change. The commits are the changelog.
+# Scheduled runs are best-effort (GitHub may delay or drop them, especially at the top of the hour),
+# so we run often at off-peak minutes; a run that finds no change commits nothing but still redeploys the site so its "last checked" time is current.
 name: refresh-data
 
 on:
   schedule:
-    - cron: "17 14 * * 1"   # Mondays 14:17 UTC
+    - cron: "23 1,7,13,19 * * *"   # about every 6 hours, off the top of the hour
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write   # to dispatch the pages deploy after a data commit
 
 concurrency:
   group: refresh-data
@@ -38,11 +41,17 @@ jobs:
 
       - name: Commit changed data
         run: |
-          git add data/last-sync.txt data/fda/cascades.json data/fda/package_tables.json data/openfda/enforcement.json data/seed_diff.txt pipeline/load_params.json
+          # last-sync.txt changes every run, so it only counts when real data changed.
+          git add data/fda/cascades.json data/fda/package_tables.json data/openfda/enforcement.json data/seed_diff.txt pipeline/load_params.json
           if git diff --cached --quiet; then
             echo "No data changes."
-            exit 0
+            git checkout -- data/last-sync.txt
+          else
+            git add data/last-sync.txt
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "data: FDA + openFDA refresh $(date -u +%F)" -m "$(git diff --cached --stat)"
+            git push
           fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "data: weekly FDA + openFDA refresh $(date -u +%F)" -m "$(git diff --cached --stat)"
-          git push
+          gh workflow run pages.yml --ref main -f checked="$(date -u +%FT%TZ)"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -12,12 +12,30 @@ python3 -I - <<'PYBUILD'
 from datetime import datetime
 from pathlib import Path
 
-stamp = Path("data/last-sync.txt").read_text().strip()
-fmt = "%Y-%m-%d" if len(stamp) == 10 else "%Y-%m-%dT%H:%M:%SZ"
-synced = datetime.strptime(stamp, fmt)
-label = synced.strftime("%b %d, %Y" if len(stamp) == 10 else "%b %d, %Y at %H:%M UTC")
+import json, os
+from html import escape
+
+def stamp_html(stamp):
+    fmt = "%Y-%m-%d" if len(stamp) == 10 else "%Y-%m-%dT%H:%M:%SZ"
+    when = datetime.strptime(stamp, fmt)
+    label = when.strftime("%b %d, %Y" if len(stamp) == 10 else "%b %d, %Y at %H:%M UTC")
+    return f'<time datetime="{stamp}">{label}</time>'
+
+# Checked: the refresh workflow passes the time of its last successful check (CHECKED_AT);
+# otherwise fall back to the last data change recorded in data/last-sync.txt.
+checked = os.environ.get("CHECKED_AT") or Path("data/last-sync.txt").read_text().strip()
+
+# Most recent recall: the latest company announcement among the FDA cascade rows.
+rows = [(r["announced"], r.get("company") or "", c["id"], r.get("notice_url") or c["source"])
+        for c in json.load(open("data/fda/cascades.json"))["cascades"]
+        for r in c["rows"] if r.get("announced")]
+day, company, cid, url = max(rows)
+recent = (f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(company)}</a> · '
+          + stamp_html(day)) if company else stamp_html(day)
+
 html = Path("site/index.html").read_text()
-Path("_site/index.html").write_text(html.replace("<!--sync-time-->", f'<time datetime="{stamp}">{label}</time>'))
+html = html.replace("<!--checked-time-->", stamp_html(checked)).replace("<!--latest-recall-->", recent)
+Path("_site/index.html").write_text(html)
 PYBUILD
 cp data/fda/distribution.json "$OUT/data/"
 node site/build-state-map.mjs "$OUT/data/us-states.json"

@@ -46,7 +46,7 @@ pipeline/build.sh --offline   # same, from the cached pages and committed openFD
 
 - `pipeline/`: standard-library Python. It fetches the 17 FDA Major Product Recall pages and openFDA enforcement records, parses them into `data/` (committed; the git history is the changelog), and builds `pipeline/load_params.json`. `load.cypher` loads it into Relate with `UNWIND $seed…`; `queries.cypher` holds the six demo queries.
 - `site/`: plain HTML/CSS/ES modules, no framework. Relate WASM runs in a dedicated worker (`db-worker.js`), keeps the graph in OPFS, and runs the same `queries.cypher` the CLI checks.
-- `.github/workflows/`: `refresh-data.yml` (weekly fetch → build → query checks → commit data changes) and `pages.yml` (build and deploy the site).
+- `.github/workflows/`: `refresh-data.yml` (fetch about every 6 hours → build → query checks → commit data changes) and `pages.yml` (build and deploy the site).
 - Link rules: an edge is `documented` only when a public source states it; anything inferred is `suspected` and carries its basis. See `docs/feasibility.md`.
 
 ## Package evidence
@@ -71,7 +71,7 @@ All public, no API keys.
 - **Shortest path selectors**: `ANY SHORTEST (a)-[:COVERS|PART_OF|SAME_AS]-+(b)` connects two products through their cascade.
 - **Full-text search**: `SEARCH p IN (FULLTEXT INDEX … FOR $q) SCORE AS score` over product names and enforcement UPC/lot text.
 - **Subquery expressions**: `COLLECT { }`, `COUNT { }`, `EXISTS { }`; map projections; uniqueness constraints with `IF NOT EXISTS`.
-- **CLI in CI**: the weekly Action builds the store with the `relate` CLI and fails if a query breaks.
+- **CLI in CI**: the scheduled Action builds the store with the `relate` CLI and fails if a query breaks.
 
 ## Third-party and AI tools
 

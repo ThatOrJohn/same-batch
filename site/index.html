@@ -25,6 +25,7 @@
       </label>
     </nav>
   </div>
+  <p class="wrap freshness">Data last checked <!--checked-time--> <span aria-hidden="true">·</span> Most recent recall in the data: <!--latest-recall--></p>
 </header>
 
 <main class="wrap">
@@ -32,7 +33,6 @@
     <div class="map-heading">
       <div><h1 id="map-h">Explore FDA major product recalls</h1>
         <p>When one supplier's ingredient is recalled and other companies used it, FDA lists the follow-on recalls together as a <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls" target="_blank" rel="noopener">Major Product Recall</a><sup><a href="#fn-major" id="fn-major-ref" aria-describedby="fn-major-label">*</a></sup>. Choose one to see which companies and products it reached.</p>
-        <p class="sync-note">Last data sync · <!--sync-time--></p>
       </div>
       <div class="item-picker" id="item-picker">
         <button id="map-item" type="button" aria-controls="item-panel" aria-expanded="false" disabled>
@@ -168,7 +168,7 @@
         <ul>
           <li><a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls" target="_blank" rel="noopener">FDA Major Product Recalls</a>: 17 pages, each listing the downstream recalls tied to one source. Every row links to the company's own notice.</li>
           <li><a href="https://open.fda.gov/apis/food/enforcement/" target="_blank" rel="noopener">openFDA food enforcement reports</a>, with UPCs, lot codes and use-by dates.</li>
-          <li>Refreshed weekly by a GitHub Action. Each data change is a commit, so the repository history is the changelog.</li>
+          <li>Checked about every six hours by a GitHub Action. Each data change is a commit, so the repository history is the changelog.</li>
         </ul>
       </div>
       <div>
