@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark"; } catch {}</script>
-<title>FDA Food Recall Explorer · Same Batch</title>
-<meta name="description" content="Trace how one recalled ingredient reached products sold under different brands and stores. FDA recall data in a graph that runs in your browser.">
+<title>FDA Major Product Recalls Explorer · Same Batch</title>
+<meta name="description" content="Trace how one recalled ingredient reached products sold under different brands and stores, from FDA's Major Product Recalls tables, in a graph that runs in your browser.">
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.js"></script>
 </head>
@@ -30,8 +30,8 @@
 <main class="wrap">
   <section id="map" aria-labelledby="map-h">
     <div class="map-heading">
-      <div><h1 id="map-h">Explore FDA food recalls</h1>
-        <p>Choose a recall cascade to see which companies and products were linked to it.</p>
+      <div><h1 id="map-h">Explore FDA major product recalls</h1>
+        <p>When one supplier's ingredient is recalled and other companies used it, FDA lists the follow-on recalls together as a <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls" target="_blank" rel="noopener">Major Product Recall</a><sup><a href="#fn-major" id="fn-major-ref" aria-describedby="fn-major-label">*</a></sup>. Choose one to see which companies and products it reached.</p>
         <p class="sync-note">Last data sync · <!--sync-time--></p>
       </div>
       <div class="item-picker" id="item-picker">
@@ -191,6 +191,7 @@
         <p><button type="button" id="reset" class="quiet">Reload the graph from scratch</button></p>
       </div>
     </div>
+    <p id="fn-major" class="footnote small"><strong id="fn-major-label">* Major Product Recalls vs. other food recalls.</strong> Most food and beverage recalls are one company recalling its own product. FDA posts each of those as a separate company announcement on its <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts" target="_blank" rel="noopener">Recalls, Market Withdrawals &amp; Safety Alerts</a> list. A few recalls spread further: a supplier's ingredient (onions, cheese, eggs, milk powder) was used or repackaged by many other firms, and each of them issued its own recall. For those, FDA keeps a Major Product Recalls page with a table of the follow-on recalls. This site covers only those pages, so it is not a complete list of food recalls. <a href="#fn-major-ref" aria-label="Back to the introduction">↩</a></p>
   </section>
 </main>
 
