@@ -1,0 +1,33 @@
+# Plan (deadline Thu Dec 11, 6:00 PM PST = 8:00 PM Central)
+
+Order matters: prove the data and Relate before building UI.
+
+## Sat 11/28 – Sun 11/29 · Prove Relate works
+- [ ] Load `poc/seed.json` into `./graph.rl` with the CLI; verify counts.
+- [ ] Make the five queries in `poc/queries.cypher` run; record dialect fixes.
+- [ ] Browser spike: Relate WASM in a dedicated worker, OPFS store, load seed via `UNWIND $rows`, run Q1. **Test Safari and Chrome.**
+
+## Mon 11/30 – Wed 12/2 · Real data pipeline
+- [ ] HTML parser for all 17 FDA major-recall pages; diff against `poc/seed.json`.
+- [ ] Pull linked notices/PDFs for package details (size, UPC, use-by, date location) where they exist.
+- [ ] openFDA food enforcement weekly pull; link records to cascades where a source supports it.
+- [ ] GitHub Action: fetch → build store → commit diffable export (the changelog).
+
+## Thu 12/3 – Sat 12/5 · Site
+- [ ] Connection view: pick two products → path to shared supplier.
+- [ ] Reach view: cascade tree, each link opens its source notice.
+- [ ] Store view + date slider (announcement vs FDA posting).
+- [ ] "Who keeps showing up?" across cascades.
+- [ ] Product search with package-check details.
+
+## Sun 12/6 – Mon 12/7 · Extras (cut first if behind)
+- [ ] Changelog page from export diffs.
+- [ ] `relate serve --mcp` read-only, documented for agents.
+- [ ] CI: in-memory fixture graph, query assertions.
+- [ ] Optional push to Neo4j Aura.
+
+## Tue 12/8 – Thu 12/11 · Ship
+- [ ] README: setup, Relate features used, third-party + AI disclosure, license.
+- [ ] Repo topics `relate`, `relate-neo4j-hackathon`; public.
+- [ ] ≤2-minute video; screenshots.
+- [ ] Submit by Wed 12/10 if at all possible; Thu is buffer.
