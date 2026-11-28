@@ -19,10 +19,12 @@ export function renderCascadeGraph(plot, nodes, compact, onSelect) {
   let nextBranch = compact ? 84 : 39;
   let branchTop, productIndex;
   for (const node of nodes.slice(1)) {
+    if (node.hidden) continue;
     if (node.kind === "recall") {
       branchTop = nextBranch;
       productIndex = 0;
-      const rows = Math.max(1, Math.ceil(node.productCount / productColumns.length));
+      const shown = node.collapsed ? 0 : node.productCount;
+      const rows = Math.max(1, Math.ceil(shown / productColumns.length));
       node.x = companyX;
       node.y = branchTop + (rows - 1) * rowHeight / 2;
       nextBranch += rows * rowHeight;
@@ -50,7 +52,7 @@ export function renderCascadeGraph(plot, nodes, compact, onSelect) {
   }
 
   function updateLine(node) {
-    if (node.parent === null) return;
+    if (!node.line) return;
     const parent = nodes[node.parent];
     const x1 = parent.x + center, x2 = node.x + center;
     const y1 = parent.y + symbolY, y2 = node.y + symbolY;
@@ -95,6 +97,7 @@ export function renderCascadeGraph(plot, nodes, compact, onSelect) {
   }
 
   nodes.forEach((node, index) => {
+    if (node.hidden) return;
     if (node.parent !== null) {
       const relationship = node.kind === "recall" ? "cascade-notice" : "notice-product";
       node.line = svg("path", { class: `map-edge ${relationship}` });
@@ -117,14 +120,20 @@ export function renderCascadeGraph(plot, nodes, compact, onSelect) {
       if (node.kind === "origin") mark.append(svg("circle", { r: 3, class: "origin-center" }));
     }
     group.append(svg("title", {}, `${role} · ${node.title}`),
-      svg("circle", { cx: center, cy: symbolY, r: 17, class: "node-hit" }), mark);
+      svg("circle", { cx: center, cy: symbolY, r: compact ? 22 : 17, class: "node-hit" }), mark);
     marks.append(group);
     drawLabel(node, group);
+    if (compact && node.kind === "recall" && node.productCount) {
+      // Small screens fold each notice's products; the badge is the toggle.
+      group.append(svg("text", { class: "cascade-fold", x: center + 17, y: symbolY + 4, "aria-hidden": "true" },
+        `${node.collapsed ? "▸" : "▾"} ${node.productCount} product${node.productCount === 1 ? "" : "s"}`));
+    }
 
     const graphPoint = event => new DOMPoint(event.clientX, event.clientY).matrixTransform(plot.getScreenCTM().inverse());
     let drag, suppressClick = false;
     group.addEventListener("pointerdown", event => {
-      if (!event.isPrimary || event.button !== 0) return;
+      // Touch scrolls the page; only a mouse or pen rearranges nodes.
+      if (!event.isPrimary || event.button !== 0 || event.pointerType === "touch") return;
       suppressClick = false;
       const start = graphPoint(event);
       drag = { id: event.pointerId, start, x: node.x, y: node.y, moved: false };

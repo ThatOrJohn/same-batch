@@ -40,7 +40,12 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
   const details = document.getElementById("map-details");
   const counts = document.getElementById("map-counts");
   const back = document.getElementById("map-back");
-  const compact = matchMedia("(max-width: 600px)");
+  // Layout follows the plot's own width, not the window: the inspector column
+  // takes space from the plot on mid-size screens.
+  let compact = false;
+  const canDrag = matchMedia("(hover: hover) and (pointer: fine)");
+  const peek = document.getElementById("map-peek");
+  const expanded = new Set();
   const dragHint = document.getElementById("map-drag-hint");
   const viewport = document.getElementById("map-viewport");
   const renderDistribution = setupDistributionMap({ h, link });
@@ -146,6 +151,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
       const result = await query(cascadeQuery, { id });
       if (request !== version) return;
       cascadeRows = result;
+      expanded.clear();
       draw();
     } catch (e) { if (request === version) reset(e.message); }
   }
@@ -155,6 +161,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
     viewport.scrollTop = 0;
     plot.classList.remove("cascade-plot");
     dragHint.hidden = true;
+    peek.hidden = true;
     renderDistribution();
     details.replaceChildren();
     picker.disabled = true;
@@ -168,9 +175,10 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
   function draw() {
     if (currentCascade ? !cascadeRows : !item) return;
     back.hidden = !currentCascade || !item;
-    dragHint.hidden = !currentCascade;
+    dragHint.hidden = !currentCascade || !canDrag.matches;
     plot.classList.toggle("cascade-plot", Boolean(currentCascade));
-    const W = compact.matches ? 390 : 660, H = compact.matches ? 330 : 370;
+    plot.classList.toggle("compact", compact);
+    const W = compact ? 360 : 660, H = compact ? 460 : 370;
     const nodes = [];
     function add(kind, title, parent, angle, radius, info, opts = {}) {
       const x = W / 2 + (W / 2 - 31) * radius * Math.cos(angle);
@@ -242,13 +250,15 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
           summary(date(r.announced)), link(r.source, "Company notice ↗"),
           ...r.products.map(p => button("Trace " + p.name + " →", () => loadItem(p.product, c.id)))
         ], { notice: r, productCount: r.products.length });
+        const open = !compact || expanded.has(r.recall) || featuredNotice(r);
+        nodes[rec].collapsed = !open;
         for (const p of r.products) {
           add("product", p.name, rec, 0, 0, () => [
             summary(r.firm, " · ", date(r.announced)), link(r.source, "Company notice ↗"),
             p.product === currentItem
               ? button("Inspect item connections →", showItem)
               : button("Trace this product →", () => loadItem(p.product, c.id))
-          ], { featured: p.product === currentItem, notice: r });
+          ], { featured: p.product === currentItem, notice: r, hidden: !open });
         }
       }
     }
@@ -257,7 +267,17 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
     plot.setAttribute("aria-label", `${counts.textContent} for ${graphName}. Explore the nodes with Inspect a connection.`);
     const labels = svg("g", { class: "map-labels" });
     if (currentCascade) {
-      renderCascadeGraph(plot, nodes, compact.matches, inspect);
+      renderCascadeGraph(plot, nodes, compact, index => {
+        const n = nodes[index];
+        const id = n.notice?.recall;
+        // A notice holding the traced item is neither collapsed nor in the set: it stays open.
+        if (compact && n.kind === "recall" && (n.collapsed || expanded.has(id))) {
+          if (n.collapsed) expanded.add(id); else expanded.delete(id);
+          selected = index;
+          return draw();
+        }
+        inspect(index);
+      });
     } else {
       const lines = svg("g", {}), dots = svg("g", {});
       plot.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -270,7 +290,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
         }
         n.group = svg("g", { class: `map-mark ${n.kind}` });
         const size = i === 0 ? 13 : 6;
-        n.group.append(svg("title", {}, n.kind + " · " + n.title), svg("circle", { cx: n.x, cy: n.y, r: size + 5, class: "hit" }),
+        n.group.append(svg("title", {}, n.kind + " · " + n.title), svg("circle", { cx: n.x, cy: n.y, r: compact ? 22 : size + 5, class: "hit" }),
           svg("circle", { cx: n.x, cy: n.y, r: size, class: "dot" }));
         n.group.addEventListener("click", () => inspect(i));
         dots.append(n.group);
@@ -283,6 +303,12 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
       selected = index;
       picker.value = String(index);
       const n = nodes[index];
+      if (n.hidden) {
+        // Chosen from the selector while folded away: open its notice first.
+        expanded.add(nodes[n.parent].notice.recall);
+        selected = index;
+        return draw();
+      }
       const lit = new Set([0]);
       const tips = index ? [n] : nodes.filter(m => m.featured || (!currentCascade && m.kind === "supplier"));
       if (currentCascade && n.kind === "recall") tips.push(...nodes.filter(m => m.parent === index));
@@ -290,8 +316,8 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
         for (let i = nodes.indexOf(tip); i !== null; i = nodes[i].parent) lit.add(i);
       }
       nodes.forEach((m, i) => {
-        m.group.classList.toggle("lit", lit.has(i));
-        m.group.classList.toggle("active", i === index);
+        m.group?.classList.toggle("lit", lit.has(i));
+        m.group?.classList.toggle("active", i === index);
         m.line?.classList.toggle("lit", lit.has(i));
       });
       if (!currentCascade) {
@@ -302,7 +328,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
         const priority = [index, ...lit, ...nodes.keys()];
         for (const i of new Set(priority)) {
           if (!lit.has(i) && nodes.length > 11) continue;
-          const m = nodes[i], limit = compact.matches ? 23 : 33;
+          const m = nodes[i], limit = compact ? 23 : 33;
           const title = m.title.length > limit ? m.title.slice(0, limit - 1) + "…" : m.title;
           const role = i === 0 ? "selected item" : m.suspected ? "suspected match" : m.kind;
           const text = svg("text", {});
@@ -330,7 +356,11 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
         ? `${n.notice.firm || n.notice.title || "Company notice"} · Notice-level distribution`
         : currentCascade ? `${cascades.get(currentCascade).label} · All linked notices` : item.name;
       renderDistribution(distributionScope, n.notice ? [n.notice] : distributionRows);
-      details.replaceChildren(h("small", { class: "map-kind" }, index ? n.kind : currentCascade ? "Recall cascade" : "Selected item"),
+      const kind = index ? n.kind : currentCascade ? "Recall cascade" : "Selected item";
+      peek.querySelector(".map-kind").textContent = kind;
+      peek.querySelector("strong").textContent = n.title;
+      peek.hidden = false;
+      details.replaceChildren(h("small", { class: "map-kind" }, kind),
         h("h2", {}, n.title), ...n.info().filter(v => v != null));
       if (distributionRows.length) details.append(h("a", {
         href: "#distribution", class: "map-distribution-link"
@@ -347,7 +377,15 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
     draw();
   }
   back.addEventListener("click", showItem);
-  compact.addEventListener("change", draw);
+  const resized = () => {
+    const next = viewport.offsetWidth < 560;
+    if (next !== compact) { compact = next; draw(); }
+  };
+  compact = viewport.offsetWidth < 560;
+  new ResizeObserver(resized).observe(viewport);
+  canDrag.addEventListener("change", draw);
+  peek.querySelector("button").addEventListener("click", () =>
+    details.closest(".atlas-inspector").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   if (ordered.length) await chooseCascade(ordered[0].id);
   else {
     document.getElementById("item-name").textContent = "No recalls available";

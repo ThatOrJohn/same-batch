@@ -77,7 +77,7 @@ button.item-result:hover { background: var(--bg); }
 .map-heading select, .atlas-inspector select { min-width: 0; width: 100%; }
 
 .atlas { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(15rem, 1fr); border-radius: 1rem;
-  overflow: hidden; background: #0b2727; color: #f0f5e9; border: 1px solid #183d39; color-scheme: dark; }
+  overflow: clip; background: #0b2727; color: #f0f5e9; border: 1px solid #183d39; color-scheme: dark; }
 .atlas-plot { position: relative; align-self: stretch; display: grid; align-content: center; min-width: 0; padding: 2.2rem 0;
   background: radial-gradient(ellipse at center, #1f4c452e, transparent 68%),
               radial-gradient(circle, #658b732f 1px, transparent 1.3px); background-size: auto, 18px 18px; }
@@ -102,7 +102,8 @@ button.trace-result { padding: .25rem 0; color: var(--accent); background: trans
 .map-mark.match .dot { fill: #d5abdf; }
 .map-edge.suspected { stroke-dasharray: 3 5; }
 .map-mark.product .dot, .map-mark.package .dot { fill: #c7d8c8; }
-.map-mark.lit .dot, .map-mark:hover .dot { stroke: #ffc177; stroke-width: 2.2; }
+.map-mark.lit .dot { stroke: #ffc177; stroke-width: 2.2; }
+@media (hover: hover) { .map-mark:hover .dot { stroke: #ffc177; stroke-width: 2.2; } }
 .map-labels { pointer-events: none; fill: #f0f5e9; font: 600 12px system-ui, sans-serif;
   stroke: #0b2727; stroke-width: 4; paint-order: stroke; stroke-linejoin: round; }
 .atlas-inspector { padding: 1.25rem 1.4rem; background: #123632; border-left: 1px solid #385650; min-width: 0; }
@@ -202,7 +203,10 @@ ul.plain { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0
 button.map-back { background: none; color: #ffca81; border: 0; min-height: 2rem; padding: .25rem; margin-left: auto; }
 #map-viewport:has(.cascade-plot) { max-height: 35rem; overflow: auto; }
 #map-plot.cascade-plot { height: auto; max-height: none; overflow: hidden; }
-.cascade-node { cursor: grab; touch-action: none; }
+.cascade-node { cursor: grab; -webkit-tap-highlight-color: transparent; }
+@media not ((hover: hover) and (pointer: fine)) { .cascade-node { cursor: pointer; } }
+.map-mark { -webkit-tap-highlight-color: transparent; }
+.cascade-fold { fill: #accfc0; font: 11px ui-monospace, monospace; paint-order: stroke; stroke: #0b2727; stroke-width: 3px; }
 .cascade-node.dragging { cursor: grabbing; }
 .cascade-node .node-hit { fill: transparent; }
 .node-symbol { stroke: #0b2727; stroke-width: 1.5; stroke-linejoin: round; }
@@ -213,7 +217,8 @@ button.map-back { background: none; color: #ffca81; border: 0; min-height: 2rem;
 .cascade-node .selection-ring, .cascade-node .featured-ring { fill: none; stroke-width: 1.5; }
 .cascade-node .selection-ring { stroke: transparent; }
 .cascade-node .featured-ring { stroke: #ffc177; }
-.cascade-node.active .selection-ring, .cascade-node:hover .selection-ring { stroke: #f2f7ee; }
+.cascade-node.active .selection-ring { stroke: #f2f7ee; }
+@media (hover: hover) { .cascade-node:hover .selection-ring { stroke: #f2f7ee; } }
 .cascade-headings { fill: #accfc0; font: 11px ui-monospace, monospace; pointer-events: none; }
 .cascade-label { fill: #f0f5e9; font: 650 13px system-ui, sans-serif; paint-order: stroke;
   stroke: #0b2727; stroke-width: 3px; stroke-linejoin: round; }
@@ -244,8 +249,23 @@ button.map-back { background: none; color: #ffca81; border: 0; min-height: 2rem;
 @media (width < 48rem) {
   .distribution-body { grid-template-columns: 1fr; }
 }
-@media (max-width: 600px) {
-  #map-viewport:has(.cascade-plot) { max-height: 26rem; }
+/* Compact plot (set from the plot's width): no inner scroll box, the page scrolls. */
+#map-viewport:has(.cascade-plot.compact) { max-height: none; overflow: visible; }
+#map-plot.compact { max-height: min(40rem, 75svh); }
+#map-plot.compact.cascade-plot { max-height: none; }
+
+/* Selection strip: on one-column layouts the inspector sits below the graph. */
+.map-peek { display: none; }
+@media (width < 48rem) {
+  .atlas-plot { padding-bottom: 0; }
+  .map-tools { position: static; padding: .3rem 1rem 0; }
+  .map-peek:not([hidden]) { display: flex; position: sticky; bottom: 0; z-index: 2; align-items: center; gap: .75rem;
+    margin-top: .5rem; padding: .6rem 1rem max(.6rem, env(safe-area-inset-bottom));
+    background: #123632f2; border-top: 1px solid #385650; }
+  .map-peek div { display: grid; min-width: 0; flex: 1; }
+  .map-peek .map-kind { margin: 0; }
+  .map-peek strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; }
+  .map-peek button { flex: none; min-height: 2.5rem; color: #ffca81; background: none; border: 1px solid #53726a; border-radius: .5rem; padding: .3rem .8rem; }
 }
 
 /* No explicit state list: dim the map and say so on top of it. */
