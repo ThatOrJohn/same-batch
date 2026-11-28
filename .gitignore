@@ -5,7 +5,8 @@ node_modules/
 .env
 .env.*
 
-# local Relate stores
+# Local Relate stores, with one snapshot for hackathon reviewers.
 *.rl
+!/data/same-batch.rl
 data/cache/
 _site/

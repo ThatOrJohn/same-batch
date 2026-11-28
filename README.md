@@ -1,18 +1,69 @@
 # Same Batch
 
-> Pick a recalled grocery item. Follow its package, brand and supplier to the other products in its recall.
+Trace a recalled grocery item from its package code to the supplier and other products in the same recall cascade.
 
-Same Batch traces food recalls through their supply chain: one recalled ingredient, the processors who used it, the brands and stores it reached, and what to check on the package. It runs entirely in your browser on [Relate](https://relatedb.ai), an embedded graph database.
+[Live demo](https://thatorjohn.github.io/same-batch/) · [Relate by Neo4j Hackathon](https://relate.devpost.com/)
 
-**Status:** early build for the Relate by Neo4j hackathon (Nov 11 – Dec 11, 2026).
+## Use case
 
-## Try it
+One recalled ingredient can appear in products from several processors, sold under different brands and listed in separate FDA notices. Same Batch helps shoppers check the identifiers on a package and see which other products and retailers the same recall reached. For example, the code `62969` appears in two Marketside cucumber notices with different suppliers, date codes, and distribution limits.
 
-https://thatorjohn.github.io/same-batch/
+## How it uses Relate
 
-Works in current Chrome and Safari. The first visit loads ~1 MB of recall data into a graph stored in your browser (OPFS); later visits reopen it.
+- **Mode** — Single file (`.rl`) for the repo snapshot and CLI. The web app runs Relate WebAssembly in a dedicated worker, using the browser’s Origin Private File System (OPFS) with an in-memory fallback.
+- **Why this mode** — A single file gives judges a portable graph they can query with the CLI as soon as they clone the repo. OPFS lets the static site run Cypher without a database server and lets returning visitors reopen the graph without reloading the data.
+- **What the graph models** — Supplier firms are linked to recall cascades. Recall notices link each cascade to the processors, products, and brands it reached. Package entries tie UPCs, lot codes, and date codes to specific products and notices. Store brands connect to retailers, and openFDA enforcement records extend the graph with documented or suspected links. Relate traverses these relationships to find paths between products and trace an individual package back to its recall and supplier.
 
-The header shows the last successful online data refresh in UTC. The original snapshot records only its date. Offline rebuilds preserve the recorded sync time.
+## Setup and run
+
+Go to **Check your cart** and search `62969` to see the two Marketside cucumber recalls. Select **Trace the recall** on either result to follow it back to its supplier. [Open the live demo in Chrome or Safari](https://thatorjohn.github.io/same-batch/)
+
+### Query the graph with the CLI
+
+Use Git, Bash, and the [Relate CLI](https://relatedb.ai/docs/get-started/install/). The snapshot was built with Relate 1.4.0. No API keys are required. On macOS or Linux, run:
+
+```sh
+curl -sSfL https://relatedb.ai/install.sh | bash
+export PATH="$HOME/.local/bin:$PATH"
+relate --version
+
+git clone https://github.com/ThatOrJohn/same-batch.git
+cd same-batch
+relate query --database data/same-batch.rl --read-only --mode table \
+  --param 'code="62969"' \
+  'MATCH (pkg:Package {code_key: $code})<-[:LISTS_PACKAGE]-(r:Recall)-[:PART_OF]->(:Cascade)-[:ROOTED_AT]->(f:Firm)
+   RETURN pkg.item AS package, r.announced AS announced, f.name AS supplier
+   ORDER BY announced'
+```
+
+The query returns two rows for Marketside Fresh Cut Cucumber Slices, linked to Agrotato (December 2024) and Bedner Growers (May 2025).
+
+### Run the site locally
+
+Use Bash, Python 3, and Node.js 18+ with npm. From the repository root, run:
+
+```sh
+(cd site && npm ci)
+site/build.sh
+python3 -m http.server 8765 --bind 127.0.0.1 -d _site
+```
+
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) and try the same search. The build uses the committed data and the browser loads about 1 MB of graph input on the first visit.
+
+## Where the data lives
+
+- [`data/same-batch.rl`](data/same-batch.rl) is the persistent single-file snapshot for inspection. It was built from [`pipeline/load_params.json`](pipeline/load_params.json) and [`pipeline/load.cypher`](pipeline/load.cypher).
+- `./graph.rl` is the local store created by the rebuild commands below.
+- `opfs://sb-<data-version>` is the site’s store in each browser. The worker builds it from the same graph inputs served with the site.
+
+To build a fresh `./graph.rl` from the committed inputs without fetching FDA data, run these commands from the root of a fresh checkout. With Python 3 installed, the second command checks the node counts, all six demo queries, and the package-code lookups.
+
+```sh
+relate query --database ./graph.rl --fetch-params seed=pipeline/load_params.json < pipeline/load.cypher
+python3 -I pipeline/run_queries.py ./graph.rl
+```
+
+Run `pipeline/build.sh` to fetch fresh FDA and openFDA data, regenerate the graph inputs, replace `./graph.rl`, and run the checks. The site header displays the recorded data-check time in UTC.
 
 ## What it answers
 
@@ -24,23 +75,6 @@ The header shows the last successful online data refresh in UTC. The original sn
 - **Who keeps showing up?** Processors and store brands that recur across cascades.
 - **Is this thing affected?** Search product names, UPCs and lot codes across the tables and openFDA enforcement reports.
 - **Beyond the table:** enforcement reports from firms FDA's cascade table doesn't list, each marked documented or suspected.
-
-## Run it locally
-
-Needs Python 3, Node 18+, and the Relate CLI (`curl -sSfL https://relatedb.ai/install.sh | bash`). No API keys.
-
-```sh
-# 1. The site, from the committed data
-cd site && npm ci && cd ..
-site/build.sh
-python3 -m http.server 8765 --bind 127.0.0.1 -d _site   # open http://127.0.0.1:8765/
-
-# 2. Rebuild the data and check the queries in the CLI
-pipeline/build.sh             # fetch FDA + openFDA, parse, load ./graph.rl, run 6 queries
-pipeline/build.sh --offline   # same, from the cached pages and committed openFDA pull
-```
-
-`pipeline/build.sh` exits non-zero if any query fails, returns no rows, or the node counts don't match.
 
 ## How it's built
 
