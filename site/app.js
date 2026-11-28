@@ -39,6 +39,11 @@ function graphFailed(message) {
   for (const request of pending.values()) request.reject(graphError);
   pending.clear();
   setStatus(message, true);
+  if (document.getElementById("map-item").disabled) {
+    document.getElementById("item-name").textContent = "Recalls unavailable";
+    document.getElementById("map-counts").textContent = "Could not open the recall graph.";
+    document.getElementById("map-node").replaceChildren(h("option", {}, "Connections unavailable"));
+  }
 }
 
 function setStatus(text, bad = false) {
@@ -328,7 +333,8 @@ function productResult(p, traceItem) {
       h("div", {}, packageSummary(packageDetails, date)),
       link(p.source, "Package notice ↗"), ` · Announced ${date(p.announced)}`) : null,
     p.same_as ? h("div", { class: "small" }, badge(p.same_as_status, p.same_as_basis),
-      ` same product as “${p.same_as}”. ${p.same_as_basis} · `,
+      p.same_as_status === "suspected" ? " possible match for " : " same product as ",
+      `“${p.same_as}”. ${p.same_as_basis} · `,
       link(p.same_as_source, "First source ↗"), " · ", link(p.same_as_other_source, "Second source ↗")) : null,
     h("button", { type: "button", class: "trace-result", onclick: () => {
       traceItem(p.product_id, p.cascade_id, p.recall_id);

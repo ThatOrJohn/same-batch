@@ -26,7 +26,8 @@ The submission deadline is Friday, December 11, 2026 at 8:00 PM Central (6:00 PM
 
 - [x] Put a **Try 62969** action near the opening graph. Open Check your cart with that code, show the two Marketside notices and their different date and distribution limits, and use the existing product trace to open the cascade.
 - [x] Show which field matched and put the notice link next to its lot or date limits. Distinguish exact package codes from text hits and use “No match in the records searched” for empty results. Add reviewed package notices where they improve a specific shopper example.
-- [ ] Run the guided flow on a cold load and a repeat visit, including mobile Safari and Chrome. Check loading and error states, keyboard focus from search result to graph, and the evidence behind documented and suspected links.
+- [x] Keep each `62969` result’s package limits and source visible when its product opens in the graph. Check the two notice traces, search states, focus handoff, and documented and suspected evidence with the real Relate WASM queries at compact and desktop widths in a DOM harness.
+- [ ] Run the guided flow on a cold load and a repeat visit in mobile Safari and Chrome. Check keyboard navigation, scrolling to the graph, and whether the worker reopens the OPFS store on the repeat visit.
 
 ## Before submission · Ship
 

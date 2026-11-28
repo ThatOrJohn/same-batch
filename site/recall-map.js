@@ -7,7 +7,8 @@ const itemQuery = `
     COLLECT { MATCH (p)-[s:SOLD_AS]->(b:Brand)
               RETURN b {.name, source: s.source, basis: s.basis, stores: COLLECT {
                 MATCH (b)-[o:STORE_BRAND_OF]->(t:Retailer) RETURN t {.name, basis: o.basis} }} } AS brands,
-    COLLECT { MATCH (r:Recall)-[:LISTS_PACKAGE]->(k:Package)-[:OF]->(p) RETURN k {.*, announced: r.announced} } AS packages,
+    COLLECT { MATCH (r:Recall)-[:LISTS_PACKAGE]->(k:Package)-[:OF]->(p)
+              RETURN k {.*, recallId: r.id, announced: r.announced} } AS packages,
     COLLECT { MATCH (p)-[s:SAME_AS]-(t:Product)
               RETURN t {.name, .id, status: s.status, basis: s.basis, source: s.source, otherSource: s.source_b} } AS matches,
     COLLECT { MATCH (p)<-[:COVERS]-(r:Recall)-[:PART_OF]->(c:Cascade)
@@ -255,6 +256,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
         for (const p of r.products) {
           const index = add("product", p.name, rec, 0, 0, () => [
             summary(r.firm, " · ", date(r.announced)), link(r.source, "Company notice ↗"),
+            ...(p.product === currentItem ? item.packages.filter(k => k.recallId === r.recall).map(packageDetail) : []),
             p.product === currentItem
               ? button("Inspect item connections →", showItem)
               : button("Trace this product →", () => loadItem(p.product, c.id))
