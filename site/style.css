@@ -80,7 +80,6 @@ button.item-result:hover { background: var(--bg); }
               radial-gradient(circle, #658b732f 1px, transparent 1.3px); background-size: auto, 18px 18px; }
 .atlas-caption { position: absolute; left: 1.2rem; margin: 0; font: .75rem/1.3 ui-monospace, monospace; color: #c8d9cd; }
 .atlas-caption { top: 1rem; }
-button.map-back { position: absolute; left: 1rem; bottom: .3rem; background: none; color: #ffca81; border: 0; }
 .map-kind { display: block; color: #abcdba; font: .72rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em; margin-top: 1.25rem; }
 
 .map-action { display: block; text-align: left; }
@@ -194,3 +193,54 @@ ul.plain { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0
 .about ul { padding-inline-start: 1.1rem; }
 .about li { margin-block: 0.4rem; }
 .foot { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.88rem; }
+
+.map-tools { position: absolute; left: 1rem; right: 1rem; bottom: .35rem; display: flex;
+  align-items: center; justify-content: space-between; gap: .5rem; color: #c8d9cd; font-size: .75rem; }
+button.map-back { background: none; color: #ffca81; border: 0; min-height: 2rem; padding: .25rem; margin-left: auto; }
+#map-viewport:has(.cascade-plot) { max-height: 35rem; overflow: auto; }
+#map-plot.cascade-plot { height: auto; max-height: none; overflow: hidden; }
+.cascade-node { cursor: grab; touch-action: none; }
+.cascade-node.dragging { cursor: grabbing; }
+.cascade-node .node-hit { fill: transparent; }
+.node-symbol { stroke: #0b2727; stroke-width: 1.5; stroke-linejoin: round; }
+.cascade-node.origin .node-symbol { fill: #ffc177; }
+.cascade-node.origin .origin-center { fill: #57351f; }
+.cascade-node.recall .node-symbol { fill: #70d7bd; }
+.cascade-node.product .node-symbol { fill: #b1cbff; }
+.cascade-node .selection-ring, .cascade-node .featured-ring { fill: none; stroke-width: 1.5; }
+.cascade-node .selection-ring { stroke: transparent; }
+.cascade-node .featured-ring { stroke: #ffc177; }
+.cascade-node.active .selection-ring, .cascade-node:hover .selection-ring { stroke: #f2f7ee; }
+.cascade-headings { fill: #accfc0; font: 11px ui-monospace, monospace; pointer-events: none; }
+.cascade-label { fill: #f0f5e9; font: 650 13px system-ui, sans-serif; paint-order: stroke;
+  stroke: #0b2727; stroke-width: 3px; stroke-linejoin: round; }
+.cascade-node.featured .cascade-label { fill: #ffca81; }
+.cascade-plot .cascade-notice { stroke: #ba8e61; stroke-width: 1.7; stroke-dasharray: none; }
+.cascade-plot .notice-product { stroke: #7fabc8; stroke-width: 1.5; stroke-dasharray: 2 4; stroke-linecap: round; }
+.cascade-plot .map-edge.lit { stroke: #ffca81; stroke-width: 2.4; animation: none; }
+
+
+.atlas-inspector .map-distribution-link { display: block; margin-top: .85rem; color: #ffca81; }
+.distribution { scroll-margin-top: 4rem; margin-top: 1rem; border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 2.4vw, 1.65rem); background: var(--card); }
+.distribution-heading, .distribution-controls { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .6rem 1.1rem; }
+.distribution-heading h2 { font-family: Georgia, serif; font-weight: 500; }
+#distribution-scope { margin: 0; color: var(--muted); }
+#distribution-location:empty { display: none; }
+.distribution-controls label { font-size: .8rem; }
+.distribution-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: .75rem 1.5rem; margin-top: .85rem; }
+#distribution-plot { width: 100%; display: block; }
+#distribution-plot path { fill: #dedfd4; stroke: #fffdf5; stroke-width: .75; cursor: pointer; }
+#distribution-plot path.reported { fill: #28775f; }
+#distribution-plot path:hover, #distribution-plot path.chosen { stroke: #9b491d; stroke-width: 2; }
+#distribution-summary { margin: 0; font-weight: 650; }
+#distribution-matches { max-height: 19rem; overflow-y: auto; }
+.distribution-notice { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.distribution-notice p, .distribution-legend { margin: .2rem 0; font-size: .85rem; }
+.distribution-legend span { display: inline-block; width: .7rem; height: .7rem; background: #28775f; border-radius: .15rem; }
+.distribution > p:last-child { margin-bottom: 0; }
+@media (width < 48rem) {
+  .distribution-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  #map-viewport:has(.cascade-plot) { max-height: 26rem; }
+}

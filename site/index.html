@@ -23,15 +23,15 @@
   <section id="map" aria-labelledby="map-h">
     <div class="map-heading">
       <div><h1 id="map-h">Explore FDA food recalls</h1>
-        <p>Pick a grocery item to see its package identifiers, supplier and related recalls.</p>
+        <p>Choose a recall cascade to see which companies and products were linked to it.</p>
         <p class="sync-note">Last data sync · <!--sync-time--></p>
       </div>
       <div class="item-picker" id="item-picker">
         <button id="map-item" type="button" aria-controls="item-panel" aria-expanded="false" disabled>
-          <small id="item-date">Recalled item</small><span id="item-name">Loading products…</span>
+          <small id="item-date">Recall cascade</small><span id="item-name">Loading recalls…</span>
         </button>
         <div id="item-panel" hidden>
-          <input type="search" id="item-search" placeholder="Search item, brand or company" aria-label="Search item, brand or company" autocomplete="off">
+          <input type="search" id="item-search" placeholder="Search recalls, products or companies" aria-label="Search recalls, products or companies" autocomplete="off">
           <div id="item-results"></div>
           <div class="item-pages">
             <span id="item-count" role="status"></span>
@@ -44,13 +44,34 @@
     <div class="atlas">
       <div class="atlas-plot">
         <div id="map-counts" class="atlas-caption" aria-live="polite">Opening the recall graph…</div>
-        <svg id="map-plot" viewBox="0 0 660 370" role="img" aria-label="Recall cascade, company notices and products"></svg>
-        <button type="button" id="map-back" class="map-back" hidden>← Back to item</button>
+        <div id="map-viewport"><svg id="map-plot" viewBox="0 0 660 370" role="img" aria-label="Recall cascade, company notices and products"></svg></div>
+        <div class="map-tools"><span id="map-drag-hint" hidden>Drag nodes to rearrange</span><button type="button" id="map-back" class="map-back" hidden>Item connections</button></div>
       </div>
       <aside class="atlas-inspector" aria-label="Map details">
         <label>Inspect a connection<select id="map-node" disabled><option>Loading connections…</option></select></label>
         <div id="map-details" aria-live="polite"></div>
       </aside>
+    </div>
+    <div id="distribution" class="distribution" hidden>
+      <div class="distribution-heading">
+        <div><h2>Where recalled products were distributed</h2><p id="distribution-scope"></p></div>
+        <div class="distribution-controls">
+          <label>Check a state<select id="distribution-state" disabled><option value="">All states</option></select></label>
+          <button type="button" id="distribution-locate" disabled>Use my location</button>
+        </div>
+      </div>
+      <p id="distribution-location" class="small" role="status"></p>
+      <div class="distribution-body">
+        <div>
+          <svg id="distribution-plot" viewBox="0 0 620 380" role="img" aria-label="U.S. map of reported recall distribution. Use Check a state to read the matching notices."></svg>
+          <p class="distribution-legend"><span aria-hidden="true"></span> Explicitly listed in distribution evidence</p>
+        </div>
+        <div>
+          <p id="distribution-summary" role="status"></p>
+          <div id="distribution-matches"></div>
+        </div>
+      </div>
+      <p class="small muted">Distribution can vary by product and store. Check the company notice for package details. Location stays in your browser.</p>
     </div>
     <nav class="explore-links" aria-label="More ways to explore"><a href="#connect">Compare two products ↓</a><a href="#reach">Recall timeline ↓</a><a href="#store">Your store ↓</a><a href="#repeat">Recurring companies ↓</a></nav>
     <p id="status" class="status" role="status" aria-live="polite">Starting Relate…</p>

@@ -5,7 +5,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", "pipeline/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "pipeline/**", "data/fda/distribution.json", ".github/workflows/pages.yml"]
   workflow_run:
     workflows: [refresh-data]
     types: [completed]

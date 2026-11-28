@@ -15,7 +15,8 @@ The header shows the last successful online data refresh in UTC. The original sn
 
 ## What it answers
 
-- **What connects to my item?** The opening map shows an item from the newest company announcement in the dataset. Browse four items at a time, newest first, or search by product, brand or company. Select a node to inspect its evidence, expand the cascade to its company notices and products, or select another product to trace it. Cart search results open the same map.
+- **What connects to this recall?** The opening graph shows the cascade with the newest company announcement. Browse cascades four at a time or search by product, brand or company. Drag nodes to rearrange them or select one for its evidence. Trace a product from the graph or cart search to open its package identifiers, brands and supplier links.
+- **Where was it distributed?** The map shows explicitly listed U.S. states from reviewed company notices and clearly enumerated distribution lists in documented openFDA reports. Select a company or product in the graph to see its notice's coverage, or choose a state to check the map. The optional browser location lookup runs on-device. Reviewed notice coverage is maintained in `data/fda/distribution.json`.
 - **What did these have in common?** Shortest path between two products to their shared upstream supplier.
 - **What else used it?** Everything a cascade reached, with the notice behind every link.
 - **What reached my store, and when was it announced?** Store view with a date slider. (FDA's tables give company announcement dates, not FDA posting dates.)

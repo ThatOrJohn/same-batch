@@ -1,0 +1,22 @@
+{
+  "naturebest-precut-produce-llc-voluntarily-recalls-products-containing-jalapenos-due-potential": {
+    "states": ["LA", "TX"],
+    "scope": "Retail customers in Texas and Louisiana."
+  },
+  "taylor-fresh-foods-recalls-products-made-jalapeno-peppers-because-possible-health-risk": {
+    "states": ["AL", "AR", "FL", "GA", "IL", "IN", "KS", "KY", "LA", "MA", "ME", "MI", "MN", "MO", "MS", "NE", "NH", "NY", "OH", "OK", "SC", "TN", "TX", "VT", "WI", "WV"],
+    "scope": "Retail distribution centers. The notice lists states separately for each product."
+  },
+  "recall-jalapeno-avocado-dressing-because-possible-health-risk": {
+    "states": ["TX"],
+    "scope": "H-E-B grocery stores in Texas."
+  },
+  "hardies-fresh-foods-recalls-jalapenos-because-possible-health-risk": {
+    "states": ["TX"],
+    "scope": "Two Costco stores in Texas: #1487 in Stafford and #0655 in Dallas."
+  },
+  "whole-foods-market-announces-recall-select-salsas-guacamole-pico-de-gallo-and-prepared-foods": {
+    "states": ["AR", "IA", "IL", "IN", "KY", "LA", "MI", "MO", "OH", "OK", "TX", "WI"],
+    "scope": "Produce and Prepared Foods departments in the listed states. The notice also reports online sales."
+  }
+}

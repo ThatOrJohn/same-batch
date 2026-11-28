@@ -4,9 +4,10 @@ export const SQ = {
   stats: `MATCH (n) WHERE NOT n:Meta UNWIND labels(n) AS l RETURN l, count(*) AS n`,
 
   products: `
-    MATCH (p:Product)<-[:COVERS]-(r:Recall)
+    MATCH (p:Product)<-[:COVERS]-(r:Recall)-[:PART_OF]->(c:Cascade)
     OPTIONAL MATCH (r)-[:ISSUED_BY]->(f:Firm)
     RETURN p.id AS id, p.name AS name, max(r.announced) AS latest, collect(DISTINCT f.name)[0] AS firm,
+           collect(DISTINCT c.id) AS cascades,
            COLLECT { MATCH (p)-[:SOLD_AS]->(b:Brand) RETURN b.name } AS brands
     ORDER BY toLower(name), firm`,
 
@@ -18,7 +19,8 @@ export const SQ = {
            COLLECT { MATCH (c)-[:ROOTED_AT]->(f:Firm) RETURN f.name } AS roots,
            COUNT { (c)<-[:PART_OF]-(:Recall) } AS recalls,
            COUNT { (c)<-[:IN_CASCADE]-(:Enforcement) } AS enforcement,
-           COLLECT { MATCH (c)<-[:PART_OF]-(r:Recall) RETURN min(r.announced) }[0] AS first_recall
+           COLLECT { MATCH (c)<-[:PART_OF]-(r:Recall) RETURN min(r.announced) }[0] AS first_recall,
+           COLLECT { MATCH (c)<-[:PART_OF]-(r:Recall) RETURN max(r.announced) }[0] AS latest_recall
     ORDER BY coalesce(root_date, first_recall) DESC`,
 
   retailers: `
