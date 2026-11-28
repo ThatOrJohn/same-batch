@@ -1,17 +1,17 @@
-# Plan (deadline Thu Dec 11, 6:00 PM PST = 8:00 PM Central)
+# Roadmap
 
-Order matters: prove the data and Relate before building UI.
+The submission deadline is Friday, December 11, 2026 at 8:00 PM Central (6:00 PM Pacific). See the [official rules](https://relate.devpost.com/rules).
 
 ## Sat 11/28 – Sun 11/29 · Prove Relate works
 - [x] Load `pipeline/seed.json` into `./graph.rl` with the CLI; verify counts.
-- [x] Make the five queries in `pipeline/queries.cypher` run; record dialect fixes.
+- [x] Make the six demo queries in `pipeline/queries.cypher` run; record dialect fixes.
 - [x] Browser spike: Relate WASM in a dedicated worker, OPFS store, load seed via `UNWIND $rows`, run Q1. **Test Safari and Chrome.**
 
 ## Mon 11/30 – Wed 12/2 · Real data pipeline
 - [x] HTML parser for all 17 FDA major-recall pages; diff against `pipeline/seed.json`.
 - [x] Fetch linked notices and PDFs and expose reviewed package details. Initial coverage is 14 entries from seven notices across three cascades. Additional notices can be reviewed by cascade with `pipeline/fetch_packages.py --cascade ID`.
 - [x] openFDA food enforcement weekly pull; link records to cascades where a source supports it.
-- [ ] GitHub Action: fetch → build store → commit diffable export (the changelog). *Written (`refresh-data.yml`); needs a first run on GitHub.*
+- [x] Add `refresh-data.yml` to fetch, rebuild, run the six query checks, commit data changes, and trigger deployment.
 
 ## Thu 12/3 – Sat 12/5 · Site (first version done 11/28; deploy via `pages.yml`)
 - [x] Shopper entry point: select one item, inspect its package and supply-chain connections, then explore related products in its recall cascade.
@@ -20,15 +20,30 @@ Order matters: prove the data and Relate before building UI.
 - [x] Store view + date slider (announcement dates only: no FDA posting dates in the sources).
 - [x] "Who keeps showing up?" across cascades.
 - [x] Product search with package-check details.
+- [x] Open the cascade with the newest announcement, update distribution when users select a product or company, and show data freshness in the header.
 
-## Sun 12/6 – Mon 12/7 · Extras (cut first if behind)
-- [ ] Changelog page from export diffs.
-- [ ] `relate serve --mcp` read-only, documented for agents.
-- [ ] CI: in-memory fixture graph, query assertions.
-- [ ] Optional push to Neo4j Aura.
+## Before submission · Guided demo and cart search
 
-## Tue 12/8 – Thu 12/11 · Ship
-- [ ] README: setup, Relate features used, third-party + AI disclosure, license.
-- [ ] Repo topics `relate`, `relate-neo4j-hackathon`; public.
-- [ ] ≤2-minute video; screenshots.
-- [ ] Submit by Wed 12/10 if at all possible; Thu is buffer.
+- [ ] Put a **Try 62969** action near the opening graph. Open Check your cart with that code, show the two Marketside notices and their different date and distribution limits, and use the existing product trace to open the cascade.
+- [ ] Show which field matched and put the notice link next to its lot or date limits. Distinguish exact package codes from text hits and use “No match in the records searched” for empty results. Add reviewed package notices where they improve a specific shopper example.
+- [ ] Run the guided flow on a cold load and a repeat visit, including mobile Safari and Chrome. Check loading and error states, keyboard focus from search result to graph, and the evidence behind documented and suspected links.
+
+## Before submission · Ship
+
+- [ ] Add a short **Try this first** section to the README. Confirm the committed-data site build and offline pipeline from a clean checkout, document how to inspect `graph.rl`, and keep the Relate features, license, and AI and third-party disclosures current. Verify the latest CI run passes all six queries.
+- [ ] Verify the required `relate` topic on the public repo. Add the recommended `relate-neo4j-hackathon` topic if missing.
+- [ ] Record a 90-second demo (two minutes maximum). Start with `62969`, open the package evidence, and trace the product into its cascade. Then show the shortest path between Trader Joe’s Chicken Enchiladas Verde and Fresh Creative Foods Poblano Caesar Dressing. Include the deployed site link and a few screenshots.
+- [ ] Aim to submit by Thursday, December 10, with Friday as buffer.
+
+## Stretch · Scan a package barcode
+
+- [ ] Prototype **Scan barcode** inside Check your cart. Start with taking or choosing a photo and decoding UPC-A and EAN-13 on-device. Pass the decoded digits to the existing Relate search and keep manual entry available. Evaluate live rear-camera scanning after the photo flow works on iPhone Safari and Android Chrome.
+- [ ] Check how full scanned codes match the formats in reviewed notices. Preserve leading zeros and handle equivalent UPC-A and zero-prefixed EAN-13 values without treating arbitrary shorter codes as matches. Use one physical package to verify decoding and a barcode from a full UPC in a reviewed notice to verify the evidence flow. Keep `62969`, which the notices label UPC/PLU, as the typed demo example.
+- [ ] Show the scanned code and any matching notice's lot and date limits. Shoppers can compare those limits with the separate print on their package. Use the same coverage wording as manual search when no records match.
+
+The native [`BarcodeDetector` API](https://developer.mozilla.org/en-US/docs/Web/API/BarcodeDetector) has limited browser support. Evaluate a lazily loaded local decoder such as [ZXing WASM](https://github.com/Sec-ant/zxing-wasm) so camera images can stay in the browser. Keep the scanner optional for the submission.
+
+## After submission
+
+- [ ] Try clickable **Ask the graph** questions that run the existing Cypher queries and open the matching path or source evidence.
+- [ ] Revisit the changelog page, read-only Relate MCP access, in-memory CI fixtures, and optional Neo4j Aura export.
