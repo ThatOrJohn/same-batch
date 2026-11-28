@@ -14,6 +14,7 @@ from pathlib import Path
 
 import json, os
 from html import escape
+from urllib.parse import urlparse
 
 def stamp_html(stamp):
     fmt = "%Y-%m-%d" if len(stamp) == 10 else "%Y-%m-%dT%H:%M:%SZ"
@@ -30,8 +31,12 @@ rows = [(r["announced"], r.get("company") or "", c["id"], r.get("notice_url") or
         for c in json.load(open("data/fda/cascades.json"))["cascades"]
         for r in c["rows"] if r.get("announced")]
 day, company, cid, url = max(rows)
-recent = (f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(company)}</a> · '
-          + stamp_html(day)) if company else stamp_html(day)
+# Scraped URL: link only to https://*.fda.gov, never another scheme or host.
+host = urlparse(url).hostname or ""
+safe = urlparse(url).scheme == "https" and (host == "fda.gov" or host.endswith(".fda.gov"))
+name = (f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(company)}</a>' if safe
+        else escape(company))
+recent = f"{name} · {stamp_html(day)}" if company else stamp_html(day)
 
 html = Path("site/index.html").read_text()
 html = html.replace("<!--checked-time-->", stamp_html(checked)).replace("<!--latest-recall-->", recent)
