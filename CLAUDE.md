@@ -35,6 +35,7 @@ Keep three dates distinct: company announcement, FDA posting, package use-by.
 - Brand → retailer ownership only for well-established store brands; leave others blank.
 
 ## Current state
-- `poc/` (gitignored scratch): `build_seed.py` → `seed.json` (5 cascades, 49 rows, transcribed by a page reader — may be incomplete), `queries.cypher` (5 draft queries, **never run in Relate**).
-- `docs/feasibility.md`: findings so far. `docs/plan.md`: dated plan.
-- Next: load seed.json into a local store and make the five queries actually run.
+- `poc/` (gitignored scratch): `build_seed.py` → `seed.json` (5 cascades, 49 rows, transcribed by a page reader — may be incomplete); `flatten_seed.py` → `load_params.json`; `load.cypher` (schema + load); `queries.cypher` (5 queries, **all run on Relate v1.4.0**); `run_queries.py`.
+- `./graph.rl`: local store built from the seed (untracked).
+- `docs/feasibility.md`: findings, dialect fixes, model changes (NAMES_BRAND). `docs/plan.md`: dated plan.
+- Seed has no FDA posting dates; Q3 filters on announcement date until the parser collects them.
