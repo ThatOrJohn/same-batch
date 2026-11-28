@@ -47,12 +47,14 @@ for i, (q, ps) in enumerate(zip(stmts, PARAMS), 1):
 codes = {}
 for pkg in seed["packages"]:
     if pkg["code_key"]:
-        codes.setdefault(pkg["code_key"], set()).add(pkg["id"])
-for code, expected_ids in codes.items():
+        codes.setdefault(pkg["code_key"], {})[pkg["id"]] = pkg["recall"]
+for code, expected_packages in codes.items():
     r = query(stmts[4], {"q": json.dumps(code)})
-    ids = {json.loads(row)["package_id"] for row in r.stdout.splitlines()} if r.returncode == 0 else set()
-    if ids != expected_ids:
-        print(f"Package lookup mismatch for {code}: {ids} expected {expected_ids}", file=sys.stderr)
+    rows = [json.loads(row) for row in r.stdout.splitlines()] if r.returncode == 0 else []
+    found = {row["package_id"]: row["recall_id"] for row in rows}
+    if found != expected_packages or any(row["matched_fields"] != ["package code"] for row in rows):
+        print(f"Package lookup mismatch for {code}: {found} expected {expected_packages} with exact code matches",
+              file=sys.stderr)
         bad += 1
 print(f"Checked {len(codes)} distinct package identifiers")
 sys.exit(1 if bad else 0)

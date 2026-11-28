@@ -71,21 +71,26 @@ CALL {
   SEARCH p IN (FULLTEXT INDEX product_text FOR $q LIMIT 10) SCORE AS score
   WITH p, score WHERE NOT ($q =~ '^[0-9][0-9 .-]*$')
   OPTIONAL MATCH (pkg:Package)-[:OF]->(p)
-  RETURN p, pkg, score
+  RETURN p, pkg, score, 'product name' AS matched_field
   UNION ALL
   MATCH (pkg:Package)-[:OF]->(p:Product)
   WHERE pkg.code_key = replace(replace(replace($q, '.', ''), '-', ''), ' ', '')
      OR (pkg.lot_prefix IS NOT NULL AND toUpper($q) STARTS WITH pkg.lot_prefix)
-  RETURN p, pkg, 1000 AS score
+  RETURN p, pkg, 1000 AS score,
+         CASE WHEN pkg.code_key = replace(replace(replace($q, '.', ''), '-', ''), ' ', '')
+              THEN 'package code' ELSE 'lot prefix' END AS matched_field
 }
-WITH p, pkg, max(score) AS score
-OPTIONAL MATCH (r:Recall)-[:LISTS_PACKAGE]->(pkg)
+WITH p, pkg, matched_field, max(score) AS score ORDER BY score DESC
+WITH p, pkg, max(score) AS score, collect(matched_field) AS matched_fields
+OPTIONAL MATCH (pkg)<-[:LISTS_PACKAGE]-(r:Recall)-[:PART_OF]->(c:Cascade)
 OPTIONAL MATCH (p)-[sa:SAME_AS]-(twin:Product)
-RETURN p.id AS product_id, p.name AS product, score, pkg.id AS package_id, pkg.item AS item, pkg.size AS size, pkg.upc AS upc,
+RETURN p.id AS product_id, p.name AS product, score, matched_fields, pkg.id AS package_id, pkg.item AS item, pkg.size AS size, pkg.upc AS upc,
        pkg.code AS code, pkg.code_type AS code_type, pkg.lot_prefix AS lot_prefix,
        pkg.use_by_start AS use_by_start, pkg.use_by_end AS use_by_end, pkg.date_codes AS date_codes,
        pkg.date_location AS date_location, pkg.scope AS scope, pkg.source AS source, r.announced AS announced,
-       twin.name AS same_as, sa.status AS same_as_status
+       r.id AS recall_id, c.id AS cascade_id,
+       twin.name AS same_as, sa.status AS same_as_status, sa.basis AS same_as_basis,
+       sa.source AS same_as_source, sa.source_b AS same_as_other_source
 ORDER BY score DESC, product, announced, size;
 
 // ---- Q6  "Beyond the table": enforcement records in a cascade from firms the FDA table doesn't list

@@ -6,13 +6,14 @@ const worker = new Worker("./db-worker.js", { type: "module" });
 const pending = new Map();
 let seq = 0;
 const $status = document.getElementById("status");
-let readyResolve;
-const ready = new Promise((r) => (readyResolve = r));
+let readyResolve, readyReject, graphError;
+const ready = new Promise((resolve, reject) => { readyResolve = resolve; readyReject = reject; });
 
 worker.onmessage = ({ data: m }) => {
   if (m.type === "status") return setStatus(m.text);
   if (m.type === "ready") {
-    const how = m.mode === "opfs" ? "stored in your browser (OPFS)" : "in memory (another tab holds the stored copy)";
+    graphError = null;
+    const how = m.mode === "opfs" ? "stored in your browser (OPFS)" : "in memory for this visit";
     // Once the graph is up, the engine line belongs with "How it runs", not under the map.
     document.getElementById("engine-status").textContent =
       `This visit: ${m.nodes.toLocaleString()} nodes ${how}, ${m.loaded ? "loaded" : "reopened"} in ${(m.ms / 1000).toFixed(1)} s.`;
@@ -20,15 +21,24 @@ worker.onmessage = ({ data: m }) => {
     console.log(`[same-batch] ready: ${m.mode}, ${m.loaded ? "loaded" : "reopened"}, init ${m.initMs.toFixed(0)} ms, open ${m.openMs.toFixed(0)} ms (${m.attempts} tries), load ${m.loadMs.toFixed(0)} ms, total ${m.ms.toFixed(0)} ms`);
     return readyResolve(m);
   }
-  if (m.type === "fatal") return setStatus(`Could not start the graph: ${m.error}`, true);
+  if (m.type === "fatal") return graphFailed(`Could not start the graph: ${m.error}`);
   const p = pending.get(m.id);
   if (!p) return;
   pending.delete(m.id);
   m.error ? p.reject(new Error(m.error)) : p.resolve(m.rows);
 };
-worker.onerror = (e) => setStatus(`Worker error: ${e.message}`, true);
+worker.onerror = (e) => graphFailed(`Worker error: ${e.message}`);
 // Release the OPFS store promptly so a reload (or the next page) can reopen it.
 addEventListener("pagehide", () => worker.terminate());
+addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+
+function graphFailed(message) {
+  graphError = new Error(message);
+  readyReject(graphError);
+  for (const request of pending.values()) request.reject(graphError);
+  pending.clear();
+  setStatus(message, true);
+}
 
 function setStatus(text, bad = false) {
   $status.hidden = false;
@@ -36,7 +46,9 @@ function setStatus(text, bad = false) {
   $status.classList.toggle("bad", bad);
 }
 
-function query(nameOrCypher, params) {
+async function query(nameOrCypher, params) {
+  await ready;
+  if (graphError) throw graphError;
   const id = ++seq;
   const msg = /^Q\d$/.test(nameOrCypher) ? { id, name: nameOrCypher, params } : { id, cypher: nameOrCypher, params };
   return new Promise((resolve, reject) => {
@@ -89,7 +101,6 @@ function brandChip(name) {
 
 // ---- 1. Connect two products (Q1) ------------------------------------------
 const labelToId = new Map();
-let traceItem;
 
 async function setupProducts() {
   const rows = await query(SQ.products);
@@ -291,52 +302,105 @@ async function showRepeat() {
 }
 
 // ---- 5. Check your cart (Q5 + enforcement search) --------------------------
-async function cart() {
-  const out = document.getElementById("cart-out");
-  const q = document.getElementById("cart-q").value.trim();
-  if (q.length < 3) return fill(out, note("Type at least three letters."));
-  fill(out, note("Searching…", "muted"));
-  try {
-    const [prods, enf] = await Promise.all([query("Q5", { q }), query(SQ.enforcementSearch, { q })]);
-    fill(out,
-      h("h3", {}, "On FDA's cascade tables"),
-      prods.length ? h("ul", { class: "plain" }, prods.map((p) => h("li", {},
-        h("button", { type: "button", class: "trace-result", onclick: () => {
-          traceItem?.(p.product_id);
-          document.getElementById("map-item").focus();
-        } }, p.product + " →"),
-        p.source ? h("div", { class: "package-detail" },
-          h("div", {}, packageSummary(p, date)),
-          link(p.source, `Package details ↗`), ` · Recall announced ${date(p.announced)}`) : null,
-        p.same_as ? h("div", { class: "small" }, badge(p.same_as_status, "Our match, not stated by a source"), ` same product as “${p.same_as}”`) : null)))
-        : note("No matching products or package codes in the reviewed notices."),
-      h("h3", {}, "In enforcement reports"),
-      enf.length ? h("ul", { class: "plain" }, enf.map((e) => h("li", {},
-        h("strong", {}, e.firm), ` · ${e.classification ?? ""} · ${e.status ?? ""} · recall started ${date(e.initiated)} `, link(e.source, `${e.recall_number} ↗`),
-        h("div", { class: "products" }, clip(e.product, 220)),
-        e.code_info ? h("div", { class: "pkg" }, clip(e.code_info, 260)) : null,
-        e.cascade_id ? h("div", { class: "small" }, badge(e.link_status, e.link_basis), " ", cascadeChip(e.cascade_id), h("span", { class: "muted" }, ` ${e.link_basis}`)) : null)))
-        : note("No enforcement records match."));
-  } catch (e) { fail(out, e); }
+const cartInput = document.getElementById("cart-q");
+const cartOut = document.getElementById("cart-out");
+const cartStatus = document.getElementById("cart-status");
+let cartVersion = 0;
+
+function setCartStatus(message, error = false) {
+  cartStatus.textContent = message;
+  cartStatus.classList.toggle("bad", error);
 }
-const clip = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + "…" : s);
+
+function productResult(p, traceItem) {
+  const { item, ...packageDetails } = p;
+  const matches = {
+    "product name": "Product name text match",
+    "package code": `Exact ${p.code_type} match`,
+    "lot prefix": `Lot prefix match (${p.lot_prefix})`,
+  };
+  return h("li", {},
+    h("strong", {}, item || p.product),
+    h("p", { class: "cart-match small" }, p.matched_fields.map((field) => matches[field]).join(" · ")),
+    p.source ? h("div", { class: "package-detail" },
+      h("div", {}, packageSummary(packageDetails, date)),
+      link(p.source, "Package notice ↗"), ` · Announced ${date(p.announced)}`) : null,
+    p.same_as ? h("div", { class: "small" }, badge(p.same_as_status, p.same_as_basis),
+      ` same product as “${p.same_as}”. ${p.same_as_basis} · `,
+      link(p.same_as_source, "First source ↗"), " · ", link(p.same_as_other_source, "Second source ↗")) : null,
+    h("button", { type: "button", class: "trace-result", onclick: () => {
+      traceItem(p.product_id, p.cascade_id, p.recall_id);
+      document.getElementById("map-counts").focus({ preventScroll: true });
+      document.querySelector(".atlas").scrollIntoView({ block: "start" });
+    } }, p.announced ? `Trace the ${date(p.announced)} recall →` : "Trace this product →"));
+}
+
+function enforcementResult(e) {
+  return h("li", {},
+    h("strong", {}, e.firm), ` · ${e.classification ?? ""} · ${e.status ?? ""} · recall started ${date(e.initiated)}`,
+    h("p", { class: "cart-match small" }, `Text match in ${e.matched_fields.join(" and ")}`),
+    h("div", { class: "products" }, e.product),
+    e.code_info ? h("div", { class: "pkg" }, e.code_info) : null,
+    link(e.source, `FDA enforcement report ${e.recall_number} ↗`),
+    e.cascade_id ? h("div", { class: "small" }, badge(e.link_status, e.link_basis), " ", cascadeChip(e.cascade_id),
+      h("span", { class: "muted" }, ` ${e.link_basis}`)) : null);
+}
+
+async function cart() {
+  const request = ++cartVersion;
+  const q = cartInput.value.trim();
+  cartOut.replaceChildren();
+  if (!/[\p{L}\p{N}]/u.test(q)) return setCartStatus("Enter a product name, UPC, PLU or lot code.");
+  setCartStatus("Searching…");
+  try {
+    const [prods, enf, traceItem] = await Promise.all([query("Q5", { q }), query(SQ.enforcementSearch, { q }), mapReady]);
+    if (request !== cartVersion) return;
+    const count = prods.length + enf.length;
+    if (!count) return setCartStatus("No match in the records searched");
+    setCartStatus(`${count} ${count === 1 ? "result" : "results"} for “${q}”.`);
+    fill(cartOut,
+      prods.length ? [h("h3", {}, "Cascade products and package notices"),
+        prods.some((p) => p.source) ? note("Compare your package with each notice’s date or lot limits and distribution.", "hint") : null,
+        h("ul", { class: "plain cart-results" }, prods.map((p) => productResult(p, traceItem)))] : null,
+      enf.length ? [h("h3", {}, "Enforcement reports"), h("ul", { class: "plain cart-results" }, enf.map(enforcementResult))] : null);
+  } catch (e) {
+    if (request === cartVersion) setCartStatus(`Cart search failed. ${e.message}`, true);
+  }
+}
 
 // ---- wire up ----------------------------------------------------------------
 document.getElementById("connect-form").addEventListener("submit", (e) => { e.preventDefault(); connect(); });
 document.getElementById("cart-form").addEventListener("submit", (e) => { e.preventDefault(); cart(); });
+cartInput.addEventListener("input", () => {
+  ++cartVersion;
+  cartOut.replaceChildren();
+  setCartStatus("");
+});
+document.getElementById("try-cart").addEventListener("click", () => {
+  const tool = document.getElementById("cart");
+  openTool(tool.id);
+  tool.querySelector("summary").focus({ preventScroll: true });
+  tool.scrollIntoView({ block: "start" });
+  cartInput.value = "62969";
+  cart();
+});
 document.getElementById("reset").addEventListener("click", () => {
+  if (graphError) return location.reload();
   worker.postMessage({ type: "reset" });
   setStatus("Reloading the graph…");
 });
 
-(async () => {
+const mapReady = (async () => {
   await ready;
   await setupCascades(); // cascade labels are used by the other sections
   const products = await setupProducts();
-  traceItem = await setupRecallMap({ products, cascades, query, h, link, date, showCascade });
+  return setupRecallMap({ products, cascades, query, h, link, date, showCascade });
+})();
+
+mapReady.then(async () => {
   const sync = await setupStore();
-  await Promise.all([connect(), showCascade("rizo-lopez-2024"), showStore(sync()), showRepeat(), cart()]);
-})().catch((e) => setStatus(`Something went wrong: ${e.message}`, true));
+  await Promise.all([connect(), showCascade("rizo-lopez-2024"), showStore(sync()), showRepeat()]);
+}).catch((e) => setStatus(graphError?.message ?? `Something went wrong: ${e.message}`, true));
 
 // ---- theme: System / Dark / Light, mirrored into <meta name="color-scheme"> ----
 {

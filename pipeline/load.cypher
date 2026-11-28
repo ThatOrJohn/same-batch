@@ -93,7 +93,8 @@ MERGE (a)-[e:SAME_AS]->(b)
 SET e.status = s.status, e.basis = s.basis, e.source = s.source, e.source_b = s.source_b;
 
 CREATE CONSTRAINT enforcement_id IF NOT EXISTS FOR (e:Enforcement) REQUIRE e.recall_number IS UNIQUE;
-CREATE FULLTEXT INDEX enforcement_text IF NOT EXISTS FOR (e:Enforcement) ON EACH [e.product, e.code_info];
+CREATE FULLTEXT INDEX enforcement_product_text IF NOT EXISTS FOR (e:Enforcement) ON EACH [e.product];
+CREATE FULLTEXT INDEX enforcement_code_text IF NOT EXISTS FOR (e:Enforcement) ON EACH [e.code_info];
 
 UNWIND $seed.enforcement AS e
 MERGE (x:Enforcement {recall_number: e.recall_number})

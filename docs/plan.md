@@ -24,8 +24,8 @@ The submission deadline is Friday, December 11, 2026 at 8:00 PM Central (6:00 PM
 
 ## Before submission · Guided demo and cart search
 
-- [ ] Put a **Try 62969** action near the opening graph. Open Check your cart with that code, show the two Marketside notices and their different date and distribution limits, and use the existing product trace to open the cascade.
-- [ ] Show which field matched and put the notice link next to its lot or date limits. Distinguish exact package codes from text hits and use “No match in the records searched” for empty results. Add reviewed package notices where they improve a specific shopper example.
+- [x] Put a **Try 62969** action near the opening graph. Open Check your cart with that code, show the two Marketside notices and their different date and distribution limits, and use the existing product trace to open the cascade.
+- [x] Show which field matched and put the notice link next to its lot or date limits. Distinguish exact package codes from text hits and use “No match in the records searched” for empty results. Add reviewed package notices where they improve a specific shopper example.
 - [ ] Run the guided flow on a cold load and a repeat visit, including mobile Safari and Chrome. Check loading and error states, keyboard focus from search result to graph, and the evidence behind documented and suspected links.
 
 ## Before submission · Ship

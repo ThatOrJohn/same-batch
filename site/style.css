@@ -62,6 +62,7 @@ p { text-wrap: pretty; }
 .map-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
 .map-heading h1 { font: 500 clamp(2.75rem, 5.1vw, 4.65rem)/.99 Georgia, serif; letter-spacing: -.06em; margin: 0; }
 .map-heading p { color: var(--muted); margin: .55rem 0 0; }
+#try-cart { margin-top: .75rem; }
 .item-picker { position: relative; width: min(100%, 19rem); flex-shrink: 0; }
 #map-item { width: 100%; display: grid; padding: .45rem 2rem .45rem .8rem; text-align: left; background: var(--card); color: var(--ink); border-color: var(--line); }
 #map-item::after { content: "⌄"; position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); }
@@ -87,7 +88,7 @@ button.item-result:hover { background: var(--bg); }
 .map-kind { display: block; color: #abcdba; font: .72rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em; margin-top: 1.25rem; }
 
 .map-action { display: block; text-align: left; }
-button.trace-result { padding: .25rem 0; color: var(--accent); background: transparent; border: none; min-height: 2rem; }
+button.trace-result { padding: .25rem 0; color: var(--accent); background: transparent; border: none; min-height: 2rem; text-align: left; }
 #map-plot { display: block; width: 100%; max-height: 24rem; overflow: visible; }
 .map-edge { fill: none; stroke: #4e7e75; stroke-width: 1.25; }
 .map-labels .label-kind { font: 9px ui-monospace, monospace; fill: #accfc0; letter-spacing: .06em; }
@@ -119,6 +120,9 @@ button.trace-result { padding: .25rem 0; color: var(--accent); background: trans
 .atlas-inspector button.map-action { color: #ffca81; background: none; padding: 0; border: none; min-height: 2.5rem; margin-top: .4rem; }
 .explore-links { flex-wrap: wrap; gap: .5rem 1.1rem; margin-top: .8rem; }
 .package-detail { border-left: 2px solid var(--accent); padding-left: .7rem; margin: .3rem 0; font-size: .9rem; }
+#cart-status:empty { margin: 0; }
+.cart-results > li { border: 1px solid var(--line); border-radius: .6rem; padding: .7rem .9rem; overflow-wrap: anywhere; }
+.cart-match { margin: .1rem 0 .3rem; }
 @media (width < 48rem) {
   .atlas { grid-template-columns: 1fr; }
   .atlas-inspector { border: 0; border-top: 1px solid #385650; }

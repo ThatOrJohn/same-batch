@@ -33,6 +33,7 @@
     <div class="map-heading">
       <div><h1 id="map-h">Explore FDA major product recalls</h1>
         <p>When one supplier's ingredient is recalled and other companies used it, FDA lists the follow-on recalls together as a <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls" target="_blank" rel="noopener">Major Product Recall</a><sup><a href="#fn-major" id="fn-major-ref" aria-describedby="fn-major-label">*</a></sup>. Choose one to see which companies and products it reached.</p>
+        <button type="button" id="try-cart" aria-controls="cart">Try 62969</button>
       </div>
       <div class="item-picker" id="item-picker">
         <button id="map-item" type="button" aria-controls="item-panel" aria-expanded="false" disabled>
@@ -51,7 +52,7 @@
     </div>
     <div class="atlas">
       <div class="atlas-plot">
-        <div id="map-counts" class="atlas-caption" aria-live="polite">Opening the recall graph…</div>
+        <div id="map-counts" class="atlas-caption" tabindex="-1" aria-live="polite">Opening the recall graph…</div>
         <div id="map-viewport"><svg id="map-plot" viewBox="0 0 660 370" role="img" aria-label="Recall cascade, company notices and products"></svg></div>
         <div class="map-tools"><span id="map-drag-hint" hidden>Drag nodes to rearrange</span><button type="button" id="map-back" class="map-back" hidden>Item connections</button></div>
         <div id="map-peek" class="map-peek" hidden><div><small class="map-kind"></small><strong></strong></div><button type="button">Details ↓</button></div>
@@ -96,14 +97,15 @@
     <details id="cart" class="tool">
       <summary><span class="tool-name">Check your cart</span><span class="tool-desc">Search a product name, UPC, PLU or lot code</span></summary>
       <div class="tool-body">
-        <p class="hint">Try “dressing” or “62969”.</p>
+        <p class="hint">Search FDA cascade products, reviewed package notices and food enforcement reports.</p>
         <form id="cart-form" class="row" role="search">
           <label class="grow">Search
-            <input id="cart-q" type="search" value="cilantro dressing" autocomplete="off" spellcheck="false">
+            <input id="cart-q" type="search" placeholder="Try dressing or 62969" autocomplete="off" spellcheck="false">
           </label>
           <button type="submit">Search</button>
         </form>
-        <div id="cart-out" class="out" aria-live="polite"></div>
+        <p id="cart-status" class="small muted" role="status"></p>
+        <div id="cart-out" class="out"></div>
       </div>
     </details>
 

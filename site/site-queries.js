@@ -42,14 +42,23 @@ export const SQ = {
     OPTIONAL MATCH (b)-[:STORE_BRAND_OF]->(st:Retailer)
     RETURN p.id AS id, p.name AS name, b.name AS brand, s.basis AS brand_basis, st.name AS store`,
 
-  // "Check your cart": enforcement records by product text, UPC or lot (BM25, whole words).
+  // Field-specific indexes identify where each enforcement text hit occurred.
   enforcementSearch: `
-    MATCH (e:Enforcement)
-    SEARCH e IN (FULLTEXT INDEX enforcement_text FOR $q LIMIT 12) SCORE AS score
+    CALL {
+      MATCH (e:Enforcement)
+      SEARCH e IN (FULLTEXT INDEX enforcement_product_text FOR $q LIMIT 12) SCORE AS score
+      RETURN e, score, 'product description' AS matched_field
+      UNION ALL
+      MATCH (e:Enforcement)
+      SEARCH e IN (FULLTEXT INDEX enforcement_code_text FOR $q LIMIT 12) SCORE AS score
+      RETURN e, score, 'code information' AS matched_field
+    }
+    WITH e, max(score) AS score, collect(matched_field) AS matched_fields
+    ORDER BY score DESC, e.recall_number LIMIT 12
     OPTIONAL MATCH (e)-[k:IN_CASCADE]->(c:Cascade)
     RETURN e.recall_number AS recall_number, e.firm_name AS firm, e.product AS product,
            e.code_info AS code_info, e.classification AS classification, e.status AS status,
            e.initiated AS initiated, e.reported AS reported, e.source AS source,
-           c.id AS cascade_id, c.label AS cascade, k.status AS link_status, k.basis AS link_basis, score
-    ORDER BY score DESC`,
+           c.id AS cascade_id, c.label AS cascade, k.status AS link_status, k.basis AS link_basis, matched_fields
+    ORDER BY score DESC, recall_number, cascade_id`,
 };

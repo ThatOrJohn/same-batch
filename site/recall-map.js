@@ -111,7 +111,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
   const packageDetail = k => h("div", { class: "atlas-example" }, packageSummary(k, date), link(k.source, "Package source ↗"), h("small", {}, "Recall announced " + date(k.announced)));
   let version = 0, currentItem, currentCascade, item, cascadeRows, selected = 0;
 
-  async function loadItem(id, cascadeId) {
+  async function loadItem(id, cascadeId, recallId) {
     const request = ++version;
     closePanel();
     currentItem = id;
@@ -126,7 +126,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
       const primary = [...item.notices].sort((a, b) =>
         (b.announced || "").localeCompare(a.announced || ""))[0];
       const context = item.notices.find(notice => notice.cascade === cascadeId) || primary;
-      if (context) await openCascade(context.cascade);
+      if (context) await openCascade(context.cascade, recallId);
       else draw();
     } catch (e) { if (request === version) reset(e.message); }
   }
@@ -137,7 +137,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
     return openCascade(id);
   }
 
-  async function openCascade(id) {
+  async function openCascade(id, recallId) {
     const request = ++version;
     currentCascade = id;
     const c = cascades.get(id);
@@ -152,7 +152,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
       if (request !== version) return;
       cascadeRows = result;
       expanded.clear();
-      draw();
+      draw(recallId);
     } catch (e) { if (request === version) reset(e.message); }
   }
 
@@ -172,7 +172,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
   }
   function reach(c) { return button(`Explore ${c.recalls} linked recalls →`, () => openCascade(c.id)); }
 
-  function draw() {
+  function draw(recallId) {
     if (currentCascade ? !cascadeRows : !item) return;
     back.hidden = !currentCascade || !item;
     dragHint.hidden = !currentCascade || !canDrag.matches;
@@ -253,12 +253,13 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
         const open = !compact || expanded.has(r.recall) || featuredNotice(r);
         nodes[rec].collapsed = !open;
         for (const p of r.products) {
-          add("product", p.name, rec, 0, 0, () => [
+          const index = add("product", p.name, rec, 0, 0, () => [
             summary(r.firm, " · ", date(r.announced)), link(r.source, "Company notice ↗"),
             p.product === currentItem
               ? button("Inspect item connections →", showItem)
               : button("Trace this product →", () => loadItem(p.product, c.id))
           ], { featured: p.product === currentItem, notice: r, hidden: !open });
+          if (r.recall === recallId && p.product === currentItem) selected = index;
         }
       }
     }
@@ -383,7 +384,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
   };
   compact = viewport.offsetWidth < 560;
   new ResizeObserver(resized).observe(viewport);
-  canDrag.addEventListener("change", draw);
+  canDrag.addEventListener("change", () => draw());
   peek.querySelector("button").addEventListener("click", () =>
     details.closest(".atlas-inspector").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   if (ordered.length) await chooseCascade(ordered[0].id);
