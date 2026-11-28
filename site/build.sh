@@ -31,9 +31,12 @@ rows = [(r["announced"], r.get("company") or "", c["id"], r.get("notice_url") or
         for c in json.load(open("data/fda/cascades.json"))["cascades"]
         for r in c["rows"] if r.get("announced")]
 day, company, cid, url = max(rows)
-# Scraped URL: link only to https://*.fda.gov, never another scheme or host.
-host = urlparse(url).hostname or ""
-safe = urlparse(url).scheme == "https" and (host == "fda.gov" or host.endswith(".fda.gov"))
+# Scraped URL: link only to a plain https://*.fda.gov URL. Reject anything browsers and
+# urlparse might read differently (backslashes, userinfo, spaces/control characters, ports).
+u = urlparse(url)
+host = u.hostname or ""
+safe = (u.scheme == "https" and u.netloc == host and (host == "fda.gov" or host.endswith(".fda.gov"))
+        and url.isascii() and url.isprintable() and not any(c in url for c in ' \\@'))
 name = (f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(company)}</a>' if safe
         else escape(company))
 recent = f"{name} · {stamp_html(day)}" if company else stamp_html(day)
