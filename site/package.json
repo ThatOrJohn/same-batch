@@ -11,7 +11,8 @@
   "license": "MIT",
   "type": "commonjs",
   "dependencies": {
-    "@relate/relate-wasm": "1.4.0"
+    "@relate/relate-wasm": "1.4.0",
+    "zxing-wasm": "3.1.8"
   },
   "devDependencies": {
     "d3-geo": "3.1.1",

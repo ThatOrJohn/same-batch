@@ -95,7 +95,7 @@
     <p class="hint">More ways to query the same graph. Open one to use it.</p>
 
     <details id="cart" class="tool">
-      <summary><span class="tool-name">Check your cart</span><span class="tool-desc">Search a product name, UPC, PLU or lot code</span></summary>
+      <summary><span class="tool-name">Check your cart</span><span class="tool-desc">Search a product name, UPC, PLU or lot code, or scan a barcode</span></summary>
       <div class="tool-body">
         <p class="hint">Search FDA cascade products, reviewed package notices and food enforcement reports.</p>
         <form id="cart-form" class="row" role="search">
@@ -103,7 +103,11 @@
             <input id="cart-q" type="search" placeholder="Try dressing or 62969" autocomplete="off" spellcheck="false">
           </label>
           <button type="submit">Search</button>
+          <button type="button" id="cart-scan" class="quiet" aria-describedby="cart-scan-note">Scan barcode</button>
+          <input type="file" id="cart-photo" accept="image/*" hidden>
         </form>
+        <p id="cart-scan-note" class="small muted">Scan barcode takes or chooses a photo of the barcode on a package. The photo is read in this browser and is not uploaded.</p>
+        <div id="cart-scan-out" class="scan-out" hidden></div>
         <p id="cart-status" class="small muted" role="status"></p>
         <div id="cart-out" class="out"></div>
       </div>

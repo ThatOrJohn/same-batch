@@ -1,5 +1,6 @@
 import { setupRecallMap, packageSummary } from "./recall-map.js";
 import { SQ } from "./site-queries.js";
+import { barcodeLookup, decodePhoto, lookupProductName } from "./barcode.js";
 
 // ---- worker RPC ------------------------------------------------------------
 const worker = new Worker("./db-worker.js", { type: "module" });
@@ -318,6 +319,7 @@ function productResult(p, traceItem) {
     "product name": "Product name text match",
     "package code": `Exact ${p.code_type} match`,
     "lot prefix": `Lot prefix match (${p.lot_prefix})`,
+    "barcode": p.barcode_match,
   };
   return h("li", {},
     h("strong", {}, item || p.product),
@@ -346,18 +348,41 @@ function enforcementResult(e) {
       h("span", { class: "muted" }, ` ${e.link_basis}`)) : null);
 }
 
-async function cart() {
+// Exact package codes for a barcode: run Q5 once per form the notices print (full UPC,
+// without check digit, 10-digit manufacturer + item), then search enforcement code text.
+async function barcodeSearch(lookup) {
+  const [prodSets, enf] = await Promise.all([
+    Promise.all(lookup.keys.map(({ key }) => query("Q5", { q: key }))),
+    query(SQ.enforcementCode, { pattern: lookup.pattern }),
+  ]);
+  const seen = new Set();
+  const prods = prodSets.flatMap((rows, i) => rows
+    .filter((p) => p.matched_fields.includes("package code") && !seen.has(p.package_id) && seen.add(p.package_id))
+    .map((p) => ({ ...p, matched_fields: ["barcode"], barcode_match: lookup.keys[i].label })));
+  return [prods, enf];
+}
+
+async function cart(lookup = null) {
   const request = ++cartVersion;
   const q = cartInput.value.trim();
   cartOut.replaceChildren();
   if (!/[\p{L}\p{N}]/u.test(q)) return setCartStatus("Enter a product name, UPC, PLU or lot code.");
+  // A typed 12- or 13-digit code with a valid check digit is searched like a scan.
+  const typed = q.replace(/[ .-]/g, "");
+  if (!lookup) {
+    lookup = /^\d{12,13}$/.test(typed) ? barcodeLookup(typed) : null;
+    showScan(lookup, null);
+  }
+  const label = lookup ? `barcode ${lookup.display} (${lookup.format})` : `“${q}”`;
   setCartStatus("Searching…");
   try {
-    const [prods, enf, traceItem] = await Promise.all([query("Q5", { q }), query(SQ.enforcementSearch, { q }), mapReady]);
+    const [[prods, enf], traceItem] = await Promise.all([
+      lookup ? barcodeSearch(lookup) : Promise.all([query("Q5", { q }), query(SQ.enforcementSearch, { q })]),
+      mapReady]);
     if (request !== cartVersion) return;
     const count = prods.length + enf.length;
-    if (!count) return setCartStatus("No match in the records searched");
-    setCartStatus(`${count} ${count === 1 ? "result" : "results"} for “${q}”.`);
+    if (!count) return setCartStatus(`No match for ${label} in the records searched`);
+    setCartStatus(`${count} ${count === 1 ? "result" : "results"} for ${label}.`);
     fill(cartOut,
       prods.length ? [h("h3", {}, "Cascade products and package notices"),
         prods.some((p) => p.source) ? note("Compare your package with each notice’s date or lot limits and distribution.", "hint") : null,
@@ -368,12 +393,83 @@ async function cart() {
   }
 }
 
+// Scan barcode: a photo (camera or library) decoded in the browser, then the search above.
+// The panel shows what was read (number + crop of the photo) so a miss can be told apart
+// from a misread, and offers a product name lookup that only runs when asked.
+const cartPhoto = document.getElementById("cart-photo");
+const scanOut = document.getElementById("cart-scan-out");
+let cropUrl = null;
+
+function showScan(lookup, crop) {
+  // Searching the scanned number again keeps the photo crop.
+  if (crop === null && lookup && cropUrl && scanOut.dataset.digits === lookup.digits.replace(/^0(?=\d{12}$)/, "")) crop = undefined;
+  if (crop !== undefined) {
+    if (cropUrl) URL.revokeObjectURL(cropUrl);
+    cropUrl = crop ? URL.createObjectURL(crop) : null;
+  }
+  scanOut.dataset.digits = lookup ? lookup.digits.replace(/^0(?=\d{12}$)/, "") : "";
+  scanOut.hidden = !lookup;
+  if (!lookup) return scanOut.replaceChildren();
+  const nameOut = h("div", { class: "small" });
+  const lookupBtn = h("button", { type: "button", class: "quiet", onclick: async () => {
+    lookupBtn.disabled = true;
+    fill(nameOut, h("p", { class: "muted" }, "Asking Open Food Facts…"));
+    try {
+      const found = await lookupProductName(lookup);
+      if (!scanOut.contains(nameOut)) return; // a newer scan replaced this one
+      lookupBtn.remove();
+      fill(nameOut, found
+        ? h("p", {}, h("strong", {}, found.name), [found.brands, found.quantity].filter(Boolean).map((t) => ` · ${t}`),
+            h("span", { class: "muted" }, " · name from "), link(found.url, "Open Food Facts ↗"),
+            h("span", { class: "muted" }, " (community-contributed, not FDA)"))
+        : h("p", { class: "muted" }, "Open Food Facts has no product name for this number."));
+    } catch (e) {
+      if (!scanOut.contains(nameOut)) return;
+      lookupBtn.disabled = false;
+      fill(nameOut, h("p", { class: "bad" }, `Name lookup failed. ${e.message}`));
+    }
+  } }, "Look up product name");
+  fill(scanOut,
+    cropUrl ? h("img", { src: cropUrl, alt: `Part of your photo where barcode ${lookup.display} was read` }) : null,
+    h("div", {},
+      h("p", { class: "scan-code" }, lookup.display),
+      h("p", { class: "small muted" }, cropUrl
+        ? `${lookup.format}, check digit valid. Compare with the numbers printed under the bars.`
+        : `${lookup.format}, check digit valid.`),
+      lookupBtn,
+      h("p", { class: "small muted" }, "Sends only this number to Open Food Facts."),
+      nameOut));
+}
+
+document.getElementById("cart-scan").addEventListener("click", () => cartPhoto.click());
+cartPhoto.addEventListener("change", async () => {
+  const file = cartPhoto.files[0];
+  cartPhoto.value = ""; // the same photo can be chosen again
+  if (!file) return;
+  const request = ++cartVersion;
+  cartOut.replaceChildren();
+  showScan(null);
+  setCartStatus("Reading the barcode…");
+  try {
+    const hit = await decodePhoto(file);
+    if (request !== cartVersion) return;
+    const lookup = hit && barcodeLookup(hit.digits, hit.format);
+    if (!lookup) return setCartStatus("No UPC or EAN barcode found in that photo. Try a closer, sharper photo with the whole barcode in view, or type the digits printed under it.", true);
+    cartInput.value = lookup.display;
+    showScan(lookup, hit.crop);
+    cart(lookup);
+  } catch (e) {
+    if (request === cartVersion) setCartStatus(`Could not read that photo. ${e.message}`, true);
+  }
+});
+
 // ---- wire up ----------------------------------------------------------------
 document.getElementById("connect-form").addEventListener("submit", (e) => { e.preventDefault(); connect(); });
 document.getElementById("cart-form").addEventListener("submit", (e) => { e.preventDefault(); cart(); });
 cartInput.addEventListener("input", () => {
   ++cartVersion;
   cartOut.replaceChildren();
+  showScan(null);
   setCartStatus("");
 });
 document.getElementById("try-cart").addEventListener("click", () => {

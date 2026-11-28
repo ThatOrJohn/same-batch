@@ -42,6 +42,18 @@ export const SQ = {
     OPTIONAL MATCH (b)-[:STORE_BRAND_OF]->(st:Retailer)
     RETURN p.id AS id, p.name AS name, b.name AS brand, s.basis AS brand_basis, st.name AS store`,
 
+  // A scanned barcode in enforcement code text, however the report spaces it ($pattern
+  // comes from barcode.js and contains only digits and fixed syntax).
+  enforcementCode: `
+    MATCH (e:Enforcement) WHERE e.code_info =~ $pattern
+    OPTIONAL MATCH (e)-[k:IN_CASCADE]->(c:Cascade)
+    RETURN e.recall_number AS recall_number, e.firm_name AS firm, e.product AS product,
+           e.code_info AS code_info, e.classification AS classification, e.status AS status,
+           e.initiated AS initiated, e.reported AS reported, e.source AS source,
+           c.id AS cascade_id, c.label AS cascade, k.status AS link_status, k.basis AS link_basis,
+           ['code information'] AS matched_fields
+    ORDER BY e.initiated DESC, recall_number, cascade_id LIMIT 12`,
+
   // Field-specific indexes identify where each enforcement text hit occurred.
   enforcementSearch: `
     CALL {

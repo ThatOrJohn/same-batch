@@ -75,7 +75,7 @@ All public, no API keys.
 
 ## Third-party and AI tools
 
-- Runtime: Relate (`@relate/relate-wasm`, Apache-2.0). No other libraries; the pipeline uses only the Python standard library.
+- Runtime: Relate (`@relate/relate-wasm`, Apache-2.0). **Scan barcode** loads the [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) reader (MIT, self-hosted under `vendor/zxing/`) only when someone scans; photos are decoded in the browser and never uploaded. After a scan, **Look up product name** sends only the barcode number to [Open Food Facts](https://world.openfoodfacts.org) (community data, ODbL; no key) and labels the name as coming from there, not FDA. The pipeline uses only the Python standard library.
 - Data: FDA.gov pages and openFDA (public, no keys). Not affiliated with FDA.
 - AI: Claude Code (Anthropic) and Codex (OpenAI) helped write the pipeline, queries and site.
 
