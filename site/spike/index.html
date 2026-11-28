@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Batch · Relate browser spike</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.4; }
+  button { font: inherit; padding: .4rem .8rem; margin-right: .4rem; }
+  #log { font-family: ui-monospace, monospace; font-size: .85rem; white-space: pre-wrap; }
+  .ok { color: green; } .bad { color: #c00; font-weight: 600; }
+  #verdict { font-size: 1.2rem; margin: 1rem 0; }
+</style>
+</head>
+<body>
+<h1>Relate browser spike</h1>
+<p id="ua"></p>
+<p>
+  <button data-mode="opfs">OPFS</button>
+  <button data-mode="opfs" data-wipe="1">OPFS (wipe + reload)</button>
+  <button data-mode="memory">In-memory</button>
+</p>
+<p>For a persistence check, run OPFS, reload the page, and run OPFS again. The second run should say "skipped load".</p>
+<div id="verdict"></div>
+<div id="log"></div>
+<script type="module">
+  const $log = document.getElementById("log"), $v = document.getElementById("verdict");
+  document.getElementById("ua").textContent = navigator.userAgent;
+  const line = (s, cls) => { const d = document.createElement("div"); d.textContent = s; if (cls) d.className = cls; $log.append(d); };
+  let worker, failures;
+
+  function start(mode, wipe) {
+    worker?.terminate(); // releases the OPFS sync handles held by the old worker
+    $log.textContent = ""; $v.textContent = "running…"; $v.className = ""; failures = 0;
+    worker = new Worker("./worker.js", { type: "module" });
+    worker.onerror = (e) => { line(`worker error: ${e.message}`, "bad"); $v.textContent = "FAIL"; $v.className = "bad"; };
+    worker.onmessage = ({ data: m }) => {
+      if (m.kind === "step") line(m.msg);
+      else if (m.kind === "load") line(`  load ${m.i}: ${m.ms.toFixed(1)} ms  ${m.head}…`);
+      else if (m.kind === "counts") {
+        line(`counts ${JSON.stringify(m.counts)}`, m.ok ? "ok" : "bad");
+        if (!m.ok) { failures++; line(`  mismatch: ${JSON.stringify(m.mismatch)}`, "bad"); }
+      } else if (m.kind === "query") {
+        const bad = m.error || m.rows === 0; if (bad) failures++;
+        line(`Q${m.n}: ${m.error ? "ERROR " + m.error : m.rows + " rows"} in ${m.ms.toFixed(1)} ms`, bad ? "bad" : "ok");
+        if (m.first) line(`  first: ${JSON.stringify(m.first)}`);
+      } else if (m.kind === "error") {
+        failures++; line(`ERROR${m.trap ? " (wasm trap: instance dead)" : ""}: ${m.msg}`, "bad");
+        $v.textContent = `FAIL (${mode})`; $v.className = "bad";
+      } else if (m.kind === "done") {
+        line(`total ${m.total.toFixed(0)} ms`);
+        $v.textContent = failures ? `FAIL (${mode}): ${failures} problem(s)` : `PASS (${mode})`;
+        $v.className = failures ? "bad" : "ok";
+        console.log(`[spike] ${$v.textContent}`);
+      }
+    };
+    worker.postMessage({ mode, wipe });
+  }
+  for (const b of document.querySelectorAll("button[data-mode]"))
+    b.onclick = () => start(b.dataset.mode, !!b.dataset.wipe);
+</script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 # Feasibility notes (2026-11-28)
 
-Seed: 5 FDA major-recall cascades, 49 downstream recall rows, 42 firms, 41 brands (`poc/seed.json`).
+Seed: 5 FDA major-recall cascades, 49 downstream recall rows, 42 firms, 41 brands (`pipeline/seed.json`).
 
 ## Verdict
 The graph holds up. The payoff is **across** cascades: the same processors and store brands recur year after year.
 
-## Cross-cascade overlaps (computed by poc/build_seed.py)
+## Cross-cascade overlaps (computed by pipeline/build_seed.py)
 - Firms in 2 cascades: Fresh Creative Foods (cotija '24, cucumbers '24); Taylor Fresh Foods (cotija '24, jalapeños '26); Dairyland/Hardie's (cucumbers '24, jalapeños '26); JFE/Snowfox, Supreme Produce, Walmart (cucumbers '24 and '25); Albertsons (cotija '24, cucumbers '25).
 - Retailers via store brands: Walmart (Marketside, Freshness Guaranteed) 5 of 5; Trader Joe's 3; Sprouts 3; H-E-B 2 (cotija '24, jalapeños '26).
 - Same labels under different processors: Created Fresh and Jack and Olive (Bix Produce '23, Coastal Companies '25). Owner unverified.
@@ -32,8 +32,8 @@ Seeded: jalapeños '26, cucumbers '24 and '25, cotija '24, cantaloupe '23.
 - ~~Draft queries have never run in Relate.~~ All five run on v1.4.0; see below.
 
 ## Relate run (2026-11-28, Relate v1.4.0, CLI on macOS)
-Loaded `poc/seed.json` into `./graph.rl`: 5 Cascade, 49 Recall, 63 Product, 47 Firm, 41 Brand, 6 Retailer, 2 Package, 1 SAME_AS.
-Steps: `python3 poc/flatten_seed.py` → `relate query --database ./graph.rl --fetch-params seed=poc/load_params.json < poc/load.cypher` → `python3 poc/run_queries.py` (exits non-zero if a query fails or returns no rows).
+Loaded `pipeline/seed.json` into `./graph.rl`: 5 Cascade, 49 Recall, 63 Product, 47 Firm, 41 Brand, 6 Retailer, 2 Package, 1 SAME_AS.
+Steps: `python3 pipeline/flatten_seed.py` → `relate query --database ./graph.rl --fetch-params seed=pipeline/load_params.json < pipeline/load.cypher` → `python3 pipeline/run_queries.py` (exits non-zero if a query fails or returns no rows).
 
 ### Dialect and CLI fixes
 - **Little needed changing.** Relate accepted these as written: `ANY SHORTEST` with a `-[]-+` quantified pattern, `collect(DISTINCT …)` + `size()` in `WITH … WHERE`, `SEARCH p IN (FULLTEXT INDEX … FOR $q LIMIT n) SCORE AS score`, `CREATE CONSTRAINT … IF NOT EXISTS`, `CREATE FULLTEXT INDEX … IF NOT EXISTS`. `COLLECT { … }` and `EXISTS { … }` subqueries also work, as do label tests in list comprehensions (`[n IN nodes(p) WHERE n:Recall]`).
@@ -51,3 +51,13 @@ Steps: `python3 poc/flatten_seed.py` → `relate query --database ./graph.rl --f
 - **Q3:** filters on `announced`, because the seed has **no FDA posting dates**; `fda_posted` is null on every recall. The three-dates rule still stands: the parser needs to collect posting dates. Retailer reach uses `NAMES_BRAND`. A product's own `SOLD_AS` takes precedence: FCF Cilantro Dressing (TJ by package list) no longer shows under H-E-B. Each row says whether its link is `product` or `recall names brand`.
 - **SAME_AS:** TJ "Cilantro Salad Dressing" ↔ FCF "Cilantro Dressing" is stored with `status: 'suspected'`. The basis is our own match (SKU 36420 appears inside UPC 00003.64201); no source states the link.
 - Retailers that own store brands (Save Mart, Stater Bros., Bristol Farms) have no Retailer node: `brand_owner` lists only 8 brands. Q2 shows the brand with a null store.
+
+## Browser spike (2026-11-28, `@relate/relate-wasm` 1.4.0, `site/spike/`)
+- **Chrome 158 / macOS: PASS.** WASM init 55 ms, `RelateDb.open("opfs://samebatch")` 82 ms, 15-statement load 125 ms. Counts match the CLI store, and all five queries return the same first rows as the CLI.
+- **OPFS persists across reloads**, full-text index included. The second run skipped the load, and its queries ran in 1–4 ms.
+- `load.cypher` and `queries.cypher` run in the browser unchanged. The worker fetches them and splits them like the CLI runner, and the seed is passed as a single `{seed}` parameter.
+- Engine errors come back in `envelope.error`; they do not throw. The page treats an error, or zero rows, as a failure.
+- Each statement commits on its own (no browser transactions). The worker therefore checks node counts after loading, to catch a partial load.
+- One worker holds the OPFS handles. A second tab on the same store will conflict; not tested yet.
+- **Safari / macOS: PASS** (tested by John). OPFS wipe-and-load, OPFS persistence after reload, and in-memory all pass, with the same counts and first rows as Chrome. Load took 125 ms with OPFS and 131 ms in memory. Warm queries ran in 4–17 ms (Chrome: 1–4 ms). Safari rounds `performance.now()` to whole milliseconds.
+- **Verdict:** OPFS works in both browsers, so no fallback is needed. In-memory works too, if a page ever needs a store outside a worker.

@@ -1,0 +1,1051 @@
+{
+ "cascades": [
+  {
+   "id": "rizo-lopez-2024",
+   "title": "Rizo-López Foods dairy (cotija), Listeria",
+   "hazard": "Listeria monocytogenes",
+   "root": "Rizo-López Foods",
+   "root_date": "2024-01-11",
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk"
+  },
+  {
+   "id": "agrotato-cucumbers-2024",
+   "title": "Agrotato cucumbers (Sonora, MX), Salmonella",
+   "hazard": "Salmonella",
+   "root": "Agrotato S.A. de C.V.",
+   "root_date": "2024-11-27",
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora"
+  },
+  {
+   "id": "bedner-cucumbers-2025",
+   "title": "Bedner Growers cucumbers (FL), Salmonella",
+   "hazard": "Salmonella",
+   "root": "Bedner Growers",
+   "root_date": "2025-05-19",
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk"
+  },
+  {
+   "id": "cantaloupe-2023",
+   "title": "Cantaloupes (TruFresh / Crown Jewels / Dulcinea), Salmonella",
+   "hazard": "Salmonella",
+   "root": "Sofia Produce (TruFresh)",
+   "root_date": "2023-11-09",
+   "source": "https://www.fda.gov/safety/major-product-recalls/2023-recalls-food-products-associated-cantaloupes-due-potential-risk-salmonella"
+  },
+  {
+   "id": "jalapenos-2026",
+   "title": "Jalapeños (Sinaloa, MX) via Coast Citrus, Salmonella",
+   "hazard": "Salmonella",
+   "root": "Coast Citrus Distributors",
+   "root_date": "2026-07-22",
+   "source": "https://www.fda.gov/safety/major-product-recalls/2026-recalls-food-products-associated-fresh-jalapenos-sinaloa-mexico-and-distributed-coast-citrus"
+  }
+ ],
+ "recalls": [
+  {
+   "id": "rizo-lopez-2024|Trader Joe's Company|2024-02-07",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Trader Joe's Company",
+   "announced": "2024-02-07",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Trader Joe's Company|Chicken Enchiladas Verde",
+     "name": "Chicken Enchiladas Verde"
+    },
+    {
+     "id": "Trader Joe's Company|Cilantro Salad Dressing",
+     "name": "Cilantro Salad Dressing"
+    },
+    {
+     "id": "Trader Joe's Company|Elote Chopped Salad Kit",
+     "name": "Elote Chopped Salad Kit"
+    },
+    {
+     "id": "Trader Joe's Company|Southwest Salad",
+     "name": "Southwest Salad"
+    }
+   ],
+   "brands": [
+    "Trader Joe's"
+   ],
+   "product_brand": "Trader Joe's"
+  },
+  {
+   "id": "rizo-lopez-2024|Simply Fresh LLC|2024-02-07",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Simply Fresh LLC",
+   "announced": "2024-02-07",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Simply Fresh LLC|Black Bean 6 Layer Dip",
+     "name": "Black Bean 6 Layer Dip"
+    }
+   ],
+   "brands": [
+    "Rojo's"
+   ],
+   "product_brand": "Rojo's"
+  },
+  {
+   "id": "rizo-lopez-2024|Fresh Creative Foods|2024-02-07",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Fresh Creative Foods",
+   "announced": "2024-02-07",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Fresh Creative Foods|Cilantro Lime Crema",
+     "name": "Cilantro Lime Crema"
+    },
+    {
+     "id": "Fresh Creative Foods|Everything Sauce Fiesta",
+     "name": "Everything Sauce Fiesta"
+    },
+    {
+     "id": "Fresh Creative Foods|Cilantro Cotija Dressing",
+     "name": "Cilantro Cotija Dressing"
+    },
+    {
+     "id": "Fresh Creative Foods|Poblano Caesar Dressing",
+     "name": "Poblano Caesar Dressing"
+    },
+    {
+     "id": "Fresh Creative Foods|Cilantro Dressing",
+     "name": "Cilantro Dressing"
+    },
+    {
+     "id": "Fresh Creative Foods|Street Taco Express Meal Kit",
+     "name": "Street Taco Express Meal Kit"
+    }
+   ],
+   "brands": [
+    "Don Pancho",
+    "H-E-B",
+    "Trader Joe's"
+   ],
+   "product_brand": null
+  },
+  {
+   "id": "rizo-lopez-2024|Ready Pac Foods|2024-02-08",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Ready Pac Foods",
+   "announced": "2024-02-08",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Ready Pac Foods|Southwest Chopped Salad Kit",
+     "name": "Southwest Chopped Salad Kit"
+    },
+    {
+     "id": "Ready Pac Foods|Bacon Ranch Crunch Kit",
+     "name": "Bacon Ranch Crunch Kit"
+    },
+    {
+     "id": "Ready Pac Foods|Fresh Mex Chopped Kit",
+     "name": "Fresh Mex Chopped Kit"
+    },
+    {
+     "id": "Ready Pac Foods|Queso Crunch Salad Kit",
+     "name": "Queso Crunch Salad Kit"
+    }
+   ],
+   "brands": [],
+   "product_brand": null
+  },
+  {
+   "id": "rizo-lopez-2024|BrightFarms|2024-02-08",
+   "cascade": "rizo-lopez-2024",
+   "firm": "BrightFarms",
+   "announced": "2024-02-08",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "BrightFarms|Southwest Chipotle Crunch Kit",
+     "name": "Southwest Chipotle Crunch Kit"
+    }
+   ],
+   "brands": [],
+   "product_brand": null
+  },
+  {
+   "id": "rizo-lopez-2024|Fresh Express|2024-02-08",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Fresh Express",
+   "announced": "2024-02-08",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Fresh Express|Salsa! Ensalada Kit",
+     "name": "Salsa! Ensalada Kit"
+    },
+    {
+     "id": "Fresh Express|Southwest Chopped Salad Kit",
+     "name": "Southwest Chopped Salad Kit"
+    }
+   ],
+   "brands": [
+    "Marketside"
+   ],
+   "product_brand": "Marketside"
+  },
+  {
+   "id": "rizo-lopez-2024|Albertsons Companies|2024-02-08",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Albertsons Companies",
+   "announced": "2024-02-08",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Albertsons Companies|Chicken Taco Kits and Meals",
+     "name": "Chicken Taco Kits and Meals"
+    }
+   ],
+   "brands": [
+    "Albertsons"
+   ],
+   "product_brand": "Albertsons"
+  },
+  {
+   "id": "rizo-lopez-2024|Braga Fresh|2024-02-09",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Braga Fresh",
+   "announced": "2024-02-09",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Braga Fresh|Bacon Ranch Crunch Chopped Salad Kit",
+     "name": "Bacon Ranch Crunch Chopped Salad Kit"
+    }
+   ],
+   "brands": [
+    "Marketside"
+   ],
+   "product_brand": "Marketside"
+  },
+  {
+   "id": "rizo-lopez-2024|Taylor Fresh Foods|2024-02-09",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Taylor Fresh Foods",
+   "announced": "2024-02-09",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Taylor Fresh Foods|Bacon Ranch Crunch Salad Kit",
+     "name": "Bacon Ranch Crunch Salad Kit"
+    }
+   ],
+   "brands": [
+    "Marketside"
+   ],
+   "product_brand": "Marketside"
+  },
+  {
+   "id": "rizo-lopez-2024|Fresh and Ready Foods|2024-02-09",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Fresh and Ready Foods",
+   "announced": "2024-02-09",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Fresh and Ready Foods|Torta sandwiches",
+     "name": "Torta sandwiches"
+    }
+   ],
+   "brands": [],
+   "product_brand": null
+  },
+  {
+   "id": "rizo-lopez-2024|Dole Fresh Vegetables|2024-02-09",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Dole Fresh Vegetables",
+   "announced": "2024-02-09",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Dole Fresh Vegetables|Salad kits",
+     "name": "Salad kits"
+    }
+   ],
+   "brands": [],
+   "product_brand": null
+  },
+  {
+   "id": "rizo-lopez-2024|The Save Mart Companies|2024-02-09",
+   "cascade": "rizo-lopez-2024",
+   "firm": "The Save Mart Companies",
+   "announced": "2024-02-09",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "The Save Mart Companies|Chicken Street Taco Kit",
+     "name": "Chicken Street Taco Kit"
+    }
+   ],
+   "brands": [
+    "Save Mart"
+   ],
+   "product_brand": "Save Mart"
+  },
+  {
+   "id": "rizo-lopez-2024|Stater Bros. Markets|2024-02-09",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Stater Bros. Markets",
+   "announced": "2024-02-09",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Stater Bros. Markets|Chicken Street Taco Kit",
+     "name": "Chicken Street Taco Kit"
+    }
+   ],
+   "brands": [
+    "Stater Bros."
+   ],
+   "product_brand": "Stater Bros."
+  },
+  {
+   "id": "rizo-lopez-2024|The Perfect Bite Co.|2024-02-10",
+   "cascade": "rizo-lopez-2024",
+   "firm": "The Perfect Bite Co.",
+   "announced": "2024-02-10",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "The Perfect Bite Co.|Mexican Style Street Corn Bites",
+     "name": "Mexican Style Street Corn Bites"
+    }
+   ],
+   "brands": [],
+   "product_brand": null
+  },
+  {
+   "id": "rizo-lopez-2024|Sprouts Farmers Market|2024-02-12",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Sprouts Farmers Market",
+   "announced": "2024-02-12",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Sprouts Farmers Market|Chicken Street Taco Kit",
+     "name": "Chicken Street Taco Kit"
+    }
+   ],
+   "brands": [
+    "Sprouts"
+   ],
+   "product_brand": "Sprouts"
+  },
+  {
+   "id": "rizo-lopez-2024|Rico Brand|2024-02-12",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Rico Brand",
+   "announced": "2024-02-12",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Rico Brand|Enchiladas",
+     "name": "Enchiladas"
+    }
+   ],
+   "brands": [],
+   "product_brand": null
+  },
+  {
+   "id": "rizo-lopez-2024|MG Foods|2024-02-13",
+   "cascade": "rizo-lopez-2024",
+   "firm": "MG Foods",
+   "announced": "2024-02-13",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "MG Foods|Ham & Cotija Torta Sandwich",
+     "name": "Ham & Cotija Torta Sandwich"
+    }
+   ],
+   "brands": [],
+   "product_brand": null
+  },
+  {
+   "id": "rizo-lopez-2024|Bristol Farms|2024-02-14",
+   "cascade": "rizo-lopez-2024",
+   "firm": "Bristol Farms",
+   "announced": "2024-02-14",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "products": [
+    {
+     "id": "Bristol Farms|Chicken Taco Kit",
+     "name": "Chicken Taco Kit"
+    }
+   ],
+   "brands": [
+    "Bristol Farms"
+   ],
+   "product_brand": "Bristol Farms"
+  },
+  {
+   "id": "agrotato-cucumbers-2024|SunFed Produce|2024-11-27",
+   "cascade": "agrotato-cucumbers-2024",
+   "firm": "SunFed Produce",
+   "announced": "2024-11-27",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
+   "products": [
+    {
+     "id": "SunFed Produce|Whole cucumbers",
+     "name": "Whole cucumbers"
+    }
+   ],
+   "brands": [
+    "SunFed"
+   ],
+   "product_brand": "SunFed"
+  },
+  {
+   "id": "agrotato-cucumbers-2024|Baloian Farms|2024-11-29",
+   "cascade": "agrotato-cucumbers-2024",
+   "firm": "Baloian Farms",
+   "announced": "2024-11-29",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
+   "products": [
+    {
+     "id": "Baloian Farms|Whole fresh American cucumbers",
+     "name": "Whole fresh American cucumbers"
+    }
+   ],
+   "brands": [
+    "PAM PAK"
+   ],
+   "product_brand": "PAM PAK"
+  },
+  {
+   "id": "agrotato-cucumbers-2024|Russ Davis Wholesale|2024-12-01",
+   "cascade": "agrotato-cucumbers-2024",
+   "firm": "Russ Davis Wholesale",
+   "announced": "2024-12-01",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
+   "products": [
+    {
+     "id": "Russ Davis Wholesale|Cucumbers and salads with kit",
+     "name": "Cucumbers and salads with kit"
+    }
+   ],
+   "brands": [
+    "Crazy Fresh"
+   ],
+   "product_brand": "Crazy Fresh"
+  },
+  {
+   "id": "agrotato-cucumbers-2024|Walmart Inc.|2024-12-03",
+   "cascade": "agrotato-cucumbers-2024",
+   "firm": "Walmart Inc.",
+   "announced": "2024-12-03",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
+   "products": [
+    {
+     "id": "Walmart Inc.|Cut cucumber slices",
+     "name": "Cut cucumber slices"
+    }
+   ],
+   "brands": [
+    "Marketside"
+   ],
+   "product_brand": "Marketside"
+  },
+  {
+   "id": "agrotato-cucumbers-2024|JFE Franchising|2024-12-04",
+   "cascade": "agrotato-cucumbers-2024",
+   "firm": "JFE Franchising",
+   "announced": "2024-12-04",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
+   "products": [
+    {
+     "id": "JFE Franchising|Products with cucumbers",
+     "name": "Products with cucumbers"
+    }
+   ],
+   "brands": [
+    "Snowfox"
+   ],
+   "product_brand": "Snowfox"
+  },
+  {
+   "id": "agrotato-cucumbers-2024|Supreme Produce|2024-12-04",
+   "cascade": "agrotato-cucumbers-2024",
+   "firm": "Supreme Produce",
+   "announced": "2024-12-04",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
+   "products": [
+    {
+     "id": "Supreme Produce|Items with cucumbers",
+     "name": "Items with cucumbers"
+    }
+   ],
+   "brands": [
+    "Supreme Produce"
+   ],
+   "product_brand": "Supreme Produce"
+  },
+  {
+   "id": "agrotato-cucumbers-2024|Yummi Sushi|2024-12-04",
+   "cascade": "agrotato-cucumbers-2024",
+   "firm": "Yummi Sushi",
+   "announced": "2024-12-04",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
+   "products": [
+    {
+     "id": "Yummi Sushi|Sushi with cucumber",
+     "name": "Sushi with cucumber"
+    }
+   ],
+   "brands": [
+    "Yummi Sushi"
+   ],
+   "product_brand": "Yummi Sushi"
+  },
+  {
+   "id": "agrotato-cucumbers-2024|Dairyland Produce (Hardie's Fresh Foods)|2024-12-05",
+   "cascade": "agrotato-cucumbers-2024",
+   "firm": "Dairyland Produce (Hardie's Fresh Foods)",
+   "announced": "2024-12-05",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
+   "products": [
+    {
+     "id": "Dairyland Produce (Hardie's Fresh Foods)|Whole cucumbers",
+     "name": "Whole cucumbers"
+    }
+   ],
+   "brands": [
+    "Dairyland Produce"
+   ],
+   "product_brand": "Dairyland Produce"
+  },
+  {
+   "id": "agrotato-cucumbers-2024|F&S Fresh Foods|2024-12-06",
+   "cascade": "agrotato-cucumbers-2024",
+   "firm": "F&S Fresh Foods",
+   "announced": "2024-12-06",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
+   "products": [
+    {
+     "id": "F&S Fresh Foods|Mediterranean party tray",
+     "name": "Mediterranean party tray"
+    }
+   ],
+   "brands": [
+    "F&S Fresh Foods"
+   ],
+   "product_brand": "F&S Fresh Foods"
+  },
+  {
+   "id": "agrotato-cucumbers-2024|Fresh Creative Foods|2024-12-06",
+   "cascade": "agrotato-cucumbers-2024",
+   "firm": "Fresh Creative Foods",
+   "announced": "2024-12-06",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
+   "products": [
+    {
+     "id": "Fresh Creative Foods|Beef & Lamb Gyro Express Meal Kits",
+     "name": "Beef & Lamb Gyro Express Meal Kits"
+    }
+   ],
+   "brands": [
+    "Fresh Creative Foods"
+   ],
+   "product_brand": "Fresh Creative Foods"
+  },
+  {
+   "id": "agrotato-cucumbers-2024|Reser's Fine Foods|2024-12-09",
+   "cascade": "agrotato-cucumbers-2024",
+   "firm": "Reser's Fine Foods",
+   "announced": "2024-12-09",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
+   "products": [
+    {
+     "id": "Reser's Fine Foods|Gyro Family Kit",
+     "name": "Gyro Family Kit"
+    }
+   ],
+   "brands": [
+    "Sprouts"
+   ],
+   "product_brand": "Sprouts"
+  },
+  {
+   "id": "bedner-cucumbers-2025|Ukrop's Homestyle Foods|2025-05-21",
+   "cascade": "bedner-cucumbers-2025",
+   "firm": "Ukrop's Homestyle Foods",
+   "announced": "2025-05-21",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk",
+   "products": [
+    {
+     "id": "Ukrop's Homestyle Foods|Marinated cucumber salad",
+     "name": "Marinated cucumber salad"
+    }
+   ],
+   "brands": [
+    "Ukrop's"
+   ],
+   "product_brand": "Ukrop's"
+  },
+  {
+   "id": "bedner-cucumbers-2025|Big Y Foods|2025-05-21",
+   "cascade": "bedner-cucumbers-2025",
+   "firm": "Big Y Foods",
+   "announced": "2025-05-21",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk",
+   "products": [
+    {
+     "id": "Big Y Foods|Subs, wraps, paninis",
+     "name": "Subs, wraps, paninis"
+    }
+   ],
+   "brands": [
+    "Big Y"
+   ],
+   "product_brand": "Big Y"
+  },
+  {
+   "id": "bedner-cucumbers-2025|The Coastal Companies|2025-05-22",
+   "cascade": "bedner-cucumbers-2025",
+   "firm": "The Coastal Companies",
+   "announced": "2025-05-22",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk",
+   "products": [
+    {
+     "id": "The Coastal Companies|Salads, salsas with cucumbers",
+     "name": "Salads, salsas with cucumbers"
+    }
+   ],
+   "brands": [
+    "East Coast Fresh",
+    "TOPS",
+    "Wellsley Farms",
+    "WEIS",
+    "Ahold",
+    "Jack and Olive",
+    "Created Fresh",
+    "Spring and Sprout"
+   ],
+   "product_brand": null
+  },
+  {
+   "id": "bedner-cucumbers-2025|PennRose Farms|2025-05-22",
+   "cascade": "bedner-cucumbers-2025",
+   "firm": "PennRose Farms",
+   "announced": "2025-05-22",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk",
+   "products": [
+    {
+     "id": "PennRose Farms|Whole cucumbers",
+     "name": "Whole cucumbers"
+    }
+   ],
+   "brands": [
+    "PennRose Farms"
+   ],
+   "product_brand": "PennRose Farms"
+  },
+  {
+   "id": "bedner-cucumbers-2025|Walmart Inc.|2025-05-22",
+   "cascade": "bedner-cucumbers-2025",
+   "firm": "Walmart Inc.",
+   "announced": "2025-05-22",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk",
+   "products": [
+    {
+     "id": "Walmart Inc.|Fresh-cut cucumber slices",
+     "name": "Fresh-cut cucumber slices"
+    }
+   ],
+   "brands": [
+    "Marketside"
+   ],
+   "product_brand": "Marketside"
+  },
+  {
+   "id": "bedner-cucumbers-2025|Albertsons Companies|2025-05-22",
+   "cascade": "bedner-cucumbers-2025",
+   "firm": "Albertsons Companies",
+   "announced": "2025-05-22",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk",
+   "products": [
+    {
+     "id": "Albertsons Companies|Greek salad",
+     "name": "Greek salad"
+    }
+   ],
+   "brands": [
+    "Albertsons",
+    "Star Market"
+   ],
+   "product_brand": null
+  },
+  {
+   "id": "bedner-cucumbers-2025|JFE Franchising|2025-05-23",
+   "cascade": "bedner-cucumbers-2025",
+   "firm": "JFE Franchising",
+   "announced": "2025-05-23",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk",
+   "products": [
+    {
+     "id": "JFE Franchising|Cucumber items and sushi",
+     "name": "Cucumber items and sushi"
+    }
+   ],
+   "brands": [
+    "Snowfox"
+   ],
+   "product_brand": "Snowfox"
+  },
+  {
+   "id": "bedner-cucumbers-2025|Supreme Produce|2025-05-26",
+   "cascade": "bedner-cucumbers-2025",
+   "firm": "Supreme Produce",
+   "announced": "2025-05-26",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk",
+   "products": [
+    {
+     "id": "Supreme Produce|Cucumbers",
+     "name": "Cucumbers"
+    },
+    {
+     "id": "Supreme Produce|salad and vegetable trays",
+     "name": "salad and vegetable trays"
+    }
+   ],
+   "brands": [
+    "Supreme Produce"
+   ],
+   "product_brand": "Supreme Produce"
+  },
+  {
+   "id": "bedner-cucumbers-2025|Isabelle's Kitchen|2025-05-28",
+   "cascade": "bedner-cucumbers-2025",
+   "firm": "Isabelle's Kitchen",
+   "announced": "2025-05-28",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk",
+   "products": [
+    {
+     "id": "Isabelle's Kitchen|Salads with cucumbers",
+     "name": "Salads with cucumbers"
+    }
+   ],
+   "brands": [
+    "Kings",
+    "Isabelle's Kitchen",
+    "Maple Avenue Foods"
+   ],
+   "product_brand": null
+  },
+  {
+   "id": "cantaloupe-2023|Vinyard Fruit and Vegetable|2023-11-14",
+   "cascade": "cantaloupe-2023",
+   "firm": "Vinyard Fruit and Vegetable",
+   "announced": "2023-11-14",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2023-recalls-food-products-associated-cantaloupes-due-potential-risk-salmonella",
+   "products": [
+    {
+     "id": "Vinyard Fruit and Vegetable|Cantaloupe chunks",
+     "name": "Cantaloupe chunks"
+    },
+    {
+     "id": "Vinyard Fruit and Vegetable|fruit mixes",
+     "name": "fruit mixes"
+    }
+   ],
+   "brands": [
+    "Vinyard"
+   ],
+   "product_brand": "Vinyard"
+  },
+  {
+   "id": "cantaloupe-2023|CF Dallas|2023-11-22",
+   "cascade": "cantaloupe-2023",
+   "firm": "CF Dallas",
+   "announced": "2023-11-22",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2023-recalls-food-products-associated-cantaloupes-due-potential-risk-salmonella",
+   "products": [
+    {
+     "id": "CF Dallas|Fresh-cut fruit",
+     "name": "Fresh-cut fruit"
+    }
+   ],
+   "brands": [
+    "RaceTrac",
+    "Freshness Guaranteed"
+   ],
+   "product_brand": null
+  },
+  {
+   "id": "cantaloupe-2023|Kwik Trip|2023-11-28",
+   "cascade": "cantaloupe-2023",
+   "firm": "Kwik Trip",
+   "announced": "2023-11-28",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2023-recalls-food-products-associated-cantaloupes-due-potential-risk-salmonella",
+   "products": [
+    {
+     "id": "Kwik Trip|Fruit cups and trays",
+     "name": "Fruit cups and trays"
+    }
+   ],
+   "brands": [
+    "Kwik Trip"
+   ],
+   "product_brand": "Kwik Trip"
+  },
+  {
+   "id": "cantaloupe-2023|Bix Produce|2023-11-28",
+   "cascade": "cantaloupe-2023",
+   "firm": "Bix Produce",
+   "announced": "2023-11-28",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2023-recalls-food-products-associated-cantaloupes-due-potential-risk-salmonella",
+   "products": [
+    {
+     "id": "Bix Produce|Fruit cups",
+     "name": "Fruit cups"
+    }
+   ],
+   "brands": [
+    "Created Fresh",
+    "Jack and Olive"
+   ],
+   "product_brand": null
+  },
+  {
+   "id": "cantaloupe-2023|GHGA|2023-11-29",
+   "cascade": "cantaloupe-2023",
+   "firm": "GHGA",
+   "announced": "2023-11-29",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2023-recalls-food-products-associated-cantaloupes-due-potential-risk-salmonella",
+   "products": [
+    {
+     "id": "GHGA|Fruit cups and trays",
+     "name": "Fruit cups and trays"
+    }
+   ],
+   "brands": [
+    "Sprouts",
+    "Trader Joe's"
+   ],
+   "product_brand": null
+  },
+  {
+   "id": "cantaloupe-2023|TGD Cuts|2023-12-05",
+   "cascade": "cantaloupe-2023",
+   "firm": "TGD Cuts",
+   "announced": "2023-12-05",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2023-recalls-food-products-associated-cantaloupes-due-potential-risk-salmonella",
+   "products": [
+    {
+     "id": "TGD Cuts|Fresh-cut fruit",
+     "name": "Fresh-cut fruit"
+    }
+   ],
+   "brands": [],
+   "product_brand": null
+  },
+  {
+   "id": "jalapenos-2026|NatureBest Precut & Produce|2026-08-08",
+   "cascade": "jalapenos-2026",
+   "firm": "NatureBest Precut & Produce",
+   "announced": "2026-08-08",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2026-recalls-food-products-associated-fresh-jalapenos-sinaloa-mexico-and-distributed-coast-citrus",
+   "products": [
+    {
+     "id": "NatureBest Precut & Produce|Pico de gallo, stuffed mushrooms, soup mix",
+     "name": "Pico de gallo, stuffed mushrooms, soup mix"
+    }
+   ],
+   "brands": [
+    "NatureBest",
+    "H-E-B"
+   ],
+   "product_brand": null
+  },
+  {
+   "id": "jalapenos-2026|Taylor Fresh Foods|2026-08-09",
+   "cascade": "jalapenos-2026",
+   "firm": "Taylor Fresh Foods",
+   "announced": "2026-08-09",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2026-recalls-food-products-associated-fresh-jalapenos-sinaloa-mexico-and-distributed-coast-citrus",
+   "products": [
+    {
+     "id": "Taylor Fresh Foods|Dips, salsa, guacamole with jalapeño",
+     "name": "Dips, salsa, guacamole with jalapeño"
+    }
+   ],
+   "brands": [
+    "Trader Joe's",
+    "Freshness Guaranteed"
+   ],
+   "product_brand": null
+  },
+  {
+   "id": "jalapenos-2026|Salata Dressings|2026-08-11",
+   "cascade": "jalapenos-2026",
+   "firm": "Salata Dressings",
+   "announced": "2026-08-11",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2026-recalls-food-products-associated-fresh-jalapenos-sinaloa-mexico-and-distributed-coast-citrus",
+   "products": [
+    {
+     "id": "Salata Dressings|Jalapeño avocado dressing",
+     "name": "Jalapeño avocado dressing"
+    }
+   ],
+   "brands": [
+    "Salata"
+   ],
+   "product_brand": "Salata"
+  },
+  {
+   "id": "jalapenos-2026|Whole Foods Market|2026-08-12",
+   "cascade": "jalapenos-2026",
+   "firm": "Whole Foods Market",
+   "announced": "2026-08-12",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2026-recalls-food-products-associated-fresh-jalapenos-sinaloa-mexico-and-distributed-coast-citrus",
+   "products": [
+    {
+     "id": "Whole Foods Market|Salsas, guacamole, pico",
+     "name": "Salsas, guacamole, pico"
+    }
+   ],
+   "brands": [
+    "Whole Foods Market"
+   ],
+   "product_brand": "Whole Foods Market"
+  },
+  {
+   "id": "jalapenos-2026|Dairyland Produce (Hardie's Fresh Foods)|2026-08-12",
+   "cascade": "jalapenos-2026",
+   "firm": "Dairyland Produce (Hardie's Fresh Foods)",
+   "announced": "2026-08-12",
+   "fda_posted": null,
+   "source": "https://www.fda.gov/safety/major-product-recalls/2026-recalls-food-products-associated-fresh-jalapenos-sinaloa-mexico-and-distributed-coast-citrus",
+   "products": [
+    {
+     "id": "Dairyland Produce (Hardie's Fresh Foods)|Jalapeño peppers 5-lb",
+     "name": "Jalapeño peppers 5-lb"
+    }
+   ],
+   "brands": [
+    "Dairyland Produce"
+   ],
+   "product_brand": "Dairyland Produce"
+  }
+ ],
+ "owners": [
+  {
+   "brand": "Marketside",
+   "retailer": "Walmart"
+  },
+  {
+   "brand": "Freshness Guaranteed",
+   "retailer": "Walmart"
+  },
+  {
+   "brand": "H-E-B",
+   "retailer": "H-E-B"
+  },
+  {
+   "brand": "Trader Joe's",
+   "retailer": "Trader Joe's"
+  },
+  {
+   "brand": "Sprouts",
+   "retailer": "Sprouts"
+  },
+  {
+   "brand": "Whole Foods Market",
+   "retailer": "Whole Foods Market"
+  },
+  {
+   "brand": "Albertsons",
+   "retailer": "Albertsons"
+  },
+  {
+   "brand": "Star Market",
+   "retailer": "Albertsons"
+  }
+ ],
+ "packages": [
+  {
+   "product": "Fresh Creative Foods|Poblano Caesar Dressing",
+   "brand": "H-E-B",
+   "size": "12 oz bottle",
+   "upc": "41220.94807",
+   "use_by_start": "2024-01-14",
+   "use_by_end": "2024-03-31",
+   "date_location": "Below label on bottle",
+   "source": "https://www.fda.gov/media/176078/download"
+  },
+  {
+   "product": "Fresh Creative Foods|Cilantro Dressing",
+   "brand": "Trader Joe's",
+   "size": "12 oz bottle",
+   "upc": "00003.64201",
+   "use_by_start": "2024-02-19",
+   "use_by_end": "2024-05-14",
+   "date_location": "Below label on bottle",
+   "source": "https://www.fda.gov/media/176078/download"
+  }
+ ],
+ "same_as": [
+  {
+   "a": "Trader Joe's Company|Cilantro Salad Dressing",
+   "b": "Fresh Creative Foods|Cilantro Dressing",
+   "status": "suspected",
+   "basis": "TJ SKU 36420 appears inside FCF UPC 00003.64201",
+   "source": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/trader-joes-recalls-certain-products-containing-cotija-cheese-because-they-may-be-contaminated",
+   "source_b": "https://www.fda.gov/media/176078/download"
+  }
+ ]
+}

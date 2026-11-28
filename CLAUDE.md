@@ -19,13 +19,13 @@ A static site that traces how one recalled ingredient reaches products sold unde
 
 ## Relate facts that constrain design (verified in docs 11/27)
 - Browser build **cannot open `.rl` files or URLs**; only `:memory:` or `opfs://name`, and OPFS needs a dedicated worker. No transactions in the browser; each statement commits alone.
-- Browser verified on Chrome only. John tests Safari + Chrome — test OPFS on Safari early.
+- Browser spike (`site/spike/`) passes on Chrome and Safari, OPFS persistence included (11/28).
 - Shortest-path selectors count hops; **no weighted paths**.
 - Full-text (BM25, no stemming/phrases) and vector search exist in WASM; embeddings are user-supplied.
 - Points + radius/bbox only; no polygons.
 - Cypher dialect differs from Neo4j — check `relate agent-context` and docs `reference/cypher/differences-from-neo4j`.
 
-## Data model (draft — see poc/queries.cypher)
+## Data model (draft — see pipeline/queries.cypher)
 Cascade → ROOTED_AT → Firm; Recall → PART_OF → Cascade; Recall → ISSUED_BY → Firm; Recall → COVERS → Product; Product → SOLD_AS → Brand → STORE_BRAND_OF → Retailer; Product → SAME_AS → Product (entity resolution, flagged with basis + source); Package → OF → Product. Every edge keeps `source` URL and `published` date.
 Keep three dates distinct: company announcement, FDA posting, package use-by.
 
@@ -35,7 +35,7 @@ Keep three dates distinct: company announcement, FDA posting, package use-by.
 - Brand → retailer ownership only for well-established store brands; leave others blank.
 
 ## Current state
-- `poc/` (gitignored scratch): `build_seed.py` → `seed.json` (5 cascades, 49 rows, transcribed by a page reader — may be incomplete); `flatten_seed.py` → `load_params.json`; `load.cypher` (schema + load); `queries.cypher` (5 queries, **all run on Relate v1.4.0**); `run_queries.py`.
+- `pipeline/`: `build_seed.py` → `seed.json` (5 cascades, 49 rows, transcribed by a page reader — may be incomplete); `flatten_seed.py` → `load_params.json` (the JSON both the CLI and browser load); `load.cypher` (schema + load); `queries.cypher` (5 queries, **all run on Relate v1.4.0**); `run_queries.py`.
 - `./graph.rl`: local store built from the seed (untracked).
 - `docs/feasibility.md`: findings, dialect fixes, model changes (NAMES_BRAND). `docs/plan.md`: dated plan.
 - Seed has no FDA posting dates; Q3 filters on announcement date until the parser collects them.

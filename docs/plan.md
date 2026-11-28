@@ -3,12 +3,12 @@
 Order matters: prove the data and Relate before building UI.
 
 ## Sat 11/28 – Sun 11/29 · Prove Relate works
-- [ ] Load `poc/seed.json` into `./graph.rl` with the CLI; verify counts.
-- [ ] Make the five queries in `poc/queries.cypher` run; record dialect fixes.
-- [ ] Browser spike: Relate WASM in a dedicated worker, OPFS store, load seed via `UNWIND $rows`, run Q1. **Test Safari and Chrome.**
+- [x] Load `pipeline/seed.json` into `./graph.rl` with the CLI; verify counts.
+- [x] Make the five queries in `pipeline/queries.cypher` run; record dialect fixes.
+- [x] Browser spike: Relate WASM in a dedicated worker, OPFS store, load seed via `UNWIND $rows`, run Q1. **Test Safari and Chrome.**
 
 ## Mon 11/30 – Wed 12/2 · Real data pipeline
-- [ ] HTML parser for all 17 FDA major-recall pages; diff against `poc/seed.json`.
+- [ ] HTML parser for all 17 FDA major-recall pages; diff against `pipeline/seed.json`.
 - [ ] Pull linked notices/PDFs for package details (size, UPC, use-by, date location) where they exist.
 - [ ] openFDA food enforcement weekly pull; link records to cascades where a source supports it.
 - [ ] GitHub Action: fetch → build store → commit diffable export (the changelog).

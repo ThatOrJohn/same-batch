@@ -1,0 +1,67 @@
+// Same Batch -- graph model and demo queries.
+// Verified on Relate v1.4.0 (2026-11-28) against ./graph.rl loaded by pipeline/load.cypher.
+// Run all five: pipeline/run_queries.py. Dialect and model fixes: docs/feasibility.md.
+
+// ---- Model ----------------------------------------------------------------
+// (:Cascade {id, title, hazard, root_date, source})-[:ROOTED_AT]->(:Firm {name})
+// (:Recall {id, announced, fda_posted, source})-[:PART_OF]->(:Cascade)
+// (:Recall)-[:ISSUED_BY]->(:Firm)
+// (:Recall)-[:COVERS]->(:Product {id: "<firm>|<name>", name})
+// (:Recall)-[:NAMES_BRAND]->(:Brand {name})        // FDA tables list brands per recall row
+// (:Product)-[:SOLD_AS {basis}]->(:Brand)           // only when one brand on the row, or a package list says so
+// (:Brand)-[:STORE_BRAND_OF {basis}]->(:Retailer {name})
+// (:Product)-[:SAME_AS {status, basis, source}]->(:Product)   // status 'suspected' unless a source states it
+// (:Package {upc, size, use_by_start, use_by_end, date_location, source})-[:OF]->(:Product)
+// Dates are DATE values. Edges carry {source, published}.
+// Schema + load: pipeline/load.cypher.
+
+// ---- Q1  "What did these two have in common?" -----------------------------
+// Walk the supply chain only. With an untyped hop the shortest path cut through a
+// shared Brand node, skipping the cascade. Product names repeat across firms, so
+// a name can match several products and return several paths.
+MATCH p = ANY SHORTEST (a:Product {name: $a})-[:COVERS|PART_OF|SAME_AS]-+(b:Product {name: $b})
+WITH p, [n IN nodes(p) WHERE n:Recall][0] AS r
+MATCH (r)-[:PART_OF]->(c:Cascade)-[:ROOTED_AT]->(root:Firm)
+RETURN [n IN nodes(p) | coalesce(n.name, n.id)] AS chain, length(p) AS hops,
+       c.title AS cascade, c.hazard AS hazard, root.name AS root;
+
+// ---- Q2  "What else used it?"  (reach from the root) ----------------------
+MATCH (c:Cascade {id: $cascade})<-[:PART_OF]-(r:Recall)-[:COVERS]->(p:Product), (r)-[:ISSUED_BY]->(f:Firm)
+OPTIONAL MATCH (p)-[:SOLD_AS]->(b:Brand)
+OPTIONAL MATCH (b)-[:STORE_BRAND_OF]->(s:Retailer)
+RETURN r.announced AS announced, f.name AS firm, p.name AS product, b.name AS brand, s.name AS store,
+       COLLECT { MATCH (r)-[:NAMES_BRAND]->(x:Brand) RETURN x.name } AS recall_brands, r.source AS source
+ORDER BY announced, firm, product LIMIT 200;
+
+// ---- Q3  "What reached my store, and what was public on date X?" -----------
+// Retailer reach is recall-level (NAMES_BRAND), because most rows don't tie brands
+// to individual products. Filters on the company announcement date: the seed has
+// no FDA posting dates yet. Pass $asOf as a JSON string: --param 'asOf="2024-03-01"'.
+MATCH (s:Retailer {name: $store})<-[:STORE_BRAND_OF]-(b:Brand)<-[:NAMES_BRAND]-(r:Recall)-[:PART_OF]->(c:Cascade)
+WHERE r.announced <= date($asOf)
+MATCH (r)-[:COVERS]->(p:Product)
+// A product-level SOLD_AS beats the recall-level brand list: if the product is tied
+// to brands and none is this one, drop it (e.g. FCF Cilantro Dressing is TJ, not H-E-B).
+WITH c, b, r, p, EXISTS { (p)-[:SOLD_AS]->(b) } AS direct
+WHERE direct OR NOT EXISTS { (p)-[:SOLD_AS]->(:Brand) }
+RETURN c.title AS cascade, b.name AS brand, p.name AS product,
+       CASE WHEN direct THEN 'product' ELSE 'recall names brand' END AS link,
+       r.announced AS announced, r.fda_posted AS fda_posted
+ORDER BY announced, product LIMIT 100;
+
+// ---- Q4  "Who keeps showing up?"  (repeat intermediaries) ------------------
+MATCH (f:Firm)<-[:ISSUED_BY]-(:Recall)-[:PART_OF]->(c:Cascade)
+WITH f, collect(DISTINCT c.id) AS cascades
+WHERE size(cascades) > 1
+RETURN f.name AS firm, cascades ORDER BY size(cascades) DESC, firm LIMIT 50;
+
+// ---- Q5  "Is this thing in my cart affected?"  (full-text lookup) ----------
+// BM25, no stemming: "dressings" will not match "dressing".
+MATCH (p:Product)
+SEARCH p IN (FULLTEXT INDEX product_text FOR $q LIMIT 10) SCORE AS score
+OPTIONAL MATCH (pkg:Package)-[:OF]->(p)
+OPTIONAL MATCH (p)-[sa:SAME_AS]-(twin:Product)
+RETURN p.name AS product, score, pkg.size AS size, pkg.upc AS upc, pkg.use_by_start AS use_by_start,
+       pkg.use_by_end AS use_by_end, pkg.date_location AS date_location,
+       twin.name AS same_as, sa.status AS same_as_status
+ORDER BY score DESC;
