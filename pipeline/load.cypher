@@ -75,14 +75,17 @@ MERGE (b)-[e:STORE_BRAND_OF]->(s)
 SET e.basis = o.basis;
 
 UNWIND $seed.packages AS k
-MATCH (y:Product {id: k.product}), (b:Brand {key: k.brand})
+MATCH (r:Recall {id: k.recall})-[:COVERS]->(y:Product {id: k.product}), (b:Brand {key: k.brand})
 MERGE (y)-[e:SOLD_AS]->(b)
-SET e.source = k.source, e.basis = 'package list names brand'
-MERGE (g:Package {upc: k.upc})
-SET g.size = k.size, g.use_by_start = date(k.use_by_start), g.use_by_end = date(k.use_by_end),
+SET e.source = k.source, e.basis = 'package notice names brand', e.published = r.announced
+MERGE (g:Package {id: k.id})
+SET g.item = k.item, g.upc = k.upc, g.code = k.code, g.code_key = k.code_key, g.code_type = k.code_type,
+    g.date_codes = k.date_codes, g.lot_prefix = k.lot_prefix, g.scope = k.scope, g.size = k.size, g.use_by_start = date(k.use_by_start), g.use_by_end = date(k.use_by_end),
     g.date_location = k.date_location, g.source = k.source
 MERGE (g)-[o:OF]->(y)
-SET o.source = k.source;
+SET o.source = k.source, o.published = r.announced
+MERGE (r)-[n:LISTS_PACKAGE]->(g)
+SET n.source = k.source, n.published = r.announced;
 
 UNWIND $seed.same_as AS s
 MATCH (a:Product {id: s.a}), (b:Product {id: s.b})

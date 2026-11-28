@@ -4,32 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Same Batch: what did two recalled products have in common?</title>
+<title>FDA Food Recall Explorer · Same Batch</title>
 <meta name="description" content="Trace how one recalled ingredient reached products sold under different brands and stores. FDA recall data in a graph that runs in your browser.">
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.js"></script>
 </head>
 <body>
 <header class="masthead">
-  <div class="wrap">
-    <p class="kicker">Same Batch</p>
-    <h1>Two things from two different stores.<br>What did they have in common?</h1>
-    <p class="lede">When one supplier's ingredient is recalled, dozens of products under other names follow. This page puts FDA's recall tables and enforcement reports into a graph that runs entirely in your browser, so you can trace those links yourself.</p>
-    <p id="status" class="status" role="status" aria-live="polite">Starting…</p>
+  <div class="wrap mast-row">
+    <a class="wordmark" href="#map"><span class="brand-icon" aria-hidden="true"></span> Same Batch</a>
+    <nav aria-label="Sections">
+      <a href="#map">Recall map</a><a href="#store">Your store</a><a href="#cart">Check your cart</a><a href="#about">About</a>
+    </nav>
   </div>
-  <nav class="sections" aria-label="Sections">
-    <div class="wrap">
-      <a href="#connect">Connect two products</a>
-      <a href="#reach">What else used it?</a>
-      <a href="#store">Your store</a>
-      <a href="#repeat">Who keeps showing up</a>
-      <a href="#cart">Check your cart</a>
-      <a href="#about">About the data</a>
-    </div>
-  </nav>
 </header>
 
 <main class="wrap">
+  <section id="map" aria-labelledby="map-h">
+    <div class="map-heading">
+      <div><h1 id="map-h">Explore FDA food recalls</h1>
+        <p>Pick a grocery item to see its package identifiers, supplier and related recalls.</p>
+        <p class="sync-note">Last data sync · <!--sync-time--></p>
+      </div>
+      <div class="item-picker" id="item-picker">
+        <button id="map-item" type="button" aria-controls="item-panel" aria-expanded="false" disabled>
+          <small id="item-date">Recalled item</small><span id="item-name">Loading products…</span>
+        </button>
+        <div id="item-panel" hidden>
+          <input type="search" id="item-search" placeholder="Search item, brand or company" aria-label="Search item, brand or company" autocomplete="off">
+          <div id="item-results"></div>
+          <div class="item-pages">
+            <span id="item-count" role="status"></span>
+            <button type="button" id="item-prev" aria-label="Previous results">←</button>
+            <button type="button" id="item-next" aria-label="Next results">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="atlas">
+      <div class="atlas-plot">
+        <div id="map-counts" class="atlas-caption" aria-live="polite">Opening the recall graph…</div>
+        <svg id="map-plot" viewBox="0 0 660 370" role="img" aria-label="Recall cascade, company notices and products"></svg>
+        <button type="button" id="map-back" class="map-back" hidden>← Back to item</button>
+      </div>
+      <aside class="atlas-inspector" aria-label="Map details">
+        <label>Inspect a connection<select id="map-node" disabled><option>Loading connections…</option></select></label>
+        <div id="map-details" aria-live="polite"></div>
+      </aside>
+    </div>
+    <nav class="explore-links" aria-label="More ways to explore"><a href="#connect">Compare two products ↓</a><a href="#reach">Recall timeline ↓</a><a href="#store">Your store ↓</a><a href="#repeat">Recurring companies ↓</a></nav>
+    <p id="status" class="status" role="status" aria-live="polite">Starting Relate…</p>
+  </section>
+  <section id="cart" aria-labelledby="cart-h">
+    <h2 id="cart-h">Check your cart</h2>
+    <p class="hint">Search a product name, UPC, PLU or lot code. Try “dressing” or “62969”.</p>
+    <form id="cart-form" class="row" role="search">
+      <label class="grow">Search
+        <input id="cart-q" type="search" value="cilantro dressing" autocomplete="off" spellcheck="false">
+      </label>
+      <button type="submit">Search</button>
+    </form>
+    <div id="cart-out" class="out" aria-live="polite"></div>
+  </section>
+
   <section id="connect" aria-labelledby="connect-h">
     <h2 id="connect-h">Connect two products</h2>
     <p class="hint">Pick any two recalled products. The graph finds the shortest chain of recalls between them.</p>
@@ -75,18 +112,6 @@
     <h2 id="repeat-h">Who keeps showing up?</h2>
     <p class="hint">Companies that recalled products in more than one cascade. Only firms FDA's tables name are counted.</p>
     <div id="repeat-out" class="out"></div>
-  </section>
-
-  <section id="cart" aria-labelledby="cart-h">
-    <h2 id="cart-h">Check your cart</h2>
-    <p class="hint">Search product names, UPCs or lot codes. Whole words only: try “dressing”, not “dress”.</p>
-    <form id="cart-form" class="row" role="search">
-      <label class="grow">Search
-        <input id="cart-q" type="search" value="cilantro dressing" autocomplete="off" spellcheck="false">
-      </label>
-      <button type="submit">Search</button>
-    </form>
-    <div id="cart-out" class="out" aria-live="polite"></div>
   </section>
 
   <section id="about" aria-labelledby="about-h" class="about">

@@ -1,0 +1,37 @@
+{
+  "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/ukrops-homestyle-foods-announces-recall-due-possible-health-risk": [
+    {
+      "date_codes": "Sell by 5/11/25 through 5/26/25",
+      "item": "Marinated Cucumber Salad",
+      "size": "16 ounces"
+    },
+    {
+      "date_codes": "Sell by 5/11/25 through 5/26/25",
+      "item": "Marinated Cucumber Salad",
+      "size": "36 ounces"
+    },
+    {
+      "date_codes": "Sell by 5/11/25 through 5/26/25",
+      "item": "Marinated Cucumber Salad Bulk",
+      "size": "5 lbs."
+    }
+  ],
+  "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/walmart-inc-recalls-marketside-fresh-cut-cucumber-slices-34-texas-stores-because-possible-health": [
+    {
+      "code": "62969",
+      "code_type": "UPC/PLU",
+      "date_codes": "All date codes up to 12/1/2024",
+      "item": "Marketside Fresh Cut Cucumber Slices",
+      "size": "1.5lbs"
+    }
+  ],
+  "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/walmart-inc-recalls-marketside-fresh-cut-cucumber-slices-select-texas-stores-because-possible-health": [
+    {
+      "code": "62969",
+      "code_type": "UPC/PLU",
+      "date_codes": "All date codes up to 5/24/2025",
+      "item": "Marketside Fresh Cut Cucumber Slices",
+      "size": "1.5lbs"
+    }
+  ]
+}

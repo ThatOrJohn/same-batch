@@ -38,7 +38,7 @@ jobs:
 
       - name: Commit changed data
         run: |
-          git add data/fda/cascades.json data/openfda/enforcement.json data/seed_diff.txt pipeline/load_params.json
+          git add data/last-sync.txt data/fda/cascades.json data/fda/package_tables.json data/openfda/enforcement.json data/seed_diff.txt pipeline/load_params.json
           if git diff --cached --quiet; then
             echo "No data changes."
             exit 0

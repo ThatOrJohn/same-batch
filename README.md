@@ -1,6 +1,6 @@
 # Same Batch
 
-> Two grocery products from two different stores. What did they have in common?
+> Pick a recalled grocery item. Follow its package, brand and supplier to the other products in its recall.
 
 Same Batch traces food recalls through their supply chain: one recalled ingredient, the processors who used it, the brands and stores it reached, and what to check on the package. It runs entirely in your browser on [Relate](https://relatedb.ai), an embedded graph database.
 
@@ -11,7 +11,11 @@ https://thatorjohn.github.io/same-batch/ (once GitHub Pages is enabled for the r
 
 Works in current Chrome and Safari. The first visit loads ~1 MB of recall data into a graph stored in your browser (OPFS); later visits reopen it.
 
+The header shows the last successful online data refresh in UTC. The original snapshot records only its date. Offline rebuilds preserve the recorded sync time.
+
 ## What it answers
+
+- **What connects to my item?** The opening map shows an item from the newest company announcement in the dataset. Browse four items at a time, newest first, or search by product, brand or company. Select a node to inspect its evidence, expand the cascade to its company notices and products, or select another product to trace it. Cart search results open the same map.
 - **What did these have in common?** Shortest path between two products to their shared upstream supplier.
 - **What else used it?** Everything a cascade reached, with the notice behind every link.
 - **What reached my store, and when was it announced?** Store view with a date slider. (FDA's tables give company announcement dates, not FDA posting dates.)
@@ -40,6 +44,14 @@ pipeline/build.sh --offline   # same, from the cached pages and committed openFD
 - `site/`: plain HTML/CSS/ES modules, no framework. Relate WASM runs in a dedicated worker (`db-worker.js`), keeps the graph in OPFS, and runs the same `queries.cypher` the CLI checks.
 - `.github/workflows/`: `refresh-data.yml` (weekly fetch → build → query checks → commit data changes) and `pages.yml` (build and deploy the site).
 - Link rules: an edge is `documented` only when a public source states it; anything inferred is `suspected` and carries its basis. See `docs/feasibility.md`.
+
+## Package evidence
+
+The initial set covers 14 package entries from seven notices across the cotija and two cucumber cascades. Search `62969` to see the two Marketside notices with their own date codes and distribution limits. The graph keeps package entries specific to a recall, including variants without a UPC.
+
+An online build downloads the seven reviewed notices and the linked Fresh Creative Foods PDF into `data/cache/notices/`. It extracts the supported Walmart and Ukrop’s tables into `data/fda/package_tables.json`. PDF and prose details are reviewed transcriptions in `pipeline/packages.json`. Offline builds use the committed extracts.
+
+To review more notices, run `python3 -I pipeline/fetch_packages.py --cascade rizo-lopez-2024`. It prints the URL and cached filename for each notice and PDF. Review the source before adding a product mapping.
 
 ## Data sources
 - FDA Major Product Recalls downstream tables and linked company notices

@@ -9,11 +9,12 @@ Order matters: prove the data and Relate before building UI.
 
 ## Mon 11/30 – Wed 12/2 · Real data pipeline
 - [x] HTML parser for all 17 FDA major-recall pages; diff against `pipeline/seed.json`.
-- [ ] Pull linked notices/PDFs for package details (size, UPC, use-by, date location) where they exist.
+- [x] Fetch linked notices and PDFs and expose reviewed package details. Initial coverage is 14 entries from seven notices across three cascades. Additional notices can be reviewed by cascade with `pipeline/fetch_packages.py --cascade ID`.
 - [x] openFDA food enforcement weekly pull; link records to cascades where a source supports it.
 - [ ] GitHub Action: fetch → build store → commit diffable export (the changelog). *Written (`refresh-data.yml`); needs a first run on GitHub.*
 
 ## Thu 12/3 – Sat 12/5 · Site (first version done 11/28; deploy via `pages.yml`)
+- [x] Shopper entry point: select one item, inspect its package and supply-chain connections, then explore related products in its recall cascade.
 - [x] Connection view: pick two products → path to shared supplier.
 - [x] Reach view: cascade tree, each link opens its source notice.
 - [x] Store view + date slider (announcement dates only: no FDA posting dates in the sources).

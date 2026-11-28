@@ -22,19 +22,37 @@ PARAMS = [
     {"cascade": '"jif-peanut-butter-2022"'},
 ]
 # Node counts must match what build_params.py expects.
-exp = json.load(open(os.path.join(ROOT, "pipeline", "load_params.json")))["expected"]
+seed = json.load(open(os.path.join(ROOT, "pipeline", "load_params.json")))
+exp = seed["expected"]
 r = subprocess.run(["relate", "query", "--database", DB, "--read-only", "--mode", "jsonl",
                     "MATCH (n) UNWIND labels(n) AS l RETURN l, count(*) AS n"], capture_output=True, text=True)
 got = {d["l"]: d["n"] for d in (json.loads(l) for l in r.stdout.splitlines() if l.strip())} if r.returncode == 0 else {}
 bad = int(got != exp)
 print(f"== counts {'ok' if not bad else 'MISMATCH'}: {got}" + ("" if not bad else f" expected {exp}"))
-for i, (q, ps) in enumerate(zip(stmts, PARAMS), 1):
+def query(q, params):
     cmd = ["relate", "query", "--database", DB, "--read-only", "--mode", "jsonl", "--max-rows", "0"]
-    for k, v in ps.items():
+    for k, v in params.items():
         cmd += ["--param", f"{k}={v}"]
-    r = subprocess.run(cmd + [q], capture_output=True, text=True)
+    return subprocess.run(cmd + [q], capture_output=True, text=True)
+
+
+for i, (q, ps) in enumerate(zip(stmts, PARAMS), 1):
+    r = query(q, ps)
     rows = [l for l in r.stdout.splitlines() if l.strip()]
     print(f"== Q{i}  exit={r.returncode} rows={len(rows)}")
     print("\n".join(rows) or r.stderr.strip())
     bad += r.returncode != 0 or not rows
+# UPC/PLU searches must resolve to the specific package entries in the export,
+# including every notice that reused that code and no unrelated product-name hits.
+codes = {}
+for pkg in seed["packages"]:
+    if pkg["code_key"]:
+        codes.setdefault(pkg["code_key"], set()).add(pkg["id"])
+for code, expected_ids in codes.items():
+    r = query(stmts[4], {"q": json.dumps(code)})
+    ids = {json.loads(row)["package_id"] for row in r.stdout.splitlines()} if r.returncode == 0 else set()
+    if ids != expected_ids:
+        print(f"Package lookup mismatch for {code}: {ids} expected {expected_ids}", file=sys.stderr)
+        bad += 1
+print(f"Checked {len(codes)} distinct package identifiers")
 sys.exit(1 if bad else 0)

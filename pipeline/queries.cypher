@@ -11,7 +11,7 @@
 // (:Product)-[:SOLD_AS {basis}]->(:Brand)           // only when one brand on the row, or a package list says so
 // (:Brand)-[:STORE_BRAND_OF {basis}]->(:Retailer {name})
 // (:Product)-[:SAME_AS {status, basis, source}]->(:Product)   // status 'suspected' unless a source states it
-// (:Package {upc, size, use_by_start, use_by_end, date_location, source})-[:OF]->(:Product)
+// (:Recall)-[:LISTS_PACKAGE]->(:Package {id, code, size, use_by_start, use_by_end, date_codes, date_location, source})-[:OF]->(:Product)
 // Dates are DATE values. Edges carry {source, published}.
 // Schema + load: pipeline/load.cypher.
 
@@ -66,14 +66,27 @@ RETURN f.name AS firm, cascades ORDER BY size(cascades) DESC, firm LIMIT 50;
 
 // ---- Q5  "Is this thing in my cart affected?"  (full-text lookup) ----------
 // BM25, no stemming: "dressings" will not match "dressing".
-MATCH (p:Product)
-SEARCH p IN (FULLTEXT INDEX product_text FOR $q LIMIT 10) SCORE AS score
-OPTIONAL MATCH (pkg:Package)-[:OF]->(p)
+CALL {
+  MATCH (p:Product)
+  SEARCH p IN (FULLTEXT INDEX product_text FOR $q LIMIT 10) SCORE AS score
+  WITH p, score WHERE NOT ($q =~ '^[0-9][0-9 .-]*$')
+  OPTIONAL MATCH (pkg:Package)-[:OF]->(p)
+  RETURN p, pkg, score
+  UNION ALL
+  MATCH (pkg:Package)-[:OF]->(p:Product)
+  WHERE pkg.code_key = replace(replace(replace($q, '.', ''), '-', ''), ' ', '')
+     OR (pkg.lot_prefix IS NOT NULL AND toUpper($q) STARTS WITH pkg.lot_prefix)
+  RETURN p, pkg, 1000 AS score
+}
+WITH p, pkg, max(score) AS score
+OPTIONAL MATCH (r:Recall)-[:LISTS_PACKAGE]->(pkg)
 OPTIONAL MATCH (p)-[sa:SAME_AS]-(twin:Product)
-RETURN p.name AS product, score, pkg.size AS size, pkg.upc AS upc, pkg.use_by_start AS use_by_start,
-       pkg.use_by_end AS use_by_end, pkg.date_location AS date_location,
+RETURN p.id AS product_id, p.name AS product, score, pkg.id AS package_id, pkg.item AS item, pkg.size AS size, pkg.upc AS upc,
+       pkg.code AS code, pkg.code_type AS code_type, pkg.lot_prefix AS lot_prefix,
+       pkg.use_by_start AS use_by_start, pkg.use_by_end AS use_by_end, pkg.date_codes AS date_codes,
+       pkg.date_location AS date_location, pkg.scope AS scope, pkg.source AS source, r.announced AS announced,
        twin.name AS same_as, sa.status AS same_as_status
-ORDER BY score DESC;
+ORDER BY score DESC, product, announced, size;
 
 // ---- Q6  "Beyond the table": enforcement records in a cascade from firms the FDA table doesn't list
 // IN_CASCADE.status: 'documented' (table links the event, or the record names the root supplier)

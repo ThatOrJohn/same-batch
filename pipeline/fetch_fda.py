@@ -17,16 +17,20 @@ INDEX = "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/maj
 UA = "same-batch-pipeline/0.1 (+https://github.com/ThatOrJohn/same-batch)"
 
 
-def get(url):
+def get_bytes(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read().decode("utf-8", "replace")
+                return r.read()
         except Exception as e:  # network blips: retry, then fail loudly
             if attempt == 2:
                 raise RuntimeError(f"{url}: {e}") from e
             time.sleep(2 * (attempt + 1))
+
+
+def get(url):
+    return get_bytes(url).decode("utf-8", "replace")
 
 
 def slug(url):
@@ -57,4 +61,5 @@ def main():
     print(f"{len(manifest)} pages")
 
 
-main()
+if __name__ == "__main__":
+    main()

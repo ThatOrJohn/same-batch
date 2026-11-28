@@ -1,3 +1,4 @@
+import { setupRecallMap, packageSummary } from "./recall-map.js";
 import { SQ } from "./site-queries.js";
 
 // ---- worker RPC ------------------------------------------------------------
@@ -84,6 +85,7 @@ function brandChip(name) {
 
 // ---- 1. Connect two products (Q1) ------------------------------------------
 const labelToId = new Map();
+let traceItem;
 
 async function setupProducts() {
   const rows = await query(SQ.products);
@@ -100,6 +102,7 @@ async function setupProducts() {
   const pick = (id) => [...labelToId].find(([, v]) => v === id)?.[0] ?? "";
   document.getElementById("prod-a").value = pick("trader joe s|chicken enchiladas verde");
   document.getElementById("prod-b").value = pick("fresh creative foods|poblano caesar dressing");
+  return rows;
 }
 
 async function connect() {
@@ -293,10 +296,15 @@ async function cart() {
     fill(out,
       h("h3", {}, "On FDA's cascade tables"),
       prods.length ? h("ul", { class: "plain" }, prods.map((p) => h("li", {},
-        h("strong", {}, p.product),
-        p.size ? h("div", { class: "pkg" }, `${p.size} · UPC ${p.upc} · use by ${date(p.use_by_start)} – ${date(p.use_by_end)} · ${p.date_location}`) : null,
+        h("button", { type: "button", class: "trace-result", onclick: () => {
+          traceItem?.(p.product_id);
+          document.getElementById("map-item").focus();
+        } }, p.product + " →"),
+        p.source ? h("div", { class: "package-detail" },
+          h("div", {}, packageSummary(p, date)),
+          link(p.source, `Package details ↗`), ` · Recall announced ${date(p.announced)}`) : null,
         p.same_as ? h("div", { class: "small" }, badge(p.same_as_status, "Our match, not stated by a source"), ` same product as “${p.same_as}”`) : null)))
-        : note("No product names match."),
+        : note("No matching products or package codes in the reviewed notices."),
       h("h3", {}, "In enforcement reports"),
       enf.length ? h("ul", { class: "plain" }, enf.map((e) => h("li", {},
         h("strong", {}, e.firm), ` · ${e.classification ?? ""} · ${e.status ?? ""} · recall started ${date(e.initiated)} `, link(e.source, `${e.recall_number} ↗`),
@@ -319,7 +327,8 @@ document.getElementById("reset").addEventListener("click", () => {
 (async () => {
   await ready;
   await setupCascades(); // cascade labels are used by the other sections
+  const products = await setupProducts();
+  traceItem = await setupRecallMap({ products, cascades, query, h, link, date, showCascade });
   const sync = await setupStore();
-  await setupProducts();
   await Promise.all([connect(), showCascade("rizo-lopez-2024"), showStore(sync()), showRepeat(), cart()]);
 })().catch((e) => setStatus(`Something went wrong: ${e.message}`, true));

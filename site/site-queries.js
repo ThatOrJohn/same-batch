@@ -6,7 +6,7 @@ export const SQ = {
   products: `
     MATCH (p:Product)<-[:COVERS]-(r:Recall)
     OPTIONAL MATCH (r)-[:ISSUED_BY]->(f:Firm)
-    RETURN p.id AS id, p.name AS name, collect(DISTINCT f.name)[0] AS firm,
+    RETURN p.id AS id, p.name AS name, max(r.announced) AS latest, collect(DISTINCT f.name)[0] AS firm,
            COLLECT { MATCH (p)-[:SOLD_AS]->(b:Brand) RETURN b.name } AS brands
     ORDER BY toLower(name), firm`,
 

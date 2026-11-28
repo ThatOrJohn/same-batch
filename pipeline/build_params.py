@@ -8,6 +8,7 @@ brand, or a package record names the brand. Firms guessed from notice titles kee
 that basis on ISSUED_BY; queries that count firms use only basis 'table'.
 Usage: python3 -I pipeline/build_params.py
 """
+from datetime import date
 import json
 import os
 import re
@@ -100,10 +101,43 @@ if os.path.exists(enf_path):
                                         "basis": "same firm (name key) in the same cascade"})
 
 packages, same_as = [], []
-for p in pk["packages"]:
-    prod = pid(p["firm"], p["product"])
-    packages.append({**{k: p[k] for k in ("size", "upc", "date_location", "source")}, "product": prod,
-                     "brand": brand(p["brand"]), "use_by_start": p["use_by"][0], "use_by_end": p["use_by"][1]})
+table_packages = json.load(open(os.path.join(ROOT, "data", "fda", "package_tables.json")))
+if set(table_packages) != {url for url, spec in pk["notices"].items() if "table" in spec}:
+    sys.exit("Package table sources changed; refresh them with fetch_packages.py")
+package_ids = set()
+for notice, spec in pk["notices"].items():
+    matches = [r for r in recalls if r["source"] == notice]
+    if len(matches) != 1:
+        sys.exit(f"Expected one recall for package notice {notice}, found {len(matches)}")
+    recall = matches[0]
+    rows = table_packages[notice] if "table" in spec else spec["packages"]
+    if not rows:
+        sys.exit(f"No package evidence for {notice}")
+    for row in rows:
+        product = row.get("product") or spec.get("product")
+        matches = [p["id"] for p in recall["products"] if names.key(p["name"]) == names.key(product)]
+        brand_key = names.key(row.get("brand") or spec.get("brand"))
+        if len(matches) != 1 or brand_key not in recall["brands"]:
+            sys.exit(f"Package product or brand missing from its recall: {notice}, {product}")
+        code = row.get("upc") or row.get("code")
+        code_key = re.sub(r"[ .-]", "", code) if code else None
+        if code_key and not re.fullmatch(r"[0-9]+", code_key):
+            sys.exit(f"Unexpected package code {code!r} in {notice}")
+        start, end = row.get("use_by", [None, None])
+        if (start or end) and date.fromisoformat(start) > date.fromisoformat(end):
+            sys.exit(f"Reversed use-by interval in {notice}")
+        # One package entry within a specific recall. Some notices list sizes without any UPC.
+        package_id = "|".join([recall["id"], matches[0], code_key or row["item"], row.get("size", "")])
+        if package_id in package_ids:
+            sys.exit(f"Duplicate package entry: {package_id}")
+        package_ids.add(package_id)
+        packages.append({"id": package_id, "recall": recall["id"], "product": matches[0],
+                         "brand": brand_key, "item": row.get("item"), "size": row.get("size"),
+                         "upc": row.get("upc"), "code": code, "code_key": code_key,
+                         "code_type": row.get("code_type", "UPC") if code else None,
+                         "use_by_start": start, "use_by_end": end, "date_codes": row.get("date_codes"),
+                         "date_location": row.get("date_location"), "lot_prefix": row.get("lot_prefix"),
+                         "scope": row.get("scope") or spec.get("scope"), "source": spec.get("attachment", notice)})
 for s in pk["same_as"]:
     same_as.append({"a": pid(s["a_firm"], s["a_product"]), "b": pid(s["b_firm"], s["b_product"]),
                     **{k: s[k] for k in ("status", "basis", "source", "source_b")}})
@@ -119,7 +153,7 @@ out = {"cascades": cascades, "recalls": recalls,
        "owners": [{"brand": brand(o["brand"]), "retailer": o["retailer"], "basis": o["basis"]} for o in owners],
        "packages": packages, "same_as": same_as, "enforcement": enforcement, "reported_as": reported_as}
 out["expected"] = {"Cascade": len(cascades), "Recall": len(recalls), "Firm": len(firms), "Brand": len(brands),
-                   "Product": len(ids), "Package": len({p["upc"] for p in packages}),
+                   "Product": len(ids), "Package": len(packages),
                    "Retailer": len({o["retailer"] for o in owners}), "Enforcement": len(enforcement)}
 json.dump(out, open(os.path.join(HERE, "load_params.json"), "w"), indent=1, ensure_ascii=False)
 print(" ".join(f"{k}={v}" for k, v in out["expected"].items()), f"same_as={len(same_as)} reported_as={len(reported_as)}")
