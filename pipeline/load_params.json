@@ -2,6 +2,7 @@
  "cascades": [
   {
    "id": "agrotato-cucumbers-2024",
+   "label": "Agrotato cucumbers, 2024",
    "title": "2024 Recalls of Food Products Associated with American/Slicer Whole Cucumbers grown by Agrotato, S.A. de C.V. in Sonora, Mexico due to the Potential Risk of Salmonella",
    "hazard": "Salmonella Typhimurium",
    "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
@@ -16,6 +17,7 @@
   },
   {
    "id": "almark-eggs-2019",
+   "label": "Almark hard-boiled eggs, 2019",
    "title": "Recalls associated with Almark's recall of hard-boiled egg products",
    "hazard": "Listeria monocytogenes",
    "source": "https://www.fda.gov/safety/major-product-recalls/recalls-associated-almarks-recall-hard-boiled-egg-products",
@@ -30,6 +32,7 @@
   },
   {
    "id": "bedner-cucumbers-2025",
+   "label": "Bedner cucumbers, 2025",
    "title": "2025 Recalls of Cucumbers Associated with Bedner Growers Inc., Boynton Beach, Florida, Due to the Potential Risk of Salmonella Contamination",
    "hazard": "Salmonella",
    "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk",
@@ -44,6 +47,7 @@
   },
   {
    "id": "bms-shrimp-2025",
+   "label": "BMS frozen shrimp (Cs-137), 2025",
    "title": "2025 Recalls of Frozen Shrimp Products Associated with Cesium-137 Contamination from PT. Bahari Makmur Sejati Due to Potential Safety Concerns",
    "hazard": "Cesium-137",
    "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-frozen-shrimp-products-associated-cesium-137-contamination-pt-bahari-makmur-sejati-due",
@@ -58,6 +62,7 @@
   },
   {
    "id": "california-dairies-milk-2026",
+   "label": "California Dairies powdered milk, 2026",
    "title": "2026 Recalls of Food Products Associated with Powdered Milk from California Dairies Inc. Due to a Potential Salmonella Risk",
    "hazard": "Salmonella",
    "source": "https://www.fda.gov/safety/major-product-recalls/2026-recalls-food-products-associated-powdered-milk-california-dairies-inc-due-potential-salmonella",
@@ -72,6 +77,7 @@
   },
   {
    "id": "cantaloupe-2023",
+   "label": "Cantaloupes (Malichita/Rudy), 2023",
    "title": "2023 Recalls of Food Products Associated with Cantaloupes due to the Potential Risk of Salmonella",
    "hazard": "Salmonella Sundsvall",
    "source": "https://www.fda.gov/safety/major-product-recalls/2023-recalls-food-products-associated-cantaloupes-due-potential-risk-salmonella",
@@ -88,6 +94,7 @@
   },
   {
    "id": "crf-frozen-veg-2016",
+   "label": "CRF frozen vegetables, 2016",
    "title": "2016 Frozen vegetable products (Listeria monocytogenes)",
    "hazard": "Listeria monocytogenes",
    "source": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/safety/major-product-recalls/2016-frozen-vegetable-products-listeria-monocytogenes",
@@ -102,6 +109,7 @@
   },
   {
    "id": "dkh-cheese-2017",
+   "label": "Deutsch Kase Haus cheese, 2017",
    "title": "2017 DKH Cheese Recalls (Listeria monocytogenes contamination)",
    "hazard": "Listeria monocytogenes",
    "source": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/safety/major-product-recalls/2017-dkh-cheese-recalls-listeria-monocytogenes-contamination",
@@ -116,6 +124,7 @@
   },
   {
    "id": "jalapenos-2026",
+   "label": "Coast Citrus jalapeños, 2026",
    "title": "2026 Recalls of Food Products Associated with Fresh Jalapeños from Sinaloa, Mexico and distributed by Coast Citrus Distributors due to the Potential Risk of Salmonella",
    "hazard": "Salmonella Javiana",
    "source": "https://www.fda.gov/safety/major-product-recalls/2026-recalls-food-products-associated-fresh-jalapenos-sinaloa-mexico-and-distributed-coast-citrus",
@@ -130,6 +139,7 @@
   },
   {
    "id": "jif-peanut-butter-2022",
+   "label": "Jif peanut butter, 2022",
    "title": "2022 Recalls of Food Products Associated with Peanut Butter from J.M. Smucker Company due to the Potential Risk of Salmonella",
    "hazard": "Salmonella Senftenberg",
    "source": "https://www.fda.gov/safety/major-product-recalls/2022-recalls-food-products-associated-peanut-butter-jm-smucker-company-due-potential-risk-salmonella",
@@ -144,6 +154,7 @@
   },
   {
    "id": "mann-packing-2017",
+   "label": "Mann Packing vegetables, 2017",
    "title": "2017 Vegetable/Produce Recalls Associated with Mann Packing (Listeria monocytogenes)",
    "hazard": "Listeria monocytogenes",
    "source": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/safety/major-product-recalls/2017-vegetableproduce-recalls-associated-mann-packing-listeria-monocytogenes",
@@ -158,6 +169,7 @@
   },
   {
    "id": "mann-packing-2019",
+   "label": "Mann Packing vegetables, 2019",
    "title": "2019 Recalls of Vegetable Products Associated with Mann Packing Co., Inc. due to the Potential Risk of Listeria monocytogenes",
    "hazard": "Listeria monocytogenes",
    "source": "https://www.fda.gov/safety/major-product-recalls/2019-recalls-vegetable-products-associated-mann-packing-co-inc-due-potential-risk-listeria",
@@ -172,6 +184,7 @@
   },
   {
    "id": "mccain-2018",
+   "label": "McCain vegetables, 2018",
    "title": "2018 McCain Foods Product Recalls",
    "hazard": "Salmonella and Listeria monocytogenes",
    "source": "https://wayback.archive-it.org/7993/20191212054715/https://www.fda.gov/safety/major-product-recalls/2018-mccain-foods-product-recalls",
@@ -186,6 +199,7 @@
   },
   {
    "id": "nates-pasta-2025",
+   "label": "Nate's precooked pasta, 2025",
    "title": "2025 Recalls of Prepared Pasta Meals (Frozen and Ready-To-Eat) Due to Potential Listeria monocytogenes Contamination",
    "hazard": "Listeria monocytogenes",
    "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-prepared-pasta-meals-frozen-and-ready-eat-due-potential-listeria-monocytogenes",
@@ -200,6 +214,7 @@
   },
   {
    "id": "prosource-onions-2021",
+   "label": "ProSource/Keeler onions, 2021",
    "title": "2021 Recalls of Food Products Associated with Onions from ProSource Produce LLC and Keeler Family Farms due to the Potential Risk of Salmonella",
    "hazard": "Salmonella Oranienburg",
    "source": "https://www.fda.gov/safety/major-product-recalls/2021-recalls-food-products-associated-onions-prosource-produce-llc-and-keeler-family-farms-due",
@@ -215,6 +230,7 @@
   },
   {
    "id": "rizo-lopez-2024",
+   "label": "Rizo Lopez cotija & queso fresco, 2024",
    "title": "2024 Recalls of Food Products Associated with Dairy Products from Rizo Lopez Foods, Inc. due to the Potential Risk of Listeria monocytogenes",
    "hazard": "Listeria monocytogenes",
    "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
@@ -229,6 +245,7 @@
   },
   {
    "id": "thomson-onions-2020",
+   "label": "Thomson red onions, 2020",
    "title": "2020 Recalls of Food Products Associated with Onions from Thomson International, Inc. due to the Potential Risk of Salmonella",
    "hazard": "Salmonella Newport",
    "source": "https://www.fda.gov/safety/major-product-recalls/2020-recalls-food-products-associated-onions-thomson-international-inc-due-potential-risk-salmonella",

@@ -13,12 +13,12 @@ Order matters: prove the data and Relate before building UI.
 - [x] openFDA food enforcement weekly pull; link records to cascades where a source supports it.
 - [ ] GitHub Action: fetch → build store → commit diffable export (the changelog). *Written (`refresh-data.yml`); needs a first run on GitHub.*
 
-## Thu 12/3 – Sat 12/5 · Site
-- [ ] Connection view: pick two products → path to shared supplier.
-- [ ] Reach view: cascade tree, each link opens its source notice.
-- [ ] Store view + date slider (announcement vs FDA posting).
-- [ ] "Who keeps showing up?" across cascades.
-- [ ] Product search with package-check details.
+## Thu 12/3 – Sat 12/5 · Site (first version done 11/28; deploy via `pages.yml`)
+- [x] Connection view: pick two products → path to shared supplier.
+- [x] Reach view: cascade tree, each link opens its source notice.
+- [x] Store view + date slider (announcement dates only: no FDA posting dates in the sources).
+- [x] "Who keeps showing up?" across cascades.
+- [x] Product search with package-check details.
 
 ## Sun 12/6 – Mon 12/7 · Extras (cut first if behind)
 - [ ] Changelog page from export diffs.

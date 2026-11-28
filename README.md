@@ -7,17 +7,39 @@ Same Batch traces food recalls through their supply chain: one recalled ingredie
 **Status:** early build for the Relate by Neo4j hackathon (Nov 11 – Dec 11, 2026).
 
 ## Try it
-_TODO: GitHub Pages link._
+https://thatorjohn.github.io/same-batch/ (once GitHub Pages is enabled for the repo).
+
+Works in current Chrome and Safari. The first visit loads ~1 MB of recall data into a graph stored in your browser (OPFS); later visits reopen it.
 
 ## What it answers
 - **What did these have in common?** Shortest path between two products to their shared upstream supplier.
 - **What else used it?** Everything a cascade reached, with the notice behind every link.
-- **What reached my store, and when did it become public?** Store view with a date slider.
+- **What reached my store, and when was it announced?** Store view with a date slider. (FDA's tables give company announcement dates, not FDA posting dates.)
 - **Who keeps showing up?** Processors and store brands that recur across cascades.
-- **Is this thing affected?** Search a product; see size, UPC, use-by range, and where the date is printed.
+- **Is this thing affected?** Search product names, UPCs and lot codes across the tables and openFDA enforcement reports.
+- **Beyond the table:** enforcement reports from firms FDA's cascade table doesn't list, each marked documented or suspected.
 
 ## Run it locally
-_TODO_
+Needs Python 3, Node 18+, and the Relate CLI (`curl -sSfL https://relatedb.ai/install.sh | bash`). No API keys.
+
+```sh
+# 1. The site, from the committed data
+cd site && npm ci && cd ..
+site/build.sh
+python3 -m http.server 8765 --bind 127.0.0.1 -d _site   # open http://127.0.0.1:8765/
+
+# 2. Rebuild the data and check the queries in the CLI
+pipeline/build.sh             # fetch FDA + openFDA, parse, load ./graph.rl, run 6 queries
+pipeline/build.sh --offline   # same, from the cached pages and committed openFDA pull
+```
+
+`pipeline/build.sh` exits non-zero if any query fails, returns no rows, or the node counts don't match.
+
+## How it's built
+- `pipeline/`: standard-library Python. It fetches the 17 FDA Major Product Recall pages and openFDA enforcement records, parses them into `data/` (committed; the git history is the changelog), and builds `pipeline/load_params.json`. `load.cypher` loads it into Relate with `UNWIND $seed…`; `queries.cypher` holds the six demo queries.
+- `site/`: plain HTML/CSS/ES modules, no framework. Relate WASM runs in a dedicated worker (`db-worker.js`), keeps the graph in OPFS, and runs the same `queries.cypher` the CLI checks.
+- `.github/workflows/`: `refresh-data.yml` (weekly fetch → build → query checks → commit data changes) and `pages.yml` (build and deploy the site).
+- Link rules: an edge is `documented` only when a public source states it; anything inferred is `suspected` and carries its basis. See `docs/feasibility.md`.
 
 ## Data sources
 - FDA Major Product Recalls downstream tables and linked company notices
@@ -26,10 +48,17 @@ _TODO_
 All public, no API keys.
 
 ## Relate capabilities used
-_TODO: list as built (WASM/OPFS, path selectors, full-text SEARCH, CLI in CI, MCP, …)._
+- **Browser build** (`@relate/relate-wasm`) in a dedicated worker, with the graph persisted in **OPFS**.
+- **Bulk load from one JSON parameter**: `UNWIND $seed.recalls AS r MERGE …`, the same script in the CLI (`--fetch-params`) and the browser.
+- **Shortest path selectors**: `ANY SHORTEST (a)-[:COVERS|PART_OF|SAME_AS]-+(b)` connects two products through their cascade.
+- **Full-text search**: `SEARCH p IN (FULLTEXT INDEX … FOR $q) SCORE AS score` over product names and enforcement UPC/lot text.
+- **Subquery expressions**: `COLLECT { }`, `COUNT { }`, `EXISTS { }`; map projections; uniqueness constraints with `IF NOT EXISTS`.
+- **CLI in CI**: the weekly Action builds the store with the `relate` CLI and fails if a query breaks.
 
 ## Third-party and AI tools
-_TODO: disclose libraries, and AI assistance (Claude, ChatGPT) used for ideation, code, and data extraction._
+- Runtime: Relate (`@relate/relate-wasm`, Apache-2.0). No other libraries; the pipeline uses only the Python standard library.
+- Data: FDA.gov pages and openFDA (public, no keys). Not affiliated with FDA.
+- AI: Claude Code (Anthropic) helped write the pipeline, queries and site. _TODO: list any other AI tools used._
 
 ## License
 _TODO: choose MIT or Apache-2.0._

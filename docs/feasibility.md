@@ -93,3 +93,10 @@ Steps (seed era, since replaced by `pipeline/build.sh`): `relate query --databas
 - **Q4 (firms in more than one cascade, table-named only)** finds 12: Albertsons 4, Giant Eagle 3, Bix Produce, Dairyland/Hardie's, F&S Fresh Foods, Fresh Creative Foods, HelloFresh, JFE Franchising, Kroger, Sprouts, Taylor Fresh Foods, Walmart.
 - **New Q6, beyond the table:** firms in a cascade's enforcement records that the FDA table doesn't list. For Jif 2022: Euphoria Trading, Desserts by Helen and Taylor Farms Florida, all documented.
 - **Dialect/runner gotcha:** a trailing `// comment` inside a statement swallows the rest of it, because the runners join each statement onto one line. Keep comments on their own lines.
+
+## Site (2026-11-28, `site/`, Chrome 158)
+- **One page, five views, no build step.** Q1–Q6 come straight from `pipeline/queries.cypher`; `site/site-queries.js` holds only the lookups around them (product list, cascade list, path enrichment, enforcement search).
+- **OPFS: one store per data version.** Reopening a store that had been wiped and reloaded several times took about 1.6 s. A fresh store opened in about 0.1 s while empty, and reopening the populated store takes about 0.8 s. So each data version gets its own store (`opfs://sb-<hash>`), and the worker deletes older ones. `data/version.txt` (built by `site/build.sh`) lets a returning visitor skip downloading the 1 MB data file.
+- **Reopening is about as slow as loading.** A populated store takes ~0.8 s to reopen, similar to a fresh in-memory load. For now, OPFS mainly saves the download.
+- **Reload lock:** on a reload, the old page's worker can still hold the OPFS handles. The worker retries `RelateDb.open` with backoff, and the page terminates its worker on `pagehide`. Without this, a quick reload fell back to memory.
+- **Data finding from the cart search:** Reser's Fine Foods' enforcement records list "FCF Item 403953, HEB Poblano Caesar Dressing … UPC 41220 94807", the same UPC as the hand-checked Fresh Creative Foods package. That suggests Reser's is FCF's parent. The records are linked to the cotija cascade only as suspected, because they mention cotija but not Rizo.

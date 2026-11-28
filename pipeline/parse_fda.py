@@ -157,7 +157,7 @@ def main():
         meta = meta_all.get(key, {})
         page = parse_page(open(os.path.join(CACHE, p["file"])).read(), p["url"], meta)
         rec = {"id": meta.get("id", key), "archived": p["archived"],
-               **{k: meta[k] for k in ("root", "hazard", "root_date", "root_basis", "notes", "openfda") if meta.get(k)},
+               **{k: meta[k] for k in ("label", "root", "hazard", "root_date", "root_basis", "notes", "openfda") if meta.get(k)},
                **page}
         if not page["tables"]:
             rec["problems"] = ["no recall table found"]

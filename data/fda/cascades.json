@@ -4,6 +4,7 @@
   {
    "id": "agrotato-cucumbers-2024",
    "archived": false,
+   "label": "Agrotato cucumbers, 2024",
    "root": [
     "Agrotato, S.A. de C.V."
    ],
@@ -212,6 +213,7 @@
   {
    "id": "almark-eggs-2019",
    "archived": false,
+   "label": "Almark hard-boiled eggs, 2019",
    "root": [
     "Almark Foods"
    ],
@@ -449,6 +451,7 @@
   {
    "id": "bedner-cucumbers-2025",
    "archived": false,
+   "label": "Bedner cucumbers, 2025",
    "root": [
     "Bedner Growers, Inc."
    ],
@@ -636,6 +639,7 @@
   {
    "id": "bms-shrimp-2025",
    "archived": false,
+   "label": "BMS frozen shrimp (Cs-137), 2025",
    "root": [
     "PT. Bahari Makmur Sejati"
    ],
@@ -868,6 +872,7 @@
   {
    "id": "california-dairies-milk-2026",
    "archived": false,
+   "label": "California Dairies powdered milk, 2026",
    "root": [
     "California Dairies Inc."
    ],
@@ -1086,6 +1091,7 @@
   {
    "id": "cantaloupe-2023",
    "archived": false,
+   "label": "Cantaloupes (Malichita/Rudy), 2023",
    "root": [
     "Sofia Produce, LLC dba TruFresh",
     "Crown Jewels Produce",
@@ -1220,6 +1226,7 @@
   {
    "id": "crf-frozen-veg-2016",
    "archived": true,
+   "label": "CRF frozen vegetables, 2016",
    "root": [
     "CRF Frozen Foods"
    ],
@@ -1395,6 +1402,7 @@
   {
    "id": "dkh-cheese-2017",
    "archived": true,
+   "label": "Deutsch Kase Haus cheese, 2017",
    "root": [
     "Deutsch Kase Haus, LLC"
    ],
@@ -1519,6 +1527,7 @@
   {
    "id": "jalapenos-2026",
    "archived": false,
+   "label": "Coast Citrus jalapeños, 2026",
    "root": [
     "Coast Citrus Distributors"
    ],
@@ -1638,6 +1647,7 @@
   {
    "id": "jif-peanut-butter-2022",
    "archived": false,
+   "label": "Jif peanut butter, 2022",
    "root": [
     "J.M. Smucker Company"
    ],
@@ -1990,6 +2000,7 @@
   {
    "id": "mann-packing-2017",
    "archived": true,
+   "label": "Mann Packing vegetables, 2017",
    "root": [
     "Mann Packing"
    ],
@@ -2127,6 +2138,7 @@
   {
    "id": "mann-packing-2019",
    "archived": false,
+   "label": "Mann Packing vegetables, 2019",
    "root": [
     "Mann Packing Co., Inc."
    ],
@@ -2217,6 +2229,7 @@
   {
    "id": "mccain-2018",
    "archived": true,
+   "label": "McCain vegetables, 2018",
    "root": [
     "McCain Foods USA, Inc."
    ],
@@ -2505,6 +2518,7 @@
   {
    "id": "nates-pasta-2025",
    "archived": false,
+   "label": "Nate's precooked pasta, 2025",
    "root": [
     "Nate's Fine Foods, Inc."
    ],
@@ -2638,6 +2652,7 @@
   {
    "id": "prosource-onions-2021",
    "archived": false,
+   "label": "ProSource/Keeler onions, 2021",
    "root": [
     "ProSource Produce LLC",
     "Keeler Family Farms"
@@ -2736,6 +2751,7 @@
   {
    "id": "rizo-lopez-2024",
    "archived": false,
+   "label": "Rizo Lopez cotija & queso fresco, 2024",
    "root": [
     "Rizo Lopez Foods, Inc."
    ],
@@ -3078,6 +3094,7 @@
   {
    "id": "thomson-onions-2020",
    "archived": false,
+   "label": "Thomson red onions, 2020",
    "root": [
     "Thomson International, Inc."
    ],

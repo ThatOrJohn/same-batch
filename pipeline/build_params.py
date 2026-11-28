@@ -45,7 +45,7 @@ def brand(name):
 
 
 for c in data["cascades"]:
-    cascades.append({"id": c["id"], "title": c["title"], "hazard": c.get("hazard"), "source": c["source"],
+    cascades.append({"id": c["id"], "label": c.get("label") or c["title"], "title": c["title"], "hazard": c.get("hazard"), "source": c["source"],
                      "root_date": c.get("root_date"), "root_basis": c.get("root_basis"),
                      "root_date_basis": c.get("root_date_basis"), "current_as_of": c.get("current_as_of"),
                      "archived": c["archived"], "roots": [firm(r) for r in c.get("root", [])]})

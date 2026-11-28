@@ -19,13 +19,18 @@
 // Walk the supply chain only. With an untyped hop the shortest path cut through a
 // shared Brand node, skipping the cascade. Names match case-insensitively (FDA tables
 // vary: "Poblano Caesar dressing"); a name shared by several products gives several paths.
-MATCH (a:Product) WHERE toLower(a.name) = toLower($a)
-MATCH (b:Product) WHERE toLower(b.name) = toLower($b)
+// $a and $b are product ids or names. `nodes`/`rels` carry every property, for the site.
+MATCH (a:Product) WHERE a.id = $a OR toLower(a.name) = toLower($a)
+MATCH (b:Product) WHERE b.id = $b OR toLower(b.name) = toLower($b)
 MATCH p = ANY SHORTEST (a)-[:COVERS|PART_OF|SAME_AS]-+(b)
 WITH p, [n IN nodes(p) WHERE n:Recall][0] AS r
-MATCH (r)-[:PART_OF]->(c:Cascade)-[:ROOTED_AT]->(root:Firm)
-RETURN [n IN nodes(p) | coalesce(n.name, n.id)] AS chain, length(p) AS hops,
-       c.title AS cascade, c.hazard AS hazard, root.name AS root;
+MATCH (r)-[:PART_OF]->(c:Cascade)
+RETURN [n IN nodes(p) | coalesce(n.name, n.label, n.id)] AS chain, length(p) AS hops,
+       c.id AS cascade_id, c.label AS cascade, c.hazard AS hazard, c.root_date AS root_date,
+       COLLECT { MATCH (c)-[:ROOTED_AT]->(f:Firm) RETURN f.name } AS roots,
+       [n IN nodes(p) | n {.*, kind: labels(n)[0]}] AS nodes,
+       [x IN relationships(p) | x {.*, type: type(x)}] AS rels
+LIMIT 5;
 
 // ---- Q2  "What else used it?"  (reach from the root) ----------------------
 MATCH (c:Cascade {id: $cascade})<-[:PART_OF]-(r:Recall)-[:COVERS]->(p:Product), (r)-[:ISSUED_BY]->(f:Firm)

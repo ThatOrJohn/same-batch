@@ -21,7 +21,7 @@ SET x.name = b.name, x.aliases = b.aliases;
 
 UNWIND $seed.cascades AS c
 MERGE (x:Cascade {id: c.id})
-SET x.title = c.title, x.hazard = c.hazard, x.source = c.source, x.root_date = date(c.root_date),
+SET x.label = c.label, x.title = c.title, x.hazard = c.hazard, x.source = c.source, x.root_date = date(c.root_date),
     x.root_basis = c.root_basis, x.root_date_basis = c.root_date_basis,
     x.current_as_of = date(c.current_as_of), x.archived = c.archived
 WITH x, c

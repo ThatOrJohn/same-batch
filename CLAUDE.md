@@ -38,6 +38,6 @@ Keep three dates distinct: company announcement, FDA posting, package use-by.
 - Pipeline (`pipeline/build.sh`, stdlib Python + relate CLI, no keys): `fetch_fda.py` (17 pages → gitignored `data/cache/`) → `parse_fda.py` + hand-curated `cascade_meta.json` → `data/fda/cascades.json` (208 rows) → `fetch_openfda.py` → `data/openfda/enforcement.json` (599 records) → `build_params.py` (+ `store_brands.json`, `packages.json`) → `pipeline/load_params.json` → `load.cypher` → `./graph.rl` (untracked) → `run_queries.py` (6 queries + count check).
 - Committed data files are the diffable export; `.github/workflows/refresh-data.yml` refreshes weekly (not yet run on GitHub).
 - `seed.json` is the old hand transcription; `diff_seed.py` → `data/seed_diff.txt` shows where it was wrong.
-- `site/spike/`: browser spike, passes Chrome + Safari.
+- `site/`: the static site (index.html, app.js, db-worker.js, site-queries.js, style.css). `site/build.sh` → `_site/` (gitignored); `pages.yml` deploys it. `site/spike/` is the old browser spike.
 - No FDA posting dates on these pages; Q3 filters on announcement date. openFDA `report_date` is a different date (enforcement report), stored as `Enforcement.reported`.
-- Not done: package details from linked PDFs (only 2 hand-checked), the site itself.
+- Not done: package details from linked PDFs (only 2 hand-checked); site not yet tested in Safari or deployed; Pages must be enabled (Settings → Pages → Source: GitHub Actions).

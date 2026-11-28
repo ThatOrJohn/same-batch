@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Same Batch: what did two recalled products have in common?</title>
+<meta name="description" content="Trace how one recalled ingredient reached products sold under different brands and stores. FDA recall data in a graph that runs in your browser.">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Same Batch</p>
+    <h1>Two things from two different stores.<br>What did they have in common?</h1>
+    <p class="lede">When one supplier's ingredient is recalled, dozens of products under other names follow. This page puts FDA's recall tables and enforcement reports into a graph that runs entirely in your browser, so you can trace those links yourself.</p>
+    <p id="status" class="status" role="status" aria-live="polite">Starting…</p>
+  </div>
+  <nav class="sections" aria-label="Sections">
+    <div class="wrap">
+      <a href="#connect">Connect two products</a>
+      <a href="#reach">What else used it?</a>
+      <a href="#store">Your store</a>
+      <a href="#repeat">Who keeps showing up</a>
+      <a href="#cart">Check your cart</a>
+      <a href="#about">About the data</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="connect" aria-labelledby="connect-h">
+    <h2 id="connect-h">Connect two products</h2>
+    <p class="hint">Pick any two recalled products. The graph finds the shortest chain of recalls between them.</p>
+    <form id="connect-form" class="row">
+      <label>First product
+        <input id="prod-a" list="product-list" autocomplete="off" spellcheck="false" required>
+      </label>
+      <label>Second product
+        <input id="prod-b" list="product-list" autocomplete="off" spellcheck="false" required>
+      </label>
+      <button type="submit">Trace</button>
+    </form>
+    <datalist id="product-list"></datalist>
+    <div id="connect-out" class="out" aria-live="polite"></div>
+  </section>
+
+  <section id="reach" aria-labelledby="reach-h">
+    <h2 id="reach-h">What else used it?</h2>
+    <p class="hint">Every downstream recall FDA listed for one source, in the order companies announced them.</p>
+    <div class="row">
+      <label>Recall cascade
+        <select id="cascade-pick"></select>
+      </label>
+    </div>
+    <div id="reach-out" class="out" aria-live="polite"></div>
+  </section>
+
+  <section id="store" aria-labelledby="store-h">
+    <h2 id="store-h">Your store</h2>
+    <p class="hint">Recalls naming a store's own brands, as announced up to a date you choose.</p>
+    <div class="row">
+      <label>Store
+        <select id="store-pick"></select>
+      </label>
+      <label class="grow">Announced by <output id="asof-label" for="asof"></output>
+        <input id="asof" type="range" step="1">
+      </label>
+    </div>
+    <div id="store-out" class="out" aria-live="polite"></div>
+  </section>
+
+  <section id="repeat" aria-labelledby="repeat-h">
+    <h2 id="repeat-h">Who keeps showing up?</h2>
+    <p class="hint">Companies that recalled products in more than one cascade. Only firms FDA's tables name are counted.</p>
+    <div id="repeat-out" class="out"></div>
+  </section>
+
+  <section id="cart" aria-labelledby="cart-h">
+    <h2 id="cart-h">Check your cart</h2>
+    <p class="hint">Search product names, UPCs or lot codes. Whole words only: try “dressing”, not “dress”.</p>
+    <form id="cart-form" class="row" role="search">
+      <label class="grow">Search
+        <input id="cart-q" type="search" value="cilantro dressing" autocomplete="off" spellcheck="false">
+      </label>
+      <button type="submit">Search</button>
+    </form>
+    <div id="cart-out" class="out" aria-live="polite"></div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h" class="about">
+    <h2 id="about-h">About the data</h2>
+    <div class="cols">
+      <div>
+        <h3>Sources</h3>
+        <ul>
+          <li><a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls" target="_blank" rel="noopener">FDA Major Product Recalls</a>: 17 pages, each listing the downstream recalls tied to one source. Every row links to the company's own notice.</li>
+          <li><a href="https://open.fda.gov/apis/food/enforcement/" target="_blank" rel="noopener">openFDA food enforcement reports</a>, with UPCs, lot codes and use-by dates.</li>
+          <li>Refreshed weekly by a GitHub Action. Each data change is a commit, so the repository history is the changelog.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What a link means</h3>
+        <ul>
+          <li><span class="badge documented">documented</span> A public source states it: an FDA table, or an enforcement record naming the supplier.</li>
+          <li><span class="badge suspected">suspected</span> Our inference, shown with its basis (for example, a record mentions the ingredient within the outbreak's dates).</li>
+          <li>“Same batch” is the hook, not a claim. Products share a <em>cascade</em>; a shared lot is claimed only when a source names one.</li>
+          <li>Dates are company announcement dates. FDA's tables don't give posting dates.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>How it runs</h3>
+        <ul>
+          <li><a href="https://relatedb.ai" target="_blank" rel="noopener">Relate</a>, an embedded Cypher graph database, compiled to WebAssembly and run in a worker. The graph is stored in your browser's private file system (OPFS), so later visits skip loading.</li>
+          <li>No server and no account. Nothing you type leaves the page.</li>
+          <li>Not affiliated with FDA. For current recalls, check <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts" target="_blank" rel="noopener">fda.gov</a>.</li>
+        </ul>
+        <p><button type="button" id="reset" class="quiet">Reload the graph from scratch</button></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Same Batch · built for the Relate hackathon · <a href="https://github.com/ThatOrJohn/same-batch" target="_blank" rel="noopener">source on GitHub</a></p>
+</footer>
+</body>
+</html>

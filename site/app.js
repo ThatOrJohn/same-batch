@@ -1,0 +1,325 @@
+import { SQ } from "./site-queries.js";
+
+// ---- worker RPC ------------------------------------------------------------
+const worker = new Worker("./db-worker.js", { type: "module" });
+const pending = new Map();
+let seq = 0;
+const $status = document.getElementById("status");
+let readyResolve;
+const ready = new Promise((r) => (readyResolve = r));
+
+worker.onmessage = ({ data: m }) => {
+  if (m.type === "status") return setStatus(m.text);
+  if (m.type === "ready") {
+    const how = m.mode === "opfs" ? "stored in your browser (OPFS)" : "in memory (another tab holds the stored copy)";
+    setStatus(`${m.nodes.toLocaleString()} nodes ${how} · ${m.loaded ? "loaded" : "reopened"} in ${(m.ms / 1000).toFixed(1)} s`);
+    console.log(`[same-batch] ready: ${m.mode}, ${m.loaded ? "loaded" : "reopened"}, init ${m.initMs.toFixed(0)} ms, open ${m.openMs.toFixed(0)} ms (${m.attempts} tries), load ${m.loadMs.toFixed(0)} ms, total ${m.ms.toFixed(0)} ms`);
+    return readyResolve(m);
+  }
+  if (m.type === "fatal") return setStatus(`Could not start the graph: ${m.error}`, true);
+  const p = pending.get(m.id);
+  if (!p) return;
+  pending.delete(m.id);
+  m.error ? p.reject(new Error(m.error)) : p.resolve(m.rows);
+};
+worker.onerror = (e) => setStatus(`Worker error: ${e.message}`, true);
+// Release the OPFS store promptly so a reload (or the next page) can reopen it.
+addEventListener("pagehide", () => worker.terminate());
+
+function setStatus(text, bad = false) {
+  $status.textContent = text;
+  $status.classList.toggle("bad", bad);
+}
+
+function query(nameOrCypher, params) {
+  const id = ++seq;
+  const msg = /^Q\d$/.test(nameOrCypher) ? { id, name: nameOrCypher, params } : { id, cypher: nameOrCypher, params };
+  return new Promise((resolve, reject) => {
+    pending.set(id, { resolve, reject });
+    worker.postMessage(msg);
+  });
+}
+
+// ---- DOM helpers (text only, never innerHTML with data) --------------------
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false && kid !== "") el.append(kid instanceof Node ? kid : String(kid));
+  return el;
+}
+const safeUrl = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : null);
+const link = (url, text) => (safeUrl(url) ? h("a", { href: url, target: "_blank", rel: "noopener" }, text) : text);
+const badge = (status, title) => h("span", { class: `badge ${status}`, title }, status);
+const fill = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter((k) => k != null && k !== false && k !== ""));
+const note = (text, cls = "empty") => h("p", { class: cls }, text);
+
+const fmt = new Intl.DateTimeFormat(undefined, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+const date = (iso) => (iso ? fmt.format(new Date(iso + "T00:00:00Z")) : "date not stated");
+const days = (from, to) => Math.round((new Date(to) - new Date(from)) / 864e5);
+const lag = (root, d) => (root && d ? (days(root, d) >= 0 ? `+${days(root, d)} d` : `${days(root, d)} d`) : "");
+
+function fail(el, err) {
+  fill(el, note(`Query failed: ${err.message}`, "bad"));
+  console.error(err);
+}
+
+// ---- shared lookups --------------------------------------------------------
+let cascades = new Map(), storeOf = new Map();
+
+function cascadeChip(id) {
+  const c = cascades.get(id);
+  return h("button", { type: "button", class: "chip", onclick: () => showCascade(id, true) }, c?.label ?? id);
+}
+
+function brandChip(name) {
+  const store = storeOf.get(name);
+  return h("span", { class: store ? "chip store" : "chip", title: store ? `${store} store brand` : null },
+    name, store && store !== name ? h("small", {}, ` · ${store}`) : null);
+}
+
+// ---- 1. Connect two products (Q1) ------------------------------------------
+const labelToId = new Map();
+
+async function setupProducts() {
+  const rows = await query(SQ.products);
+  const list = document.getElementById("product-list");
+  const seen = new Map();
+  for (const r of rows) {
+    let label = `${r.name} · ${r.firm ?? "firm not named"}${r.brands.length === 1 && r.brands[0] !== r.firm ? ` (${r.brands[0]})` : ""}`;
+    const n = (seen.get(label) ?? 0) + 1;
+    seen.set(label, n);
+    if (n > 1) label += ` #${n}`;
+    labelToId.set(label, r.id);
+    list.append(h("option", { value: label }));
+  }
+  const pick = (id) => [...labelToId].find(([, v]) => v === id)?.[0] ?? "";
+  document.getElementById("prod-a").value = pick("trader joe s|chicken enchiladas verde");
+  document.getElementById("prod-b").value = pick("fresh creative foods|poblano caesar dressing");
+}
+
+async function connect() {
+  const out = document.getElementById("connect-out");
+  const a = document.getElementById("prod-a").value.trim(), b = document.getElementById("prod-b").value.trim();
+  const ida = labelToId.get(a) ?? a, idb = labelToId.get(b) ?? b;
+  fill(out, note("Tracing…", "muted"));
+  try {
+    const rows = await query("Q1", { a: ida, b: idb });
+    if (!rows.length) return fill(out, note("No chain of recalls connects these two in the data. They may come from unrelated cascades."));
+    const r = rows[0];
+    const recallIds = r.nodes.filter((n) => n.kind === "Recall").map((n) => n.id);
+    const productIds = r.nodes.filter((n) => n.kind === "Product").map((n) => n.id);
+    const [recs, prods] = await Promise.all([query(SQ.recallInfo, { ids: recallIds }), query(SQ.productInfo, { ids: productIds })]);
+    const R = new Map(recs.map((x) => [x.id, x]));
+    const P = new Map();
+    for (const p of prods) if (!P.has(p.id) || p.store) P.set(p.id, p);
+
+    const steps = [];
+    r.nodes.forEach((n, i) => {
+      if (i > 0) steps.push(edge(r.rels[i - 1], r.nodes[i - 1], n));
+      if (n.kind === "Product") {
+        const p = P.get(n.id) ?? {};
+        steps.push(h("li", { class: "node product" },
+          h("span", { class: "kind" }, "Product"), h("strong", {}, n.name),
+          p.brand ? h("span", {}, "sold as ", brandChip(p.brand)) : h("span", { class: "muted" }, "brand not tied to this product")));
+      } else if (n.kind === "Recall") {
+        const x = R.get(n.id) ?? {};
+        steps.push(h("li", { class: "node recall" },
+          h("span", { class: "kind" }, "Recall"),
+          h("strong", {}, x.firm ?? "firm not named"),
+          h("span", {}, date(x.announced), r.root_date ? h("small", { class: "muted" }, `  ${lag(r.root_date, x.announced)} after the source recall`) : null),
+          link(x.source, "company notice ↗")));
+      } else if (n.kind === "Cascade") {
+        steps.push(h("li", { class: "node cascade" },
+          h("span", { class: "kind" }, "Shared source"), h("strong", {}, r.roots.join(", ") || n.label),
+          h("span", {}, r.hazard), h("span", { class: "muted" }, r.root_date ? `source recall ${date(r.root_date)}` : "source recall date not stated"),
+          link(n.source, "FDA cascade page ↗")));
+      }
+    });
+    const hasSuspect = r.rels.some((x) => x.status === "suspected");
+    fill(out,
+      h("p", { class: "answer" }, "Both trace back to ", h("strong", {}, r.roots.join(" and ") || r.cascade),
+        ` (${r.hazard}): the ${r.cascade} recalls, ${r.hops} steps apart.`),
+      h("ol", { class: "chain" }, steps),
+      h("p", { class: "muted small" }, "A shared cascade, not a shared batch: no source here names a common lot.",
+        hasSuspect ? " One link on this path is suspected; its basis is shown." : ""),
+      rows.length > 1 ? h("p", { class: "muted small" }, `${rows.length} products match those names; showing the first path.`) : null);
+  } catch (e) { fail(out, e); }
+}
+
+function edge(rel, from, to) {
+  const words = {
+    COVERS: from.kind === "Product" ? "recalled by" : "covers",
+    PART_OF: from.kind === "Recall" ? "traced to" : "also traced to",
+    SAME_AS: "same product as",
+  }[rel.type] ?? rel.type.toLowerCase();
+  return h("li", { class: "edge", "aria-hidden": rel.type === "SAME_AS" ? null : "true" },
+    h("span", {}, words),
+    rel.type === "SAME_AS" ? [" ", badge(rel.status ?? "suspected", rel.basis), h("small", { class: "muted" }, ` ${rel.basis ?? ""}`)] : null);
+}
+
+// ---- 2. What else used it? (Q2 + Q6) ---------------------------------------
+async function setupCascades() {
+  const rows = await query(SQ.cascades);
+  const sel = document.getElementById("cascade-pick");
+  for (const c of rows) {
+    cascades.set(c.id, c);
+    sel.append(h("option", { value: c.id }, `${c.label} · ${c.recalls} recalls`));
+  }
+  sel.value = "rizo-lopez-2024";
+  sel.addEventListener("change", () => showCascade(sel.value));
+}
+
+async function showCascade(id, scroll = false) {
+  const out = document.getElementById("reach-out");
+  const sel = document.getElementById("cascade-pick");
+  sel.value = id;
+  if (scroll) document.getElementById("reach").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const c = cascades.get(id);
+  fill(out, note("Loading…", "muted"));
+  try {
+    const [rows, beyond] = await Promise.all([query("Q2", { cascade: id }), query("Q6", { cascade: id })]);
+    const groups = new Map();
+    for (const r of rows) {
+      const k = `${r.announced}|${r.firm}|${r.source}`;
+      if (!groups.has(k)) groups.set(k, { ...r, products: [] });
+      groups.get(k).products.push(r.product);
+    }
+    const root = c.root_date ?? c.first_recall;
+    const span = Math.max(1, ...[...groups.values()].map((g) => days(root, g.announced)));
+    const items = [...groups.values()].map((g) =>
+      h("li", {},
+        h("div", { class: "when" }, h("span", { class: "lag" }, lag(root, g.announced)), h("small", {}, date(g.announced))),
+        h("div", { class: "bar", style: `--x:${Math.max(0, days(root, g.announced)) / span}`, "aria-hidden": "true" }),
+        h("div", { class: "what" },
+          h("strong", {}, g.firm ?? "firm not named"), " ", link(g.source, "notice ↗"),
+          h("div", { class: "products" }, g.products.join(" · ")),
+          g.recall_brands.length ? h("div", { class: "chips" }, g.recall_brands.map(brandChip)) : null)));
+    fill(out,
+      h("div", { class: "facts" },
+        h("p", {}, h("strong", {}, c.roots.join(", ")), ` · ${c.hazard}`),
+        h("p", { class: "muted small" },
+          c.root_date ? `Source recall ${date(c.root_date)}. ` : "The page gives no source recall date; days count from the first listed recall. ",
+          `${c.recalls} downstream recalls on `, link(c.source, "FDA's page ↗"),
+          c.archived ? " (archived)." : ".", c.current_as_of ? ` Page current as of ${date(c.current_as_of)}.` : "")),
+      h("ol", { class: "timeline" }, items),
+      h("h3", {}, "Beyond FDA's table"),
+      beyond.length
+        ? [h("p", { class: "muted small" }, "Enforcement reports from firms the table doesn't list."),
+           h("ul", { class: "plain" }, beyond.map((b) => h("li", {},
+             badge(b.status, b.basis), " ", h("strong", {}, b.firm), ` · ${b.records} record${b.records > 1 ? "s" : ""} from ${date(b.first_initiated)}`,
+             h("div", { class: "muted small" }, b.basis, " · ", b.sample.map((rn, i) => [i ? ", " : "", link(`https://api.fda.gov/food/enforcement.json?search=recall_number:"${rn}"`, rn)])))))]
+        : note("No enforcement records from other firms for this cascade."));
+  } catch (e) { fail(out, e); }
+}
+
+// ---- 3. Your store (Q3) ----------------------------------------------------
+let storeTimer;
+
+async function setupStore() {
+  const [stores, [span]] = await Promise.all([query(SQ.retailers), query(SQ.firstDate)]);
+  const sel = document.getElementById("store-pick");
+  for (const s of stores) {
+    sel.append(h("option", { value: s.name }, s.name));
+    for (const b of s.brands) storeOf.set(b, s.name);
+  }
+  sel.value = "H-E-B";
+  const slider = document.getElementById("asof");
+  const lo = Date.parse(span.lo + "T00:00:00Z") / 864e5, hi = Date.parse(span.hi + "T00:00:00Z") / 864e5;
+  Object.assign(slider, { min: lo, max: hi, value: hi });
+  const sync = () => {
+    const iso = new Date(slider.value * 864e5).toISOString().slice(0, 10);
+    document.getElementById("asof-label").value = date(iso);
+    slider.setAttribute("aria-valuetext", date(iso));
+    slider.style.setProperty("--control-value", slider.value);
+    slider.style.setProperty("--attr-min", slider.min);
+    slider.style.setProperty("--attr-max", slider.max);
+    return iso;
+  };
+  sync();
+  slider.addEventListener("input", () => { const iso = sync(); clearTimeout(storeTimer); storeTimer = setTimeout(() => showStore(iso), 120); });
+  sel.addEventListener("change", () => showStore(sync()));
+  return sync;
+}
+
+async function showStore(asOf) {
+  const out = document.getElementById("store-out");
+  const store = document.getElementById("store-pick").value;
+  try {
+    const rows = await query("Q3", { store, asOf });
+    if (!rows.length) return fill(out, note(`No recalls naming ${store} brands were announced by ${date(asOf)}.`));
+    const by = new Map();
+    for (const r of rows) {
+      const k = r.cascade;
+      if (!by.has(k)) by.set(k, []);
+      by.get(k).push(r);
+    }
+    const nCasc = by.size;
+    fill(out,
+      h("p", { class: "answer" }, `${rows.length} product${rows.length > 1 ? "s" : ""} in ${nCasc} cascade${nCasc > 1 ? "s" : ""}, announced by ${date(asOf)}.`),
+      [...by].map(([title, rs]) => h("div", { class: "group" },
+        h("h3", {}, [...cascades.values()].find((c) => c.title === title)?.label ?? title),
+        h("ul", { class: "plain" }, rs.map((r) => h("li", {},
+          h("strong", {}, r.product), " · ", brandChip(r.brand), " · ", date(r.announced), " ",
+          r.link === "product" ? badge("documented", "This product is tied to the brand on the recall row or a package list")
+                               : h("span", { class: "muted small" }, "recall row names this brand among others")))))),
+      h("p", { class: "muted small" }, "Company announcement dates. FDA's tables don't give posting dates."));
+  } catch (e) { fail(out, e); }
+}
+
+// ---- 4. Who keeps showing up? (Q4) -----------------------------------------
+async function showRepeat() {
+  const out = document.getElementById("repeat-out");
+  try {
+    const rows = await query("Q4");
+    fill(out, h("ul", { class: "plain repeat" }, rows.map((r) => h("li", {},
+      h("strong", {}, r.firm), h("span", { class: "count" }, `${r.cascades.length} cascades`),
+      h("div", { class: "chips" }, r.cascades.map(cascadeChip))))));
+  } catch (e) { fail(out, e); }
+}
+
+// ---- 5. Check your cart (Q5 + enforcement search) --------------------------
+async function cart() {
+  const out = document.getElementById("cart-out");
+  const q = document.getElementById("cart-q").value.trim();
+  if (q.length < 3) return fill(out, note("Type at least three letters."));
+  fill(out, note("Searching…", "muted"));
+  try {
+    const [prods, enf] = await Promise.all([query("Q5", { q }), query(SQ.enforcementSearch, { q })]);
+    fill(out,
+      h("h3", {}, "On FDA's cascade tables"),
+      prods.length ? h("ul", { class: "plain" }, prods.map((p) => h("li", {},
+        h("strong", {}, p.product),
+        p.size ? h("div", { class: "pkg" }, `${p.size} · UPC ${p.upc} · use by ${date(p.use_by_start)} – ${date(p.use_by_end)} · ${p.date_location}`) : null,
+        p.same_as ? h("div", { class: "small" }, badge(p.same_as_status, "Our match, not stated by a source"), ` same product as “${p.same_as}”`) : null)))
+        : note("No product names match."),
+      h("h3", {}, "In enforcement reports"),
+      enf.length ? h("ul", { class: "plain" }, enf.map((e) => h("li", {},
+        h("strong", {}, e.firm), ` · ${e.classification ?? ""} · ${e.status ?? ""} · recall started ${date(e.initiated)} `, link(e.source, `${e.recall_number} ↗`),
+        h("div", { class: "products" }, clip(e.product, 220)),
+        e.code_info ? h("div", { class: "pkg" }, clip(e.code_info, 260)) : null,
+        e.cascade_id ? h("div", { class: "small" }, badge(e.link_status, e.link_basis), " ", cascadeChip(e.cascade_id), h("span", { class: "muted" }, ` ${e.link_basis}`)) : null)))
+        : note("No enforcement records match."));
+  } catch (e) { fail(out, e); }
+}
+const clip = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + "…" : s);
+
+// ---- wire up ----------------------------------------------------------------
+document.getElementById("connect-form").addEventListener("submit", (e) => { e.preventDefault(); connect(); });
+document.getElementById("cart-form").addEventListener("submit", (e) => { e.preventDefault(); cart(); });
+document.getElementById("reset").addEventListener("click", () => {
+  worker.postMessage({ type: "reset" });
+  setStatus("Reloading the graph…");
+});
+
+(async () => {
+  await ready;
+  await setupCascades(); // cascade labels are used by the other sections
+  const sync = await setupStore();
+  await setupProducts();
+  await Promise.all([connect(), showCascade("rizo-lopez-2024"), showStore(sync()), showRepeat(), cart()]);
+})().catch((e) => setStatus(`Something went wrong: ${e.message}`, true));

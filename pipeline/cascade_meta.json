@@ -13,7 +13,8 @@
     "Mann Packing"
    ],
    "ingredient": []
-  }
+  },
+  "label": "Mann Packing vegetables, 2019"
  },
  "2020-recalls-food-products-associated-onions-thomson-international-inc-due-potential-risk-salmonella": {
   "id": "thomson-onions-2020",
@@ -28,7 +29,8 @@
     "Thomson International"
    ],
    "ingredient": []
-  }
+  },
+  "label": "Thomson red onions, 2020"
  },
  "2021-recalls-food-products-associated-onions-prosource-produce-llc-and-keeler-family-farms-due": {
   "id": "prosource-onions-2021",
@@ -45,7 +47,8 @@
     "Keeler"
    ],
    "ingredient": []
-  }
+  },
+  "label": "ProSource/Keeler onions, 2021"
  },
  "2022-recalls-food-products-associated-peanut-butter-jm-smucker-company-due-potential-risk-salmonella": {
   "id": "jif-peanut-butter-2022",
@@ -61,7 +64,8 @@
     "Jif"
    ],
    "ingredient": []
-  }
+  },
+  "label": "Jif peanut butter, 2022"
  },
  "2023-recalls-food-products-associated-cantaloupes-due-potential-risk-salmonella": {
   "id": "cantaloupe-2023",
@@ -85,7 +89,8 @@
    "ingredient": [
     "cantaloupe"
    ]
-  }
+  },
+  "label": "Cantaloupes (Malichita/Rudy), 2023"
  },
  "2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora": {
   "id": "agrotato-cucumbers-2024",
@@ -103,7 +108,8 @@
     "cucumber",
     "cucumbers"
    ]
-  }
+  },
+  "label": "Agrotato cucumbers, 2024"
  },
  "2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk": {
   "id": "rizo-lopez-2024",
@@ -121,7 +127,8 @@
     "cotija",
     "queso fresco"
    ]
-  }
+  },
+  "label": "Rizo Lopez cotija & queso fresco, 2024"
  },
  "2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk": {
   "id": "bedner-cucumbers-2025",
@@ -139,7 +146,8 @@
     "cucumber",
     "cucumbers"
    ]
-  }
+  },
+  "label": "Bedner cucumbers, 2025"
  },
  "2025-recalls-frozen-shrimp-products-associated-cesium-137-contamination-pt-bahari-makmur-sejati-due": {
   "id": "bms-shrimp-2025",
@@ -157,7 +165,8 @@
    "ingredient": [
     "Cesium"
    ]
-  }
+  },
+  "label": "BMS frozen shrimp (Cs-137), 2025"
  },
  "2025-recalls-prepared-pasta-meals-frozen-and-ready-eat-due-potential-listeria-monocytogenes": {
   "id": "nates-pasta-2025",
@@ -172,7 +181,8 @@
     "Nate's Fine Foods"
    ],
    "ingredient": []
-  }
+  },
+  "label": "Nate's precooked pasta, 2025"
  },
  "2026-recalls-food-products-associated-fresh-jalapenos-sinaloa-mexico-and-distributed-coast-citrus": {
   "id": "jalapenos-2026",
@@ -189,7 +199,8 @@
    "ingredient": [
     "jalapeno"
    ]
-  }
+  },
+  "label": "Coast Citrus jalapeños, 2026"
  },
  "2026-recalls-food-products-associated-powdered-milk-california-dairies-inc-due-potential-salmonella": {
   "id": "california-dairies-milk-2026",
@@ -208,7 +219,8 @@
     "milk powder",
     "dry milk"
    ]
-  }
+  },
+  "label": "California Dairies powdered milk, 2026"
  },
  "recalls-associated-almarks-recall-hard-boiled-egg-products": {
   "id": "almark-eggs-2019",
@@ -227,7 +239,8 @@
     "hard-boiled egg",
     "hard boiled egg"
    ]
-  }
+  },
+  "label": "Almark hard-boiled eggs, 2019"
  },
  "2016-frozen-vegetable-products-listeria-monocytogenes": {
   "id": "crf-frozen-veg-2016",
@@ -242,7 +255,8 @@
     "CRF"
    ],
    "ingredient": []
-  }
+  },
+  "label": "CRF frozen vegetables, 2016"
  },
  "2017-dkh-cheese-recalls-listeria-monocytogenes-contamination": {
   "id": "dkh-cheese-2017",
@@ -258,7 +272,8 @@
     "DKH"
    ],
    "ingredient": []
-  }
+  },
+  "label": "Deutsch Kase Haus cheese, 2017"
  },
  "2017-vegetableproduce-recalls-associated-mann-packing-listeria-monocytogenes": {
   "id": "mann-packing-2017",
@@ -273,7 +288,8 @@
     "Mann Packing"
    ],
    "ingredient": []
-  }
+  },
+  "label": "Mann Packing vegetables, 2017"
  },
  "2018-mccain-foods-product-recalls": {
   "id": "mccain-2018",
@@ -288,7 +304,8 @@
     "McCain"
    ],
    "ingredient": []
-  }
+  },
+  "label": "McCain vegetables, 2018"
  },
  "_comment_openfda": "openfda.names_supplier: terms that name the root supplier (a match in reason_for_recall is documented by the record). openfda.ingredient: generic terms (a match is only 'suspected'). ASCII only: openFDA rejects non-ASCII search terms."
 }
