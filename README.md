@@ -7,7 +7,8 @@ Same Batch traces food recalls through their supply chain: one recalled ingredie
 **Status:** early build for the Relate by Neo4j hackathon (Nov 11 – Dec 11, 2026).
 
 ## Try it
-https://thatorjohn.github.io/same-batch/ (once GitHub Pages is enabled for the repo).
+
+https://thatorjohn.github.io/same-batch/
 
 Works in current Chrome and Safari. The first visit loads ~1 MB of recall data into a graph stored in your browser (OPFS); later visits reopen it.
 
@@ -25,6 +26,7 @@ The header shows the last successful online data refresh in UTC. The original sn
 - **Beyond the table:** enforcement reports from firms FDA's cascade table doesn't list, each marked documented or suspected.
 
 ## Run it locally
+
 Needs Python 3, Node 18+, and the Relate CLI (`curl -sSfL https://relatedb.ai/install.sh | bash`). No API keys.
 
 ```sh
@@ -41,6 +43,7 @@ pipeline/build.sh --offline   # same, from the cached pages and committed openFD
 `pipeline/build.sh` exits non-zero if any query fails, returns no rows, or the node counts don't match.
 
 ## How it's built
+
 - `pipeline/`: standard-library Python. It fetches the 17 FDA Major Product Recall pages and openFDA enforcement records, parses them into `data/` (committed; the git history is the changelog), and builds `pipeline/load_params.json`. `load.cypher` loads it into Relate with `UNWIND $seed…`; `queries.cypher` holds the six demo queries.
 - `site/`: plain HTML/CSS/ES modules, no framework. Relate WASM runs in a dedicated worker (`db-worker.js`), keeps the graph in OPFS, and runs the same `queries.cypher` the CLI checks.
 - `.github/workflows/`: `refresh-data.yml` (weekly fetch → build → query checks → commit data changes) and `pages.yml` (build and deploy the site).
@@ -55,12 +58,14 @@ An online build downloads the seven reviewed notices and the linked Fresh Creati
 To review more notices, run `python3 -I pipeline/fetch_packages.py --cascade rizo-lopez-2024`. It prints the URL and cached filename for each notice and PDF. Review the source before adding a product mapping.
 
 ## Data sources
+
 - FDA Major Product Recalls downstream tables and linked company notices
 - openFDA food enforcement reports (weekly)
 
 All public, no API keys.
 
 ## Relate capabilities used
+
 - **Browser build** (`@relate/relate-wasm`) in a dedicated worker, with the graph persisted in **OPFS**.
 - **Bulk load from one JSON parameter**: `UNWIND $seed.recalls AS r MERGE …`, the same script in the CLI (`--fetch-params`) and the browser.
 - **Shortest path selectors**: `ANY SHORTEST (a)-[:COVERS|PART_OF|SAME_AS]-+(b)` connects two products through their cascade.
@@ -69,9 +74,11 @@ All public, no API keys.
 - **CLI in CI**: the weekly Action builds the store with the `relate` CLI and fails if a query breaks.
 
 ## Third-party and AI tools
+
 - Runtime: Relate (`@relate/relate-wasm`, Apache-2.0). No other libraries; the pipeline uses only the Python standard library.
 - Data: FDA.gov pages and openFDA (public, no keys). Not affiliated with FDA.
 - AI: Claude Code (Anthropic) and Codex (OpenAI) helped write the pipeline, queries and site.
 
 ## License
+
 MIT. See [LICENSE](LICENSE). Relate itself is Apache-2.0. Recall data comes from FDA.gov and openFDA, which are public domain U.S. government works.
