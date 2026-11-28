@@ -25,8 +25,8 @@ A static site that traces how one recalled ingredient reaches products sold unde
 - Points + radius/bbox only; no polygons.
 - Cypher dialect differs from Neo4j — check `relate agent-context` and docs `reference/cypher/differences-from-neo4j`.
 
-## Data model (draft — see pipeline/queries.cypher)
-Cascade → ROOTED_AT → Firm; Recall → PART_OF → Cascade; Recall → ISSUED_BY → Firm; Recall → COVERS → Product; Product → SOLD_AS → Brand → STORE_BRAND_OF → Retailer; Product → SAME_AS → Product (entity resolution, flagged with basis + source); Package → OF → Product. Every edge keeps `source` URL and `published` date.
+## Data model (see pipeline/queries.cypher header)
+Cascade → ROOTED_AT → Firm; Recall → PART_OF → Cascade; Recall → ISSUED_BY {basis} → Firm; Recall → COVERS → Product; Recall → NAMES_BRAND → Brand (tables list brands per row); Product → SOLD_AS → Brand (only one-brand rows or package lists) → STORE_BRAND_OF → Retailer; Product → SAME_AS → Product (flagged with status + basis + source); Package → OF → Product; Enforcement (openFDA) → IN_CASCADE {status, basis} → Cascade, → ISSUED_BY → Firm; Recall → REPORTED_AS {status, basis} → Enforcement. Firms and brands are keyed by `pipeline/names.py` `key()`. Every edge keeps `source` URL and `published` date.
 Keep three dates distinct: company announcement, FDA posting, package use-by.
 
 ## Rules for the data
@@ -35,7 +35,9 @@ Keep three dates distinct: company announcement, FDA posting, package use-by.
 - Brand → retailer ownership only for well-established store brands; leave others blank.
 
 ## Current state
-- `pipeline/`: `build_seed.py` → `seed.json` (5 cascades, 49 rows, transcribed by a page reader — may be incomplete); `flatten_seed.py` → `load_params.json` (the JSON both the CLI and browser load); `load.cypher` (schema + load); `queries.cypher` (5 queries, **all run on Relate v1.4.0**); `run_queries.py`.
-- `./graph.rl`: local store built from the seed (untracked).
-- `docs/feasibility.md`: findings, dialect fixes, model changes (NAMES_BRAND). `docs/plan.md`: dated plan.
-- Seed has no FDA posting dates; Q3 filters on announcement date until the parser collects them.
+- Pipeline (`pipeline/build.sh`, stdlib Python + relate CLI, no keys): `fetch_fda.py` (17 pages → gitignored `data/cache/`) → `parse_fda.py` + hand-curated `cascade_meta.json` → `data/fda/cascades.json` (208 rows) → `fetch_openfda.py` → `data/openfda/enforcement.json` (599 records) → `build_params.py` (+ `store_brands.json`, `packages.json`) → `pipeline/load_params.json` → `load.cypher` → `./graph.rl` (untracked) → `run_queries.py` (6 queries + count check).
+- Committed data files are the diffable export; `.github/workflows/refresh-data.yml` refreshes weekly (not yet run on GitHub).
+- `seed.json` is the old hand transcription; `diff_seed.py` → `data/seed_diff.txt` shows where it was wrong.
+- `site/spike/`: browser spike, passes Chrome + Safari.
+- No FDA posting dates on these pages; Q3 filters on announcement date. openFDA `report_date` is a different date (enforcement report), stored as `Enforcement.reported`.
+- Not done: package details from linked PDFs (only 2 hand-checked), the site itself.

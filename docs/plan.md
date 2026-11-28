@@ -8,10 +8,10 @@ Order matters: prove the data and Relate before building UI.
 - [x] Browser spike: Relate WASM in a dedicated worker, OPFS store, load seed via `UNWIND $rows`, run Q1. **Test Safari and Chrome.**
 
 ## Mon 11/30 – Wed 12/2 · Real data pipeline
-- [ ] HTML parser for all 17 FDA major-recall pages; diff against `pipeline/seed.json`.
+- [x] HTML parser for all 17 FDA major-recall pages; diff against `pipeline/seed.json`.
 - [ ] Pull linked notices/PDFs for package details (size, UPC, use-by, date location) where they exist.
-- [ ] openFDA food enforcement weekly pull; link records to cascades where a source supports it.
-- [ ] GitHub Action: fetch → build store → commit diffable export (the changelog).
+- [x] openFDA food enforcement weekly pull; link records to cascades where a source supports it.
+- [ ] GitHub Action: fetch → build store → commit diffable export (the changelog). *Written (`refresh-data.yml`); needs a first run on GitHub.*
 
 ## Thu 12/3 – Sat 12/5 · Site
 - [ ] Connection view: pick two products → path to shared supplier.

@@ -1,0 +1,48 @@
+# Weekly: re-fetch FDA major-recall pages and openFDA enforcement records, rebuild the
+# Relate store, run the query checks, and commit any data change. The commits are the changelog.
+name: refresh-data
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"   # Mondays 14:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Relate CLI (installer verifies signature and SHA-256)
+        run: |
+          curl -sSfL https://relatedb.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Build pipeline (fetch, parse, load, query checks)
+        run: |
+          relate --version
+          relate telemetry off || true
+          pipeline/build.sh
+
+      - name: Commit changed data
+        run: |
+          git add data/fda/cascades.json data/openfda/enforcement.json data/seed_diff.txt pipeline/load_params.json
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "data: weekly FDA + openFDA refresh $(date -u +%F)" -m "$(git diff --cached --stat)"
+          git push

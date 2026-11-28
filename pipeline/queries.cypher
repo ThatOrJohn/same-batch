@@ -3,11 +3,11 @@
 // Run all five: pipeline/run_queries.py. Dialect and model fixes: docs/feasibility.md.
 
 // ---- Model ----------------------------------------------------------------
-// (:Cascade {id, title, hazard, root_date, source})-[:ROOTED_AT]->(:Firm {name})
-// (:Recall {id, announced, fda_posted, source})-[:PART_OF]->(:Cascade)
-// (:Recall)-[:ISSUED_BY]->(:Firm)
-// (:Recall)-[:COVERS]->(:Product {id: "<firm>|<name>", name})
-// (:Recall)-[:NAMES_BRAND]->(:Brand {name})        // FDA tables list brands per recall row
+// (:Cascade {id, title, hazard, root_date, root_basis, source, archived})-[:ROOTED_AT {basis}]->(:Firm {key, name, aliases})
+// (:Recall {id, announced, fda_posted, source = company notice, page, title, enforcement_url})-[:PART_OF]->(:Cascade)
+// (:Recall)-[:ISSUED_BY {basis: 'table' | 'guessed from notice title'}]->(:Firm)
+// (:Recall)-[:COVERS]->(:Product {id: "<firm key>|<name key>", name})
+// (:Recall)-[:NAMES_BRAND]->(:Brand {key, name, aliases})        // FDA tables list brands per recall row
 // (:Product)-[:SOLD_AS {basis}]->(:Brand)           // only when one brand on the row, or a package list says so
 // (:Brand)-[:STORE_BRAND_OF {basis}]->(:Retailer {name})
 // (:Product)-[:SAME_AS {status, basis, source}]->(:Product)   // status 'suspected' unless a source states it
@@ -17,9 +17,11 @@
 
 // ---- Q1  "What did these two have in common?" -----------------------------
 // Walk the supply chain only. With an untyped hop the shortest path cut through a
-// shared Brand node, skipping the cascade. Product names repeat across firms, so
-// a name can match several products and return several paths.
-MATCH p = ANY SHORTEST (a:Product {name: $a})-[:COVERS|PART_OF|SAME_AS]-+(b:Product {name: $b})
+// shared Brand node, skipping the cascade. Names match case-insensitively (FDA tables
+// vary: "Poblano Caesar dressing"); a name shared by several products gives several paths.
+MATCH (a:Product) WHERE toLower(a.name) = toLower($a)
+MATCH (b:Product) WHERE toLower(b.name) = toLower($b)
+MATCH p = ANY SHORTEST (a)-[:COVERS|PART_OF|SAME_AS]-+(b)
 WITH p, [n IN nodes(p) WHERE n:Recall][0] AS r
 MATCH (r)-[:PART_OF]->(c:Cascade)-[:ROOTED_AT]->(root:Firm)
 RETURN [n IN nodes(p) | coalesce(n.name, n.id)] AS chain, length(p) AS hops,
@@ -50,7 +52,9 @@ RETURN c.title AS cascade, b.name AS brand, p.name AS product,
 ORDER BY announced, product LIMIT 100;
 
 // ---- Q4  "Who keeps showing up?"  (repeat intermediaries) ------------------
-MATCH (f:Firm)<-[:ISSUED_BY]-(:Recall)-[:PART_OF]->(c:Cascade)
+// Only firms the table names (basis 'table'); firms guessed from notice titles are left out.
+MATCH (f:Firm)<-[i:ISSUED_BY]-(:Recall)-[:PART_OF]->(c:Cascade)
+WHERE i.basis = 'table'
 WITH f, collect(DISTINCT c.id) AS cascades
 WHERE size(cascades) > 1
 RETURN f.name AS firm, cascades ORDER BY size(cascades) DESC, firm LIMIT 50;
@@ -65,3 +69,15 @@ RETURN p.name AS product, score, pkg.size AS size, pkg.upc AS upc, pkg.use_by_st
        pkg.use_by_end AS use_by_end, pkg.date_location AS date_location,
        twin.name AS same_as, sa.status AS same_as_status
 ORDER BY score DESC;
+
+// ---- Q6  "Beyond the table": enforcement records in a cascade from firms the FDA table doesn't list
+// IN_CASCADE.status: 'documented' (table links the event, or the record names the root supplier)
+// or 'suspected' (record mentions only the ingredient within the date window).
+MATCH (c:Cascade {id: $cascade})<-[k:IN_CASCADE]-(e:Enforcement)-[:ISSUED_BY]->(f:Firm)
+// Also skip records a table row already links to (e.g. event 90285: the Coblentz notice is filed as Walnut Creek Chocolate).
+// Comments must sit on their own lines: the runners strip // lines, then join each statement onto one line.
+WHERE NOT EXISTS { (f)<-[:ISSUED_BY]-(:Recall)-[:PART_OF]->(c) }
+  AND NOT EXISTS { (:Recall)-[:REPORTED_AS]->(e) }
+RETURN f.name AS firm, k.status AS status, k.basis AS basis, count(e) AS records,
+       min(e.initiated) AS first_initiated, collect(e.recall_number)[0..3] AS sample
+ORDER BY status, records DESC, firm LIMIT 50;

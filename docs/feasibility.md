@@ -6,7 +6,7 @@ Seed: 5 FDA major-recall cascades, 49 downstream recall rows, 42 firms, 41 brand
 The graph holds up. The payoff is **across** cascades: the same processors and store brands recur year after year.
 
 ## Cross-cascade overlaps (computed by pipeline/build_seed.py)
-- Firms in 2 cascades: Fresh Creative Foods (cotija '24, cucumbers '24); Taylor Fresh Foods (cotija '24, jalapeños '26); Dairyland/Hardie's (cucumbers '24, jalapeños '26); JFE/Snowfox, Supreme Produce, Walmart (cucumbers '24 and '25); Albertsons (cotija '24, cucumbers '25).
+- Firms in 2 cascades: Fresh Creative Foods (cotija '24, cucumbers '24); Taylor Fresh Foods (cotija '24, jalapeños '26); Dairyland/Hardie's (cucumbers '24, jalapeños '26); JFE/Snowfox, Walmart (cucumbers '24 and '25); Albertsons (cotija '24, cucumbers '25). ~~Supreme Produce~~: the 2025 page names Supreme Service Solutions, LLC, so this one is not supported (see the parser section below).
 - Retailers via store brands: Walmart (Marketside, Freshness Guaranteed) 5 of 5; Trader Joe's 3; Sprouts 3; H-E-B 2 (cotija '24, jalapeños '26).
 - Same labels under different processors: Created Fresh and Jack and Olive (Bix Produce '23, Coastal Companies '25). Owner unverified.
 
@@ -26,14 +26,14 @@ https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-produc
 Seeded: jalapeños '26, cucumbers '24 and '25, cotija '24, cantaloupe '23.
 
 ## Known risks
-- Seed rows came from a page reader, not a parser. The cantaloupe table looks short. Build a real HTML parser.
+- ~~Seed rows came from a page reader, not a parser. The cantaloupe table looks short.~~ Parser built; cantaloupe really has 6 rows. See below.
 - Package detail (size, UPC, use-by, date location) lives mostly in linked PDFs and exists for only a few products per cascade.
 - The weekly openFDA feed adds recall records, not supplier links. New links still come from reading notices. Say so in the README.
 - ~~Draft queries have never run in Relate.~~ All five run on v1.4.0; see below.
 
 ## Relate run (2026-11-28, Relate v1.4.0, CLI on macOS)
 Loaded `pipeline/seed.json` into `./graph.rl`: 5 Cascade, 49 Recall, 63 Product, 47 Firm, 41 Brand, 6 Retailer, 2 Package, 1 SAME_AS.
-Steps: `python3 pipeline/flatten_seed.py` → `relate query --database ./graph.rl --fetch-params seed=pipeline/load_params.json < pipeline/load.cypher` → `python3 pipeline/run_queries.py` (exits non-zero if a query fails or returns no rows).
+Steps (seed era, since replaced by `pipeline/build.sh`): `relate query --database ./graph.rl --fetch-params seed=pipeline/load_params.json < pipeline/load.cypher` → `python3 pipeline/run_queries.py` (exits non-zero if a query fails or returns no rows).
 
 ### Dialect and CLI fixes
 - **Little needed changing.** Relate accepted these as written: `ANY SHORTEST` with a `-[]-+` quantified pattern, `collect(DISTINCT …)` + `size()` in `WITH … WHERE`, `SEARCH p IN (FULLTEXT INDEX … FOR $q LIMIT n) SCORE AS score`, `CREATE CONSTRAINT … IF NOT EXISTS`, `CREATE FULLTEXT INDEX … IF NOT EXISTS`. `COLLECT { … }` and `EXISTS { … }` subqueries also work, as do label tests in list comprehensions (`[n IN nodes(p) WHERE n:Recall]`).
@@ -61,3 +61,35 @@ Steps: `python3 pipeline/flatten_seed.py` → `relate query --database ./graph.r
 - One worker holds the OPFS handles. A second tab on the same store will conflict; not tested yet.
 - **Safari / macOS: PASS** (tested by John). OPFS wipe-and-load, OPFS persistence after reload, and in-memory all pass, with the same counts and first rows as Chrome. Load took 125 ms with OPFS and 131 ms in memory. Warm queries ran in 4–17 ms (Chrome: 1–4 ms). Safari rounds `performance.now()` to whole milliseconds.
 - **Verdict:** OPFS works in both browsers, so no fallback is needed. In-memory works too, if a page ever needs a store outside a worker.
+
+## Real pipeline (2026-11-28)
+`pipeline/build.sh` runs it end to end. It needs only the Python 3 standard library and the relate CLI, with no API keys. `--offline` reuses the cache.
+
+### FDA pages
+- **All 17 pages parse**: 13 current, plus 4 archived on archive-it.org, which FDA links from the index. That gives 208 downstream rows (the seed had 49 rows from 5 pages). The pages use four table layouts. Columns are mapped by header prefix (`parse_fda.py` `COLS`).
+- **Each row now has its own source**: the brand or title cell links to the company's notice. 33 rows also link an enforcement event ID (Jif 2, McCain 17, Thomson onions 14).
+- **Dates** come in four formats ("02/07/2024", "June 02, 2016", "Oct. 25, 2018", "Nov 16 2018"). The Rizo page has a typo, "02/12/024". It's read as 2024-02-12, with `announced_basis` recording the correction.
+- **Company:** 2020-onward pages have a Company column (`company_basis: table`). The 2016–2019 and archived pages list only notice titles, so the firm is a regex guess from the title (`guessed from notice title`). Some guesses are wrong: "Mann Packing Recall … Affects Whole Foods" yields Mann Packing as the firm. Q4 counts only `table` firms.
+- **Brands:** "No Brand" means no brand, and trailing "and more" is trimmed. Legal suffixes split off by commas are re-attached ("Dairyland Produce, LLC"). Ambiguous cells such as "Ready to Eat and Star Market" and "Snowfruit & Snowfox" are kept as written.
+- **Name keys** (`names.py`): lowercase, accents folded, `&`→and, punctuation and legal suffixes dropped, "dba …" tails cut. One alias so far: HEB → H-E-B. Under these keys, "Walmart Inc." in the 2024 and 2025 tables is the same firm.
+- **Root firm, hazard and root date are hand-curated** (`cascade_meta.json`), each quoting its sentence on the page. Where the page gives no date, the parser takes the earliest table row from a root firm and says so. Jif, BMS shrimp, Nate's pasta and DKH cheese have no root date.
+
+### Seed vs page (`data/seed_diff.txt`)
+- **Rows:** all 49 seed rows are on the pages. Two firms were renamed: "Baloian Farms of Arizonia Co., Inc" (FDA's spelling), and "Supreme Service Solutions, LLC." in 2025, which the seed had written as "Supreme Produce".
+- **Brands:** 17 rows differ, and the seed was wrong more often than not. It dropped brands: Marketside on the Ready Pac and Dole rows, 10 Albertsons banners, Sprig and Sprout and Jack and Olive on the Fresh and Ready row. It invented brands for "No Brand" rows (Sprouts, Bristol Farms). It also tidied FDA's spellings ("Rac Trac" → RaceTrac). The parser keeps FDA's text.
+
+### openFDA enforcement (`data/openfda/enforcement.json`)
+- **599 records** from 66 keyless calls; openFDA allows 1,000 a day.
+- **418 documented links:** the FDA table links the event ID, or `reason_for_recall` names the root supplier inside the cascade's date window.
+- **181 suspected links:** only an ingredient term matches inside the window. The window is root date −14 to +150 days, short enough that the 2024 and 2025 cucumber cascades don't overlap. No record ends up in two cascades.
+- **Records name some suppliers but not others.** Searches for Rizo, Agrotato, Bahari/BMS and Deutsch Kase find nothing, so those cascades get only ingredient matches. The 13 "Coast Citrus" records are from 2012, and the window correctly drops them. The 2026 jalapeño recalls aren't in openFDA yet.
+- **openFDA rejects non-ASCII search terms** ("jalapeño").
+- **Event links can name a different firm.** Event 90285 is the Coblentz Chocolate Company notice on the Jif table, but openFDA files it under "Walnut Creek Chocolate Co Inc". The event link is the only thing tying the two together.
+- **`code_info` holds UPCs, lots and use-by dates** for many records. This is the package detail the PDFs were going to supply, and it's full-text indexed (`enforcement_text`).
+- **`report_date` is the enforcement-report date**, not the FDA press-release posting date. It's stored separately as `Enforcement.reported`, so `fda_posted` is still empty.
+
+### Graph and queries
+- **Store size:** 17 Cascade, 208 Recall, 201 Firm, 123 Brand, 167 Product, 599 Enforcement. The CLI loads it in 0.8 s; Chrome OPFS in 775 ms.
+- **Q4 (firms in more than one cascade, table-named only)** finds 12: Albertsons 4, Giant Eagle 3, Bix Produce, Dairyland/Hardie's, F&S Fresh Foods, Fresh Creative Foods, HelloFresh, JFE Franchising, Kroger, Sprouts, Taylor Fresh Foods, Walmart.
+- **New Q6, beyond the table:** firms in a cascade's enforcement records that the FDA table doesn't list. For Jif 2022: Euphoria Trading, Desserts by Helen and Taylor Farms Florida, all documented.
+- **Dialect/runner gotcha:** a trailing `// comment` inside a statement swallows the rest of it, because the runners join each statement onto one line. Keep comments on their own lines.

@@ -4,13 +4,13 @@
 import init, { RelateDb } from "../node_modules/@relate/relate-wasm/relate.js";
 import { isWasmTrap } from "../node_modules/@relate/relate-wasm/trap.js";
 
-const EXPECTED = { Brand: 41, Cascade: 5, Firm: 47, Package: 2, Product: 63, Recall: 49, Retailer: 6 };
 const QUERY_PARAMS = [
   { a: "Chicken Enchiladas Verde", b: "Poblano Caesar Dressing" },
   { cascade: "rizo-lopez-2024" },
   { store: "H-E-B", asOf: "2026-08-31" },
   {},
   { q: "cilantro dressing" },
+  { cascade: "jif-peanut-butter-2022" },
 ];
 
 const log = (kind, data) => postMessage({ kind, ...data });
@@ -54,15 +54,14 @@ async function run({ mode, wipe }) {
     log("step", { msg: "wiped store" });
   }
 
+  const seed = await text("../../pipeline/load_params.json").then(JSON.parse);
+  const EXPECTED = seed.expected; // computed by pipeline/build_params.py
   let counts = labelCounts(db);
   const existing = Object.values(counts).reduce((a, b) => a + b, 0);
   if (existing > 0) {
     log("step", { msg: `store already holds ${existing} nodes: skipped load (persistence check)` });
   } else {
-    const [cypher, seed] = await Promise.all([
-      text("../../pipeline/load.cypher"),
-      text("../../pipeline/load_params.json").then(JSON.parse),
-    ]);
+    const cypher = await text("../../pipeline/load.cypher");
     const tl = performance.now();
     for (const [i, s] of statements(cypher).entries()) {
       // No browser transactions: each statement commits alone. A failure here

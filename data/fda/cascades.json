@@ -1,0 +1,3303 @@
+{
+ "index": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls",
+ "cascades": [
+  {
+   "id": "agrotato-cucumbers-2024",
+   "archived": false,
+   "root": [
+    "Agrotato, S.A. de C.V."
+   ],
+   "hazard": "Salmonella Typhimurium",
+   "root_date": "2024-11-27",
+   "root_basis": "On November 27, 2024, SunFed Produce initiated a voluntary recall of all sizes of American/slicer cucumbers that were grown by Agrotato, S.A. de C.V. (the grower itself issued no recall on this page).",
+   "openfda": {
+    "names_supplier": [
+     "Agrotato"
+    ],
+    "ingredient": [
+     "cucumber",
+     "cucumbers"
+    ]
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora",
+   "title": "2024 Recalls of Food Products Associated with American/Slicer Whole Cucumbers grown by Agrotato, S.A. de C.V. in Sonora, Mexico due to the Potential Risk of Salmonella",
+   "current_as_of": "2024-12-11",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2024-11-27",
+     "announced_raw": "11/27/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sunfed-produce-llc-recalls-whole-fresh-american-cucumbers-because-possible-health-risks-due",
+     "notice_title": "SunFed",
+     "brands": [
+      "SunFed"
+     ],
+     "brand_text": "SunFed",
+     "product_text": "Whole Cucumbers",
+     "products": [
+      "Whole Cucumbers"
+     ],
+     "company": "SunFed Produce LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-11-29",
+     "announced_raw": "11/29/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/baloian-farms-arizona-co-recalls-whole-fresh-american-cucumbers-because-possible-health-risks-due",
+     "notice_title": "PAM PAK",
+     "brands": [
+      "PAM PAK"
+     ],
+     "brand_text": "PAM PAK",
+     "product_text": "Whole Fresh American Cucumbers",
+     "products": [
+      "Whole Fresh American Cucumbers"
+     ],
+     "company": "Baloian Farms of Arizonia Co., Inc",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-12-01",
+     "announced_raw": "12/1/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/russ-davis-wholesale-recalls-multiple-products-due-potential-salmonella-risk",
+     "notice_title": "Crazy Fresh and more",
+     "brands": [
+      "Crazy Fresh"
+     ],
+     "brand_text": "Crazy Fresh and more",
+     "product_text": "Cucumbers and Salads with Kit",
+     "products": [
+      "Cucumbers and Salads with Kit"
+     ],
+     "company": "Russ Davis Wholesale",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-12-03",
+     "announced_raw": "12/3/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/walmart-inc-recalls-marketside-fresh-cut-cucumber-slices-34-texas-stores-because-possible-health",
+     "notice_title": "Marketside",
+     "brands": [
+      "Marketside"
+     ],
+     "brand_text": "Marketside",
+     "product_text": "Cut Cucumber Slices",
+     "products": [
+      "Cut Cucumber Slices"
+     ],
+     "company": "Walmart Inc.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-12-04",
+     "announced_raw": "12/4/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/jfe-franchising-inc-recalls-limited-number-cucumber-products-because-possible-health-risk",
+     "notice_title": "Snowfruit",
+     "brands": [
+      "Snowfruit",
+      "Snowfox"
+     ],
+     "brand_text": "Snowfruit, Snowfox",
+     "product_text": "Multiple Products with Cucumbers",
+     "products": [
+      "Multiple Products with Cucumbers"
+     ],
+     "company": "JFE Franchising, Inc.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-12-04",
+     "announced_raw": "12/4/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/supreme-service-solutions-llc-voluntarily-recalls-supreme-produce-cucumber-products-because-possible",
+     "notice_title": "Supreme Produce",
+     "brands": [
+      "Supreme Produce"
+     ],
+     "brand_text": "Supreme Produce",
+     "product_text": "Mutiple Items with Cucumbers",
+     "products": [
+      "Mutiple Items with Cucumbers"
+     ],
+     "company": "Supreme Produce",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-12-04",
+     "announced_raw": "12/4/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/yummi-sushi-llc-voluntarily-recalls-cucumber-products-because-possible-health-risk",
+     "notice_title": "Yummi Sushi",
+     "brands": [
+      "Yummi Sushi"
+     ],
+     "brand_text": "Yummi Sushi",
+     "product_text": "Multiple Sushi Products with Cucumber",
+     "products": [
+      "Multiple Sushi Products with Cucumber"
+     ],
+     "company": "Yummi Sushi LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-12-05",
+     "announced_raw": "12/5/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/hardies-fresh-foods-recalls-cucumbers-because-possible-health-risk",
+     "notice_title": "Dairyland Produce, LLC",
+     "brands": [
+      "Dairyland Produce, LLC"
+     ],
+     "brand_text": "Dairyland Produce, LLC",
+     "product_text": "Whole Cucumbers",
+     "products": [
+      "Whole Cucumbers"
+     ],
+     "company": "Dairyland Produce, LLC dba Hardie's Fresh Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-12-06",
+     "announced_raw": "12/6/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/fs-fresh-foods-recalls-mediterranean-inspired-party-tray-because-possible-health-risk-due-potential",
+     "notice_title": "F&S Fresh Foods",
+     "brands": [
+      "F&S Fresh Foods"
+     ],
+     "brand_text": "F&S Fresh Foods",
+     "product_text": "Mediterranean Inspired Party Tray",
+     "products": [
+      "Mediterranean Inspired Party Tray"
+     ],
+     "company": "F&S Fresh Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-12-06",
+     "announced_raw": "12/6/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/voluntary-product-recall-notification-gyro-sandwich-express-meal-kit-due-cucumber-ingredient-linked",
+     "notice_title": "Fresh Creative Foods",
+     "brands": [
+      "Fresh Creative Foods"
+     ],
+     "brand_text": "Fresh Creative Foods",
+     "product_text": "Beef & Lamb Gyro Sandwich Express Meal Kits",
+     "products": [
+      "Beef & Lamb Gyro Sandwich Express Meal Kits"
+     ],
+     "company": "Fresh Creative Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-12-09",
+     "announced_raw": "12/9/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/resers-fine-foods-inc-recalls-select-lots-sprouts-farmers-market-gyro-family-kits-due-potential",
+     "notice_title": "Sprouts Farmers Market",
+     "brands": [
+      "Sprouts Farmers Market"
+     ],
+     "brand_text": "Sprouts Farmers Market",
+     "product_text": "Gyro Family Kit",
+     "products": [
+      "Gyro Family Kit"
+     ],
+     "company": "Reser's Fine Foods, Inc.",
+     "company_basis": "table"
+    }
+   ],
+   "columns": [
+    "Company Announcement Date",
+    "Brand Name",
+    "Product Description",
+    "Company Name"
+   ]
+  },
+  {
+   "id": "almark-eggs-2019",
+   "archived": false,
+   "root": [
+    "Almark Foods"
+   ],
+   "hazard": "Listeria monocytogenes",
+   "root_basis": "Page title: Recalls associated with Almark's recall of hard-boiled egg products.",
+   "openfda": {
+    "names_supplier": [
+     "Almark"
+    ],
+    "ingredient": [
+     "hard-boiled egg",
+     "hard boiled egg"
+    ]
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/recalls-associated-almarks-recall-hard-boiled-egg-products",
+   "title": "Recalls associated with Almark's recall of hard-boiled egg products",
+   "current_as_of": "2020-01-23",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2019-12-20",
+     "announced_raw": "12/20/2019",
+     "brands": [
+      "Potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Potential to be contaminated with Listeria monocytogenes",
+     "product_text": "Hard cooked broken egg whites & hard cooked eggs",
+     "products": [
+      "Hard cooked broken egg whites & hard cooked eggs"
+     ],
+     "company": "Almark Foods",
+     "company_basis": "table",
+     "product_type": "Food & Beverages",
+     "root_firm": true
+    },
+    {
+     "announced": "2019-12-23",
+     "announced_raw": "12/23/2019",
+     "brands": [
+      "Potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Potential to be contaminated with Listeria monocytogenes",
+     "product_text": "All hard-boiled eggs manufactured at the firm's Gainesville, Georgia facility, including all retail, pillow pack, pouch pack, frozen diced, and protein kit products",
+     "products": [
+      "All hard-boiled eggs manufactured at the firm's Gainesville",
+      "Georgia facility",
+      "including all retail",
+      "pillow pack",
+      "pouch pack",
+      "frozen diced",
+      "protein kit products"
+     ],
+     "company": "Almark Foods",
+     "company_basis": "table",
+     "product_type": "Food & Beverages, Egg/Egg Product, Foodborne Illness",
+     "root_firm": true
+    },
+    {
+     "announced": "2019-12-23",
+     "announced_raw": "12/23/2019",
+     "brands": [
+      "Potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Potential to be contaminated with Listeria monocytogenes",
+     "product_text": "Egg salad and potato salad",
+     "products": [
+      "Egg salad and potato salad"
+     ],
+     "company": "Bakkavor Foods USA",
+     "company_basis": "table",
+     "product_type": "Food & Beverages, Prepared Food, Foodborne Illness"
+    },
+    {
+     "announced": "2019-12-24",
+     "announced_raw": "12/24/2019",
+     "brands": [
+      "Product has the potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Product has the potential to be contaminated with Listeria monocytogenes",
+     "product_text": "Salads and Remoulade",
+     "products": [
+      "Salads and Remoulade"
+     ],
+     "company": "Dierbergs Markets",
+     "company_basis": "table",
+     "product_type": "Food & Beverages, Prepared Food"
+    },
+    {
+     "announced": "2019-12-24",
+     "announced_raw": "12/24/2019",
+     "brands": [
+      "Produce has the potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Produce has the potential to be contaminated with Listeria monocytogenes",
+     "product_text": "Egg salad sandwiches",
+     "products": [
+      "Egg salad sandwiches"
+     ],
+     "company": "Great American Deli",
+     "company_basis": "table",
+     "product_type": "Food & Beverages, Prepared Food"
+    },
+    {
+     "announced": "2019-12-26",
+     "announced_raw": "12/26/2019",
+     "brands": [
+      "Product has the potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Product has the potential to be contaminated with Listeria monocytogenes",
+     "product_text": "All hard-boiled eggs manufactured at its Gainesville, Georgia facility",
+     "products": [
+      "All hard-boiled eggs manufactured at its Gainesville",
+      "Georgia facility"
+     ],
+     "company": "Almark Foods",
+     "company_basis": "table",
+     "product_type": "Food & Beverages, Egg/Egg Product",
+     "root_firm": true
+    },
+    {
+     "announced": "2019-12-26",
+     "announced_raw": "12/26/2019",
+     "brands": [
+      "Product has the potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Product has the potential to be contaminated with Listeria monocytogenes",
+     "product_text": "Snack kits containing hard boiled eggs",
+     "products": [
+      "Snack kits containing hard boiled eggs"
+     ],
+     "company": "Reichel Foods Inc.",
+     "company_basis": "table",
+     "product_type": "Food & Beverages, Prepared Food"
+    },
+    {
+     "announced": "2019-12-28",
+     "announced_raw": "12/28/2019",
+     "brands": [
+      "Produce has the potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Produce has the potential to be contaminated with Listeria monocytogenes",
+     "product_text": "Veggie Ramen with Chicken Broth",
+     "products": [
+      "Veggie Ramen with Chicken Broth"
+     ],
+     "company": "Veggie Noodle Co.",
+     "company_basis": "table",
+     "product_type": "Food & Beverages, Prepared Food"
+    },
+    {
+     "announced": "2019-12-31",
+     "announced_raw": "12/31/2019",
+     "brands": [
+      "Produce has the potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Produce has the potential to be contaminated with Listeria monocytogenes",
+     "product_text": "Protein pack and avocado toast",
+     "products": [
+      "Protein pack and avocado toast"
+     ],
+     "company": "FiveStar Gourmet Foods",
+     "company_basis": "table",
+     "product_type": "Food & Beverages"
+    },
+    {
+     "announced": "2019-12-31",
+     "announced_raw": "12/31/2019",
+     "brands": [
+      "Produce has the potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Produce has the potential to be contaminated with Listeria monocytogenes",
+     "product_text": "Hard-Boiled Eggs",
+     "products": [
+      "Hard-Boiled Eggs"
+     ],
+     "company": "Meijer",
+     "company_basis": "table",
+     "product_type": "Food & Beverages, Egg/Egg Product, Foodborne Illness"
+    },
+    {
+     "announced": "2020-01-02",
+     "announced_raw": "1/2/2020",
+     "brands": [
+      "Potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Potential to be contaminated with Listeria monocytogenes",
+     "product_text": "Products Associated with the FDA Almark Food Recall",
+     "products": [
+      "Products Associated with the FDA Almark Food Recall"
+     ],
+     "product_type": "Food & Beverages"
+    },
+    {
+     "announced": "2020-01-07",
+     "announced_raw": "1/7/2020",
+     "brands": [
+      "Potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Potential to be contaminated with Listeria monocytogenes",
+     "product_text": "Protein snack tray and protein trail mix",
+     "products": [
+      "Protein snack tray and protein trail mix"
+     ],
+     "company": "Fresh Location",
+     "company_basis": "table",
+     "product_type": "Food & Beverages Snack Food Item Foodborne Illness"
+    },
+    {
+     "announced": "2020-01-23",
+     "announced_raw": "1/23/2020",
+     "brands": [
+      "Potential to be contaminated with Listeria monocytogenes"
+     ],
+     "brand_text": "Potential to be contaminated with Listeria monocytogenes",
+     "product_text": "Cornbread Dressing and Bread Stuffing",
+     "products": [
+      "Cornbread Dressing and Bread Stuffing"
+     ],
+     "company": "Savannah Food Company Inc.",
+     "company_basis": "table",
+     "product_type": "Food & Beverages, Prepared Food, Foodborne Illness"
+    }
+   ],
+   "columns": [
+    "Date",
+    "Title",
+    "Product Description*",
+    "Product Type",
+    "Recall Reason Description",
+    "Company Name"
+   ],
+   "root_date": "2019-12-20",
+   "root_date_basis": "earliest table row from a root firm (Almark Foods)"
+  },
+  {
+   "id": "bedner-cucumbers-2025",
+   "archived": false,
+   "root": [
+    "Bedner Growers, Inc."
+   ],
+   "hazard": "Salmonella",
+   "root_date": "2025-05-19",
+   "root_basis": "On May 19, 2025, Bedner Growers, Inc., recalled cucumbers sold directly to consumers at Bedner's Farm Fresh Market and to its wholesale distributor.",
+   "openfda": {
+    "names_supplier": [
+     "Bedner"
+    ],
+    "ingredient": [
+     "cucumber",
+     "cucumbers"
+    ]
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk",
+   "title": "2025 Recalls of Cucumbers Associated with Bedner Growers Inc., Boynton Beach, Florida, Due to the Potential Risk of Salmonella Contamination",
+   "current_as_of": "2025-05-28",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2025-05-21",
+     "announced_raw": "5/21/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/big-y-foods-recalls-made-order-subs-wraps-and-paninis-sold-massachusetts-and-connecticut-because",
+     "notice_title": "Big Y Foods",
+     "brands": [
+      "Big Y Foods"
+     ],
+     "brand_text": "Big Y Foods",
+     "product_text": "Made-to-order subs, wraps and paninis",
+     "products": [
+      "Made-to-order subs",
+      "wraps and paninis"
+     ],
+     "company": "Big Y Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-05-21",
+     "announced_raw": "5/21/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/ukrops-homestyle-foods-announces-recall-due-possible-health-risk",
+     "notice_title": "Ukrop's",
+     "brands": [
+      "Ukrop's"
+     ],
+     "brand_text": "Ukrop's",
+     "product_text": "Marinated cucumber salad",
+     "products": [
+      "Marinated cucumber salad"
+     ],
+     "company": "Ukrop's Homestyle Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-05-22",
+     "announced_raw": "5/22/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/albertsons-companies-voluntarily-recalls-three-store-made-deli-items-containing-recalled-cucumber",
+     "notice_title": "Ready to Eat and Star Market",
+     "brands": [
+      "Ready to Eat and Star Market"
+     ],
+     "brand_text": "Ready to Eat and Star Market",
+     "product_text": "Greek Salad",
+     "products": [
+      "Greek Salad"
+     ],
+     "company": "Albertsons Companies",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-05-22",
+     "announced_raw": "5/22/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/pennrose-farms-issues-recall-whole-cucumbers-because-possible-health-risk",
+     "notice_title": "PennRose Farms",
+     "brands": [
+      "PennRose Farms"
+     ],
+     "brand_text": "PennRose Farms",
+     "product_text": "Whole Cucumbers",
+     "products": [
+      "Whole Cucumbers"
+     ],
+     "company": "PennRose Farms",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-05-22",
+     "announced_raw": "5/22/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/coastal-companies-issues-voluntary-recall-items-fresh-start-cucumbers-due-potential-salmonella",
+     "notice_title": "East Coast Fresh, TOPS, Wellsley Farms, WEIS, AHOLD, Jack and Olive, Created Fresh, Spring and Sprout",
+     "brands": [
+      "East Coast Fresh",
+      "TOPS",
+      "Wellsley Farms",
+      "WEIS",
+      "AHOLD",
+      "Jack and Olive",
+      "Created Fresh",
+      "Spring and Sprout"
+     ],
+     "brand_text": "East Coast Fresh, TOPS, Wellsley Farms, WEIS, AHOLD, Jack and Olive, Created Fresh, Spring and Sprout",
+     "product_text": "Salads, salsas, and other products containing salsa containing fresh cucumbers",
+     "products": [
+      "Salads",
+      "salsas",
+      "other products containing salsa containing fresh cucumbers"
+     ],
+     "company": "The Coastal Companies",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-05-22",
+     "announced_raw": "5/22/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/walmart-inc-recalls-marketside-fresh-cut-cucumber-slices-select-texas-stores-because-possible-health",
+     "notice_title": "Marketside",
+     "brands": [
+      "Marketside"
+     ],
+     "brand_text": "Marketside",
+     "product_text": "Fresh cut cucumber slices",
+     "products": [
+      "Fresh cut cucumber slices"
+     ],
+     "company": "Walmart Inc.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-05-23",
+     "announced_raw": "5/23/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/jfe-franchising-inc-recalls-limited-number-cucumber-products-because-possible-health-risk-0",
+     "notice_title": "JFE Franchising, Inc. Recalls A Limited Number of Cucumber Products Because Of Possible Health Risk",
+     "brands": [
+      "Snowfruit & Snowfox"
+     ],
+     "brand_text": "Snowfruit & Snowfox",
+     "product_text": "Fresh cut cucumber items and sushi products",
+     "products": [
+      "Fresh cut cucumber items and sushi products"
+     ],
+     "company": "JFE Franchising Inc.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-05-26",
+     "announced_raw": "5/26/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/supreme-service-solutions-llc-voluntarily-recalls-supreme-vegetable-products-because-possible-health-0",
+     "notice_title": "Supreme Produce",
+     "brands": [
+      "Supreme Produce"
+     ],
+     "brand_text": "Supreme Produce",
+     "product_text": "Fresh cucumbers and salad and vegetable trays containing fresh cucumbers.",
+     "products": [
+      "Fresh cucumbers and salad and vegetable trays containing fresh cucumbers"
+     ],
+     "company": "Supreme Service Solutions, LLC.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-05-28",
+     "announced_raw": "5/28/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/isabelles-kitchen-inc-recalls-refrigerated-deli-salads-containing-fresh-cucumbers-because-possible",
+     "notice_title": "Kings, Isabelle's Kitchen Inc., Maple Avenue Foods",
+     "brands": [
+      "Kings",
+      "Isabelle's Kitchen Inc",
+      "Maple Avenue Foods"
+     ],
+     "brand_text": "Kings, Isabelle's Kitchen Inc., Maple Avenue Foods",
+     "product_text": "Salads containing fresh cucumbers",
+     "products": [
+      "Salads containing fresh cucumbers"
+     ],
+     "company": "Isabelle's Kitchen, Inc.",
+     "company_basis": "table"
+    }
+   ],
+   "columns": [
+    "Date",
+    "Brand Name",
+    "Product Description",
+    "Company Name"
+   ]
+  },
+  {
+   "id": "bms-shrimp-2025",
+   "archived": false,
+   "root": [
+    "PT. Bahari Makmur Sejati"
+   ],
+   "hazard": "Cesium-137",
+   "root_basis": "Page title: Cesium-137 contamination from PT. Bahari Makmur Sejati (doing business as BMS Foods).",
+   "openfda": {
+    "names_supplier": [
+     "Bahari",
+     "BMS Foods"
+    ],
+    "ingredient": [
+     "Cesium"
+    ]
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-frozen-shrimp-products-associated-cesium-137-contamination-pt-bahari-makmur-sejati-due",
+   "title": "2025 Recalls of Frozen Shrimp Products Associated with Cesium-137 Contamination from PT. Bahari Makmur Sejati Due to Potential Safety Concerns",
+   "current_as_of": "2025-09-25",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2025-08-21",
+     "announced_raw": "08/21/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/southwind-foods-llc-recalls-frozen-shrimp-because-possible-health-risk",
+     "notice_title": "Sand Bar/Arctic Shores/Best Yet/Great American/First Street",
+     "brands": [
+      "Sand Bar/Arctic Shores/Best Yet/Great American/First Street"
+     ],
+     "brand_text": "Sand Bar/Arctic Shores/Best Yet/Great American/First Street",
+     "product_text": "Frozen Shrimp",
+     "products": [
+      "Frozen Shrimp"
+     ],
+     "company": "Southwind Foods, LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-08-22",
+     "announced_raw": "08/22/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/beaver-street-fisheries-llc-recalls-great-value-frozen-raw-shrimp-because-possible-health-risk",
+     "notice_title": "Great Value",
+     "brands": [
+      "Great Value"
+     ],
+     "brand_text": "Great Value",
+     "product_text": "Frozen Raw Shrimp",
+     "products": [
+      "Frozen Raw Shrimp"
+     ],
+     "company": "Beaver Street Fisheries, LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-08-27",
+     "announced_raw": "08/27/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/aquastar-usa-corp-recalls-kroger-mercado-frozen-cooked-shrimp-because-possible-health-risk",
+     "notice_title": "Kroger Mercado",
+     "brands": [
+      "Kroger Mercado"
+     ],
+     "brand_text": "Kroger Mercado",
+     "product_text": "Frozen Cooked Shrimp",
+     "products": [
+      "Frozen Cooked Shrimp"
+     ],
+     "company": "AquaStar Corp",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-08-28",
+     "announced_raw": "08/28/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/aquastar-usa-corp-recalls-cocktail-shrimp-6oz-because-possible-health-risk",
+     "notice_title": "Aqua Star",
+     "brands": [
+      "Aqua Star"
+     ],
+     "brand_text": "Aqua Star",
+     "product_text": "Cocktail Shrimp",
+     "products": [
+      "Cocktail Shrimp"
+     ],
+     "company": "AquaStar Corp",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-08-29",
+     "announced_raw": "08/29/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/updated-release-southwind-foods-llc-recalls-frozen-shrimp-because-possible-health-risk",
+     "notice_title": "Sand Bar/Arctic Shores/Best Yet/Great American/First Street (Expanded)",
+     "brands": [
+      "Sand Bar/Arctic Shores/Best Yet/Great American/First Street (Expanded)"
+     ],
+     "brand_text": "Sand Bar/Arctic Shores/Best Yet/Great American/First Street (Expanded)",
+     "product_text": "Frozen Shrimp",
+     "products": [
+      "Frozen Shrimp"
+     ],
+     "company": "Southwind Foods, LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-09-20",
+     "announced_raw": "09/20/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/aquastar-usa-corp-recalls-kroger-frozen-raw-ez-peel-kroger-mercado-frozen-cooked-shrimp-and-aquastar",
+     "notice_title": "Kroger, Kroger Mercado, AquaStar",
+     "brands": [
+      "Kroger",
+      "Kroger Mercado",
+      "AquaStar"
+     ],
+     "brand_text": "Kroger, Kroger Mercado, AquaStar",
+     "product_text": "Raw Shrimp, Cooked Shrimp, Shrimp Skewers",
+     "products": [
+      "Raw Shrimp",
+      "Cooked Shrimp",
+      "Shrimp Skewers"
+     ],
+     "company": "AquaStar Corp",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-09-23",
+     "announced_raw": "09/23/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/aquastar-usa-corp-recalls-aquastar-raw-shrimp-skewers-because-possible-health-risk",
+     "notice_title": "AquaStar (USA) Corp Recalls AquaStar Raw Shrimp Skewers Because of Possible Health Risk",
+     "brands": [
+      "AquaStar"
+     ],
+     "brand_text": "AquaStar",
+     "product_text": "Shrimp Skewers, Raw Peeled Tail-on",
+     "products": [
+      "Shrimp Skewers",
+      "Raw Peeled Tail-on"
+     ],
+     "company": "Aquastar Corp",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-09-23",
+     "announced_raw": "09/23/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lawrence-wholesale-llc-recalls-kroger-bagged-frozen-shrimp-and-kroger-frozen-shrimp-products-because",
+     "notice_title": "Kroger",
+     "brands": [
+      "Kroger"
+     ],
+     "brand_text": "Kroger",
+     "product_text": "Shrimp Cocktail, Frozen Shrimp",
+     "products": [
+      "Shrimp Cocktail",
+      "Frozen Shrimp"
+     ],
+     "company": "Lawrence Wholesale, LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-09-23",
+     "announced_raw": "09/23/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/updated-release-southwind-foods-llc-recalls-frozen-shrimp-because-possible-health-risk-0",
+     "notice_title": "Sand Bar/Arctic Shores/Best Yet/Great American/First Street (Updated)",
+     "brands": [
+      "Sand Bar/Arctic Shores/Best Yet/Great American/First Street (Updated)"
+     ],
+     "brand_text": "Sand Bar/Arctic Shores/Best Yet/Great American/First Street (Updated)",
+     "product_text": "Frozen Shrimp",
+     "products": [
+      "Frozen Shrimp"
+     ],
+     "company": "Southwind Foods, LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-09-30",
+     "announced_raw": "09/30/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sea-port-products-corp-recalling-raw-frozen-easy-peel-white-shrimp-because-product-may-have-become",
+     "notice_title": "Sea Port",
+     "brands": [
+      "Sea Port"
+     ],
+     "brand_text": "Sea Port",
+     "product_text": "Raw Frozen Easy Peel White Shrimp Jumbo size 16/20",
+     "products": [
+      "Raw Frozen Easy Peel White Shrimp Jumbo size 16/20"
+     ],
+     "company": "Sea Port Products Corp",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-10-17",
+     "announced_raw": "10/17/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/aquastar-usa-corp-recalls-shrimp-because-possible-health-risk",
+     "notice_title": "AquaStar, Best Yet, Waterfront Bistro, Publix",
+     "brands": [
+      "AquaStar",
+      "Best Yet",
+      "Waterfront Bistro",
+      "Publix"
+     ],
+     "brand_text": "AquaStar, Best Yet, Waterfront Bistro, Publix",
+     "product_text": "Frozen Raw Shrimp",
+     "products": [
+      "Frozen Raw Shrimp"
+     ],
+     "company": "AquaStar (USA) Corp",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-12-19",
+     "announced_raw": "12/19/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/direct-source-seafood-llc-recalling-frozen-raw-shrimp-because-product-may-have-become-contaminated",
+     "notice_title": "Market 32 and Waterfront Bistro",
+     "brands": [
+      "Market 32 and Waterfront Bistro"
+     ],
+     "brand_text": "Market 32 and Waterfront Bistro",
+     "product_text": "Frozen Raw Shrimp",
+     "products": [
+      "Frozen Raw Shrimp"
+     ],
+     "company": "Direct Source Seafood LLC",
+     "company_basis": "table"
+    }
+   ],
+   "columns": [
+    "Company Announcement Date",
+    "Brand Name",
+    "Product Description",
+    "Company Name"
+   ],
+   "root_date_basis": "not stated on page; no table row from a root firm"
+  },
+  {
+   "id": "california-dairies-milk-2026",
+   "archived": false,
+   "root": [
+    "California Dairies Inc."
+   ],
+   "hazard": "Salmonella",
+   "root_date": "2026-04-20",
+   "root_basis": "On April 20, 2026, California Dairies Inc., recalled bulk powdered milk and buttermilk distributed to multiple wholesale distributors and manufacturers.",
+   "openfda": {
+    "names_supplier": [
+     "California Dairies"
+    ],
+    "ingredient": [
+     "powdered milk",
+     "milk powder",
+     "dry milk"
+    ]
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/2026-recalls-food-products-associated-powdered-milk-california-dairies-inc-due-potential-salmonella",
+   "title": "2026 Recalls of Food Products Associated with Powdered Milk from California Dairies Inc. Due to a Potential Salmonella Risk",
+   "current_as_of": "2026-06-01",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2026-04-28",
+     "announced_raw": "04/28/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/ghirardelli-chocolate-company-recalls-powdered-beverage-mixes-because-possible-health-risk",
+     "notice_title": "Ghirardelli Chocolate Company Recalls Powdered Beverage Mixes Because of Possible Health Risk",
+     "brands": [
+      "Ghirardelli"
+     ],
+     "brand_text": "Ghirardelli",
+     "product_text": "Powdered Beverage Mix",
+     "products": [
+      "Powdered Beverage Mix"
+     ],
+     "company": "Ghirardelli Chocolate Company",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-05-04",
+     "announced_raw": "05/04/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/utz-quality-foods-llc-issues-voluntary-recall-certain-limited-varieties-zapps-and-dirty-potato-chips",
+     "notice_title": "Utz Quality Foods, LLC Issues Voluntary Recall of Certain Limited Varieties of Zapp's and Dirty Potato Chips",
+     "brands": [
+      "Zapp's",
+      "Dirty"
+     ],
+     "brand_text": "Zapp's, Dirty",
+     "product_text": "Potato chips",
+     "products": [
+      "Potato chips"
+     ],
+     "company": "UTZ Quality Foods LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-05-05",
+     "announced_raw": "05/05/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/pork-king-good-issues-voluntary-recall-certain-sour-cream-onion-pork-rinds-and-seasoning-due",
+     "notice_title": "Pork King Good Issues Voluntary Recall of Certain Sour Cream & Onion Pork Rinds and Seasoning Due to Potential Salmonella Risk",
+     "brands": [
+      "Pork King Good"
+     ],
+     "brand_text": "Pork King Good",
+     "product_text": "Pork rinds and seasoning bottles",
+     "products": [
+      "Pork rinds and seasoning bottles"
+     ],
+     "company": "Pork King Good",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-05-06",
+     "announced_raw": "05/06/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/john-b-sanfilippo-son-inc-voluntarily-recalls-snack-mix-products-due-possible-health-risk",
+     "notice_title": "John B. Sanfilippo & Son, Inc. Voluntarily Recalls Snack Mix Products Due to Possible Health Risk",
+     "brands": [
+      "Fisher",
+      "Southern Style Nuts",
+      "Squirrel Brand",
+      "Good & Gather"
+     ],
+     "brand_text": "Fisher, Southern Style Nuts, Squirrel Brand, Good & Gather",
+     "product_text": "Snack Mixes",
+     "products": [
+      "Snack Mixes"
+     ],
+     "company": "John B. Sanfilippo & Son, Inc.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-05-07",
+     "announced_raw": "05/07/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/jcb-flavors-llc-issues-voluntary-recall-topical-seasonings-due-potential-health-risk",
+     "notice_title": "JCB Flavors, LLC Issues Voluntary Recall of Topical Seasonings Due to Potential Health Risk",
+     "brands": [
+      "Wildlife Seasoning"
+     ],
+     "brand_text": "Wildlife Seasoning",
+     "product_text": "Flavored popcorn seasoning",
+     "products": [
+      "Flavored popcorn seasoning"
+     ],
+     "company": "JCB Flavors, LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-05-07",
+     "announced_raw": "05/07/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/legacy-snack-solutions-voluntarily-recalls-giant-eagle-baked-pita-chips-parmesan-garlic-herb-because",
+     "notice_title": "Legacy Snack Solutions Voluntarily Recalls Giant Eagle Baked Pita Chips with Parmesan, Garlic & Herb Because of Possible Health Risk",
+     "brands": [
+      "Giant Eagle"
+     ],
+     "brand_text": "Giant Eagle",
+     "product_text": "Ita Chips with Parmesan, garlic and Herbs",
+     "products": [
+      "Ita Chips with Parmesan",
+      "garlic and Herbs"
+     ],
+     "company": "Legacy Snack Solutions",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-05-07",
+     "announced_raw": "05/07/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/stoltzfus-family-dairy-recalls-sour-cream-and-onion-cheese-curds-because-possible-health-risk",
+     "notice_title": "Stoltzfus Family Dairy Recalls Sour Cream and Onion Cheese Curds Because of Possible Health Risk",
+     "brands": [
+      "Stoltzfus Family Dairy"
+     ],
+     "brand_text": "Stoltzfus Family Dairy",
+     "product_text": "Sour Cream and Onion Cheese Curds",
+     "products": [
+      "Sour Cream and Onion Cheese Curds"
+     ],
+     "company": "Stoltzfus Family Dairy LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-05-08",
+     "announced_raw": "05/08/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/jonco-industries-recalls-certain-consumer-sized-white-cheddar-seasoning-products-because-possible",
+     "notice_title": "Jonco Industries Recalls Certain Consumer-Sized White Cheddar Seasoning Products Because of Possible Health Risk",
+     "brands": [
+      "Williams Sonoma",
+      "Fireworks Popcorn"
+     ],
+     "brand_text": "Williams Sonoma, Fireworks Popcorn",
+     "product_text": "White Cheddar Seasoning",
+     "products": [
+      "White Cheddar Seasoning"
+     ],
+     "company": "Jonco Industries, Inc.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-05-16",
+     "announced_raw": "05/16/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/blackstone-products-recalls-parmesan-ranch-seasoning-because-possible-salmonella-health-risk",
+     "notice_title": "Blackstone Products Recalls Parmesan Ranch Seasoning Because of Possible Salmonella Health Risk",
+     "brands": [
+      "Blackstone"
+     ],
+     "brand_text": "Blackstone",
+     "product_text": "Parmesan Ranch Seasoning",
+     "products": [
+      "Parmesan Ranch Seasoning"
+     ],
+     "company": "Blackstone Products",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-05-22",
+     "announced_raw": "05/22/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sks-copack-recalls-various-specialty-beverages-because-possible-health-risk",
+     "notice_title": "Angel Specialty Products, Royal Gold, Boba Time, Fanale, Denda",
+     "brands": [
+      "Angel Specialty Products",
+      "Royal Gold",
+      "Boba Time",
+      "Fanale",
+      "Denda"
+     ],
+     "brand_text": "Angel Specialty Products, Royal Gold, Boba Time, Fanale, Denda",
+     "product_text": "Specialty Beverages",
+     "products": [
+      "Specialty Beverages"
+     ],
+     "company": "SKS Copack",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-05-29",
+     "announced_raw": "05/29/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/champion-foods-recalls-some-batches-motor-city-pizza-co-5-cheese-bread-because-possible-health-risk",
+     "notice_title": "Champion Foods Recalls Some Batches of Motor City Pizza Co. 5 Cheese Bread Because of Possible Health Risk",
+     "brands": [
+      "Motor City Pizza Co"
+     ],
+     "brand_text": "Motor City Pizza Co.",
+     "product_text": "Motor City Pizza Co. Cheese Bread Single and 2 Packs",
+     "products": [
+      "Motor City Pizza Co. Cheese Bread Single and 2 Packs"
+     ],
+     "company": "Champion Foods LLC",
+     "company_basis": "table"
+    }
+   ],
+   "columns": [
+    "Company Announcement Date",
+    "Brand Name",
+    "Product Description",
+    "Company Name"
+   ]
+  },
+  {
+   "id": "cantaloupe-2023",
+   "archived": false,
+   "root": [
+    "Sofia Produce, LLC dba TruFresh",
+    "Crown Jewels Produce",
+    "Pacific Trellis Fruit dba Dulcinea"
+   ],
+   "hazard": "Salmonella Sundsvall",
+   "root_date": "2023-11-09",
+   "root_basis": "On 11/9/2023, 11/16/2023 and 11/22/2023, Sofia Produce, LLC dba TruFresh issued company announcements. On 11/22/2023, Crown Jewels Produce issued a company announcement. On 11/24/2023, Pacific Trellis Fruit dba Dulcinea issued a company announcement.",
+   "openfda": {
+    "names_supplier": [
+     "TruFresh",
+     "Sofia Produce",
+     "Crown Jewels",
+     "Dulcinea",
+     "Pacific Trellis",
+     "Malichita"
+    ],
+    "ingredient": [
+     "cantaloupe"
+    ]
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/2023-recalls-food-products-associated-cantaloupes-due-potential-risk-salmonella",
+   "title": "2023 Recalls of Food Products Associated with Cantaloupes due to the Potential Risk of Salmonella",
+   "current_as_of": "2023-12-13",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2023-11-14",
+     "announced_raw": "11/14/2023",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/vinyard-fruit-and-vegetable-company-recalls-cantaloupe-due-potential-salmonella-contamination",
+     "notice_title": "Vinyard Fruit and Vegetable Company Recalls Cantaloupe Due to Potential Salmonella Contamination",
+     "brands": [
+      "Vinyard"
+     ],
+     "brand_text": "Vinyard",
+     "product_text": "Cantaloupe Chunks and Cubes and Fruit Mixes and Medleys Containing Cantaloupe",
+     "products": [
+      "Cantaloupe Chunks and Cubes and Fruit Mixes and Medleys Containing Cantaloupe"
+     ],
+     "company": "Vinyard Fruit and Vegetable Company",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2023-11-22",
+     "announced_raw": "11/22/2023",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/cf-dallas-llc-coordination-sofia-produce-llc-dba-trufresh-voluntarily-recalls-select-fresh-cut-fruit",
+     "notice_title": "CF Dallas, LLC, in Coordination with Sofia Produce, LLC Dba Trufresh, Voluntarily Recalls Select Fresh-Cut Fruit Products Due to Possible Salmonella Contamination",
+     "brands": [
+      "Rac Trac",
+      "Freshness Guaranteed"
+     ],
+     "brand_text": "Rac Trac, Freshness Guaranteed",
+     "product_text": "Fresh cut fruit products",
+     "products": [
+      "Fresh cut fruit products"
+     ],
+     "company": "CF Dallas, LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2023-11-28",
+     "announced_raw": "11/28/2023",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/bix-produce-issues-safety-alert-cut-cantaloupe-products-due-potential-salmonella-contamination",
+     "notice_title": "Bix Produce Issues Safety Alert on Cut Cantaloupe Products Due to Potential Salmonella Contamination",
+     "brands": [
+      "Created Fresh!",
+      "Jack & Olive"
+     ],
+     "brand_text": "Created Fresh!, Jack & Olive",
+     "product_text": "Fruit cups containing cantaloupe",
+     "products": [
+      "Fruit cups containing cantaloupe"
+     ],
+     "company": "Bix Produce",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2023-11-28",
+     "announced_raw": "11/28/2023",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/kwik-trip-inc-recalls-specific-fruit-cups-and-trays-due-potential-salmonella-contamination",
+     "notice_title": "Kwik Trip, Inc. Recalls Specific Fruit Cups and Trays Due to Potential Salmonella Contamination",
+     "brands": [
+      "Kwik Trip"
+     ],
+     "brand_text": "Kwik Trip",
+     "product_text": "Fruit cups and trays containing cantaloupe",
+     "products": [
+      "Fruit cups and trays containing cantaloupe"
+     ],
+     "company": "Kwik Trip",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2023-11-29",
+     "announced_raw": "11/29/2023",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/updated-ghga-llc-coordination-sofia-produce-llc-dba-trufresh-voluntarily-recalls-select-fresh-cut",
+     "notice_title": "Updated GHGA, LLC, in Coordination with Sofia Produce, LLC DBA Trufresh, Voluntarily Recalls Select Fresh-Cut Fruit Products Due to Possible Salmonella Contamination",
+     "brands": [
+      "Sprouts",
+      "Trader Joe's"
+     ],
+     "brand_text": "Sprouts, Trader Joe's",
+     "product_text": "Fruit cups and trays containing cantaloupe",
+     "products": [
+      "Fruit cups and trays containing cantaloupe"
+     ],
+     "company": "GHGA, LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2023-12-05",
+     "announced_raw": "12/05/2023",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/tgd-cuts-llc-recalls-certain-fresh-cut-fruit-cup-clamshell-and-tray-products-due-possible-health",
+     "notice_title": "TGD Cuts, LLC Recalls Certain Fresh-Cut Fruit Cup, Clamshell and Tray Products Due to Possible Health Risk",
+     "brand_text": "No Brand",
+     "product_text": "Fresh-cut fruit cup, clamshell and tray products",
+     "products": [
+      "Fresh-cut fruit cup",
+      "clamshell and tray products"
+     ],
+     "company": "TGD Cuts, LLC",
+     "company_basis": "table"
+    }
+   ],
+   "columns": [
+    "Date",
+    "Brand Name(s)",
+    "Product Description",
+    "Company Name"
+   ]
+  },
+  {
+   "id": "crf-frozen-veg-2016",
+   "archived": true,
+   "root": [
+    "CRF Frozen Foods"
+   ],
+   "hazard": "Listeria monocytogenes",
+   "root_basis": "Archived page; first rows are CRF Frozen Foods recall notices.",
+   "openfda": {
+    "names_supplier": [
+     "CRF"
+    ],
+    "ingredient": []
+   },
+   "source": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/safety/major-product-recalls/2016-frozen-vegetable-products-listeria-monocytogenes",
+   "title": "2016 Frozen vegetable products (Listeria monocytogenes)",
+   "current_as_of": "2019-04-09",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2016-04-23",
+     "announced_raw": "April 23, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm497297.htm",
+     "notice_title": "CRF Frozen Foods Recalls Frozen Vegetables Due to Possible Health Risk",
+     "title": "CRF Frozen Foods Recalls Frozen Vegetables Due to Possible Health Risk",
+     "company": "CRF Frozen Foods",
+     "company_basis": "guessed from notice title",
+     "root_firm": true
+    },
+    {
+     "announced": "2016-05-02",
+     "announced_raw": "May 02, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm498841.htm",
+     "notice_title": "CRF Frozen Foods Expands Voluntary Recall to Include All Frozen Vegetable and Fruit Products Due To Possible Health Risk",
+     "title": "CRF Frozen Foods Expands Voluntary Recall to Include All Frozen Vegetable and Fruit Products Due To Possible Health Risk",
+     "company": "CRF Frozen Foods",
+     "company_basis": "guessed from notice title",
+     "root_firm": true
+    },
+    {
+     "announced": "2016-05-05",
+     "announced_raw": "May 05, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm499623.htm",
+     "notice_title": "Watts Brothers Farms Organic Mixed Vegetables, Organic Super Sweet Corn, And Organic Peas And Trader Joe's Organic Super Sweet Corn Recalled Because Of Possible Health Risk",
+     "title": "Watts Brothers Farms Organic Mixed Vegetables, Organic Super Sweet Corn, And Organic Peas And Trader Joe's Organic Super Sweet Corn Recalled Because Of Possible Health Risk"
+    },
+    {
+     "announced": "2016-05-05",
+     "announced_raw": "May 05, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm499568.htm",
+     "notice_title": "Pita Pal Foods, LP Recalls Corn Relish Salad, Texas Caviar Salad, Mediterranean 3 Bean Salad And Chipotle Quinoa Salad Because Of Possible Health Risk",
+     "title": "Pita Pal Foods, LP Recalls Corn Relish Salad, Texas Caviar Salad, Mediterranean 3 Bean Salad And Chipotle Quinoa Salad Because Of Possible Health Risk",
+     "company": "Pita Pal Foods, LP",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2016-05-06",
+     "announced_raw": "May 06, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm499761.htm",
+     "notice_title": "Updated: Watts Brothers Farms Organic Mixed Vegetables, Organic Super Sweet Corn, And Organic Peas And Trader Joe's Organic Super Sweet Corn Recalled Because Of Possible Health Risk",
+     "title": "Updated: Watts Brothers Farms Organic Mixed Vegetables, Organic Super Sweet Corn, And Organic Peas And Trader Joe's Organic Super Sweet Corn Recalled Because Of Possible Health Risk"
+    },
+    {
+     "announced": "2016-05-06",
+     "announced_raw": "May 06, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm499795.htm",
+     "notice_title": "Harris Teeter Voluntarily Recalls Harris Teeter Frozen Organic Corn and Harris Teeter Frozen Mixed Vegetables",
+     "title": "Harris Teeter Voluntarily Recalls Harris Teeter Frozen Organic Corn and Harris Teeter Frozen Mixed Vegetables",
+     "company": "Harris Teeter",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2016-05-06",
+     "announced_raw": "May 06, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm499766.htm",
+     "notice_title": "Twin City Foods, Inc. Recalls Frozen Organic Peas And Mixed Vegetables Because Of Possible Health Risk",
+     "title": "Twin City Foods, Inc. Recalls Frozen Organic Peas And Mixed Vegetables Because Of Possible Health Risk",
+     "company": "Twin City Foods, Inc.",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2016-05-07",
+     "announced_raw": "May 07, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm502599.htm",
+     "notice_title": "Updated: The Pictsweet Company Notiﬁes Consumers That Select Kroger Brand Frozen Vegetables Shipped into the Western US are Included in Previously Announced Recall",
+     "title": "Updated: The Pictsweet Company Notiﬁes Consumers That Select Kroger Brand Frozen Vegetables Shipped into the Western US are Included in Previously Announced Recall"
+    },
+    {
+     "announced": "2016-05-07",
+     "announced_raw": "May 07, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm499852.htm",
+     "notice_title": "The Pictsweet Company Notifies Consumers that Select Kroger Brand Frozen Vegetables Shipped into the Western US are Included in Previously Announced Recall",
+     "title": "The Pictsweet Company Notifies Consumers that Select Kroger Brand Frozen Vegetables Shipped into the Western US are Included in Previously Announced Recall",
+     "company": "The Pictsweet Company",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2016-05-09",
+     "announced_raw": "May 09, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm500098.htm",
+     "notice_title": "NORPAC Foods, Inc. Recalls Natural Directions Organic Mixed Vegetables, And Natural Directions Organic Green Peas, Due To Possible Health Risk",
+     "title": "NORPAC Foods, Inc. Recalls Natural Directions Organic Mixed Vegetables, And Natural Directions Organic Green Peas, Due To Possible Health Risk",
+     "company": "NORPAC Foods, Inc.",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2016-05-09",
+     "announced_raw": "May 09, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm499946.htm",
+     "notice_title": "The Pictsweet Company Announces Voluntary Recall of Select Frozen Vegetable Items due to Possible Health Risk",
+     "title": "The Pictsweet Company Announces Voluntary Recall of Select Frozen Vegetable Items due to Possible Health Risk",
+     "company": "The Pictsweet Company",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2016-05-10",
+     "announced_raw": "May 10, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm500271.htm",
+     "notice_title": "Kroger Recalls Simple Truth Organic Frozen Mix Vegetables after Supplier Listeria Concern",
+     "title": "Kroger Recalls Simple Truth Organic Frozen Mix Vegetables after Supplier Listeria Concern",
+     "company": "Kroger",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2016-05-12",
+     "announced_raw": "May 12, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm500859.htm",
+     "notice_title": "Voluntary Recall on Piggly Wiggly Brand Yellow Cut Corn",
+     "title": "Voluntary Recall on Piggly Wiggly Brand Yellow Cut Corn"
+    },
+    {
+     "announced": "2016-05-13",
+     "announced_raw": "May 13, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm501243.htm",
+     "notice_title": "Dr. Praeger's Sensible Foods, Inc. Announces Voluntary Recall of Various Dr. Praeger's and Ungar's Products Related to CRF Frozen Vegetable Recall for Possible Health Risk",
+     "title": "Dr. Praeger's Sensible Foods, Inc. Announces Voluntary Recall of Various Dr. Praeger's and Ungar's Products Related to CRF Frozen Vegetable Recall for Possible Health Risk",
+     "company": "Dr. Praeger's Sensible Foods, Inc.",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2016-05-13",
+     "announced_raw": "May 13, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm501017.htm",
+     "notice_title": "Hy-Vee Voluntarily Recalls Frozen Hy-Vee Vegetable Fried Rice and Frozen Hy-Vee Chicken Fried Rice Due to Possible Health Risk",
+     "title": "Hy-Vee Voluntarily Recalls Frozen Hy-Vee Vegetable Fried Rice and Frozen Hy-Vee Chicken Fried Rice Due to Possible Health Risk",
+     "company": "Hy-Vee",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2016-05-17",
+     "announced_raw": "May 17, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm499858.htm",
+     "notice_title": "Updated: Ajinomoto Windsor Recall of Products Related to CRF Frozen Vegetable Recall",
+     "title": "Updated: Ajinomoto Windsor Recall of Products Related to CRF Frozen Vegetable Recall",
+     "company": "Ajinomoto Windsor",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2016-06-02",
+     "announced_raw": "June 02, 2016",
+     "notice_url": "https://wayback.archive-it.org/7993/20190910145140/https://www.fda.gov/Safety/Recalls/ucm499406.htm",
+     "notice_title": "Updated: CRF Frozen Foods Expands Voluntary Recall to Include All Frozen Vegetable and Fruit Products Due To Possible Health Risk",
+     "title": "Updated: CRF Frozen Foods Expands Voluntary Recall to Include All Frozen Vegetable and Fruit Products Due To Possible Health Risk",
+     "company": "CRF Frozen Foods",
+     "company_basis": "guessed from notice title",
+     "root_firm": true
+    }
+   ],
+   "columns": [
+    "Date",
+    "Recall"
+   ],
+   "root_date": "2016-04-23",
+   "root_date_basis": "earliest table row from a root firm (CRF Frozen Foods)"
+  },
+  {
+   "id": "dkh-cheese-2017",
+   "archived": true,
+   "root": [
+    "Deutsch Kase Haus, LLC"
+   ],
+   "hazard": "Listeria monocytogenes",
+   "root_basis": "Deutsch Kase Haus, LLC of Middlebury, Ind. has announced a voluntary nationwide recall on various cheese products (date not stated on page).",
+   "openfda": {
+    "names_supplier": [
+     "Deutsch Kase",
+     "DKH"
+    ],
+    "ingredient": []
+   },
+   "source": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/safety/major-product-recalls/2017-dkh-cheese-recalls-listeria-monocytogenes-contamination",
+   "title": "2017 DKH Cheese Recalls (Listeria monocytogenes contamination)",
+   "current_as_of": "2017-10-25",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2017-02-10",
+     "announced_raw": "February 10, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/Safety/Recalls/ucm541224.htm",
+     "notice_title": "Meijer Recalls Meijer Brand Colby and Colby Jack Deli Cheeses Because of Possible Health Risk",
+     "title": "Meijer Recalls Meijer Brand Colby and Colby Jack Deli Cheeses Because of Possible Health Risk",
+     "company": "Meijer",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-02-10",
+     "announced_raw": "February 10, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/Safety/Recalls/ucm541527.htm",
+     "notice_title": "Sargento Recalls Select Products",
+     "title": "Sargento Recalls Select Products",
+     "company": "Sargento",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-02-11",
+     "announced_raw": "February 11, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/Safety/Recalls/ucm541377.htm",
+     "notice_title": "MDS Foods Inc. - Food Safety Press Release",
+     "title": "MDS Foods Inc. - Food Safety Press Release"
+    },
+    {
+     "announced": "2017-02-14",
+     "announced_raw": "February 14, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/Safety/Recalls/ucm541732.htm",
+     "notice_title": "Guggisberg Cheese, Inc. Recalls Various Colby Type Cheeses due to Possible Listeria Monocytogenes Contamination",
+     "title": "Guggisberg Cheese, Inc. Recalls Various Colby Type Cheeses due to Possible Listeria Monocytogenes Contamination",
+     "company": "Guggisberg Cheese, Inc.",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-02-16",
+     "announced_raw": "February 16, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/Safety/Recalls/ucm542271.htm",
+     "notice_title": "Biery Cheese Company Recalls Various Types Of Specialty Longhorn Colby Cheeses Due To Possible Listeria Monocytogenes Contamination",
+     "title": "Biery Cheese Company Recalls Various Types Of Specialty Longhorn Colby Cheeses Due To Possible Listeria Monocytogenes Contamination",
+     "company": "Biery Cheese Company",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-02-16",
+     "announced_raw": "February 16, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/Safety/Recalls/ucm542225.htm",
+     "notice_title": "Saputo Inc. Recalls Certain Gouda Cheese Products Due to Potential Contamination of Listeria Monocytogenes",
+     "title": "Saputo Inc. Recalls Certain Gouda Cheese Products Due to Potential Contamination of Listeria Monocytogenes",
+     "company": "Saputo Inc.",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-02-17",
+     "announced_raw": "February 17, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/Safety/Recalls/ucm542338.htm",
+     "notice_title": "Dutch Valley Food Distributors, Schlabach Branch Announces a Voluntary Nationwide Recall of Assorted Cheese Items for Potential Listeria Monocytogenes",
+     "title": "Dutch Valley Food Distributors, Schlabach Branch Announces a Voluntary Nationwide Recall of Assorted Cheese Items for Potential Listeria Monocytogenes",
+     "company": "Dutch Valley Food Distributors, Schlabach Branch",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-02-17",
+     "announced_raw": "February 17, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/mds-foods-inc-massillon-oh-expanding-current-recall-include-products-identified-deutsch-kase-haus",
+     "notice_title": "MDS Foods Inc, of Massillon, OH is Expanding the Current Recall to include Products Identified by Deutsch Kase Haus, LLC of Middlebury, Indiana from their 02/15/2017 Product Recall",
+     "title": "MDS Foods Inc, of Massillon, OH is Expanding the Current Recall to include Products Identified by Deutsch Kase Haus, LLC of Middlebury, Indiana from their 02/15/2017 Product Recall",
+     "company": "MDS Foods Inc, of Massillon, OH",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-02-24",
+     "announced_raw": "February 24, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/Safety/Recalls/ucm543279.htm",
+     "notice_title": "Lakeview Cheese and Bashas' Family of Stores Issue Voluntary Cheese Recall",
+     "title": "Lakeview Cheese and Bashas' Family of Stores Issue Voluntary Cheese Recall",
+     "company": "Lakeview Cheese and Bashas' Family of Stores",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-02-28",
+     "announced_raw": "February 28, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/lipari-foods-issues-voluntary-recall-various-bulk-and-retail-cheese-products-due-possible-health",
+     "notice_title": "Lipari Foods Issues Voluntary Recall of Various Bulk and Retail Cheese Products Due to Possible Health Risk",
+     "title": "Lipari Foods Issues Voluntary Recall of Various Bulk and Retail Cheese Products Due to Possible Health Risk",
+     "company": "Lipari Foods",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-02-28",
+     "announced_raw": "February 28, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054656/https://www.fda.gov/Safety/Recalls/ucm544055.htm",
+     "notice_title": "Yoke's Fresh Market Issues Voluntary Cheese Recall",
+     "title": "Yoke's Fresh Market Issues Voluntary Cheese Recall",
+     "company": "Yoke's Fresh Market",
+     "company_basis": "guessed from notice title"
+    }
+   ],
+   "columns": [
+    "Date",
+    "Recall"
+   ],
+   "root_date_basis": "not stated on page; no table row from a root firm"
+  },
+  {
+   "id": "jalapenos-2026",
+   "archived": false,
+   "root": [
+    "Coast Citrus Distributors"
+   ],
+   "hazard": "Salmonella Javiana",
+   "root_date": "2026-07-22",
+   "root_basis": "On July 22, 2026, Coast Citrus Distributors initiated a limited recall of jalapeño peppers packaged in bulk generic Coast Tropical packaging.",
+   "openfda": {
+    "names_supplier": [
+     "Coast Citrus"
+    ],
+    "ingredient": [
+     "jalapeno"
+    ]
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/2026-recalls-food-products-associated-fresh-jalapenos-sinaloa-mexico-and-distributed-coast-citrus",
+   "title": "2026 Recalls of Food Products Associated with Fresh Jalapeños from Sinaloa, Mexico and distributed by Coast Citrus Distributors due to the Potential Risk of Salmonella",
+   "current_as_of": "2026-08-20",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2026-08-08",
+     "announced_raw": "08/08/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/naturebest-precut-produce-llc-voluntarily-recalls-products-containing-jalapenos-due-potential",
+     "notice_title": "NatureBest Precut & Produce LLC Voluntarily Recalls Products Containing Jalapenos Due to Potential Salmonella Contamination",
+     "brands": [
+      "NatureBest",
+      "HEB"
+     ],
+     "brand_text": "NatureBest, HEB",
+     "product_text": "Finished products such as Pico de Gallo, Stuffed Mushrooms, and Soup-mix Containing Jalapeno",
+     "products": [
+      "Finished products such as Pico de Gallo",
+      "Stuffed Mushrooms",
+      "Soup-mix Containing Jalapeno"
+     ],
+     "company": "NatureBest Precut & Produce LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-08-09",
+     "announced_raw": "08/09/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/taylor-fresh-foods-recalls-products-made-jalapeno-peppers-because-possible-health-risk",
+     "notice_title": "Taylor Fresh Foods Recalls Products Made with Jalapeno Peppers Because of Possible Health Risk",
+     "brands": [
+      "Trader Joe's",
+      "Freshness Guaranteed"
+     ],
+     "brand_text": "Trader Joe's, Freshness Guaranteed and More",
+     "product_text": "Finished products (e.g. dips, salsa, guacamole and more) containing jalapeno",
+     "products": [
+      "Finished products (e.g. dips",
+      "salsa",
+      "guacamole and more) containing jalapeno"
+     ],
+     "company": "Taylor Fresh Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-08-11",
+     "announced_raw": "08/11/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/recall-jalapeno-avocado-dressing-because-possible-health-risk",
+     "notice_title": "Recall of Jalapeno Avocado Dressing Because of Possible Health Risk",
+     "brands": [
+      "Salata"
+     ],
+     "brand_text": "Salata",
+     "product_text": "Jalapeno Avocado Dressing",
+     "products": [
+      "Jalapeno Avocado Dressing"
+     ],
+     "company": "Salata Dressings",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-08-12",
+     "announced_raw": "08/12/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/hardies-fresh-foods-recalls-jalapenos-because-possible-health-risk",
+     "notice_title": "Hardie's Fresh Foods Recalls Jalapenos Because of Possible Health Risk",
+     "brands": [
+      "Dairyland Produce LLC"
+     ],
+     "brand_text": "Dairyland Produce LLC",
+     "product_text": "PEPPER JALAPENO 5#",
+     "products": [
+      "PEPPER JALAPENO 5#"
+     ],
+     "company": "Dairyland Produce LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2026-08-12",
+     "announced_raw": "08/12/2026",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/whole-foods-market-announces-recall-select-salsas-guacamole-pico-de-gallo-and-prepared-foods",
+     "notice_title": "Whole Foods Market Announces a Recall of Select Salsas, Guacamole, Pico de Gallo, and Prepared Foods Products Because of Possible Health Risk",
+     "brands": [
+      "Whole Foods Market"
+     ],
+     "brand_text": "Whole Foods Market",
+     "product_text": "Finished products such as dips, salsa, guacamole, and more containing jalapeno",
+     "products": [
+      "Finished products such as dips",
+      "salsa",
+      "guacamole",
+      "more containing jalapeno"
+     ],
+     "company": "Whole Foods Market",
+     "company_basis": "table"
+    }
+   ],
+   "columns": [
+    "Company Announcement Date",
+    "Brand Name",
+    "Product Description",
+    "Company Name"
+   ]
+  },
+  {
+   "id": "jif-peanut-butter-2022",
+   "archived": false,
+   "root": [
+    "J.M. Smucker Company"
+   ],
+   "hazard": "Salmonella Senftenberg",
+   "root_basis": "J.M. Smucker Company has voluntarily recalled certain Jif brand peanut butter products (date not stated on page).",
+   "openfda": {
+    "names_supplier": [
+     "Smucker",
+     "Jif"
+    ],
+    "ingredient": []
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/2022-recalls-food-products-associated-peanut-butter-jm-smucker-company-due-potential-risk-salmonella",
+   "title": "2022 Recalls of Food Products Associated with Peanut Butter from J.M. Smucker Company due to the Potential Risk of Salmonella",
+   "current_as_of": "2022-06-03",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2022-05-21",
+     "announced_raw": "05/21/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/wawa-removes-two-products-containing-jifr-peanut-butter-due-voluntary-recall-jm-smucker-co-select",
+     "notice_title": "Wawa Removes Two Products Containing Jif® Peanut Butter Due to Voluntary Recall by the J.M. Smucker Co. of Select Jif Products Sold in the U.S.",
+     "brands": [
+      "Wawa"
+     ],
+     "brand_text": "Wawa",
+     "product_text": "Apple & Peanut Butter Dipper",
+     "products": [
+      "Apple & Peanut Butter Dipper"
+     ],
+     "company": "Wawa",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-23",
+     "announced_raw": "05/23/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/cargill-voluntarily-recalls-795-8oz-boxes-product-containing-jifr-peanut-butter-due-potential",
+     "notice_title": "Cargill Voluntarily Recalls 795, 8oz Boxes of Product Containing Jif® Peanut Butter Due to the Potential for Salmonella Contamination",
+     "brands": [
+      "Wilbur"
+     ],
+     "brand_text": "Wilbur",
+     "product_text": "Multiple Chocolate Products",
+     "products": [
+      "Multiple Chocolate Products"
+     ],
+     "company": "Cargill",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-24",
+     "announced_raw": "05/24/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/albertsons-companies-cooperation-j-m-smucker-co-voluntarily-recalls-select-store-prepared-items",
+     "notice_title": "Albertsons Companies, in Cooperation with The J. M. Smucker Co., Voluntarily Recalls Select Store-Prepared Items Containing Peanut Butter Due to Possible Salmonella Contamination",
+     "brands": [
+      "Multiple brand names"
+     ],
+     "brand_text": "Multiple brand names",
+     "product_text": "Store-prepared items containing peanut butter",
+     "products": [
+      "Store-prepared items containing peanut butter"
+     ],
+     "company": "Albertsons Companies",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-24",
+     "announced_raw": "05/24/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/coblentz-chocolate-company-recalls-select-peanut-butter-products-because-possible-health-risk",
+     "notice_title": "Coblentz Chocolate Company Recalls Select Peanut Butter Products Because of Possible Health Risk",
+     "brands": [
+      "Coblentz Chocolate Company"
+     ],
+     "brand_text": "Coblentz Chocolate Company",
+     "product_text": "Various chocolate products containing peanut butter",
+     "products": [
+      "Various chocolate products containing peanut butter"
+     ],
+     "company": "Coblentz Chocolate Company",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=90285"
+    },
+    {
+     "announced": "2022-05-24",
+     "announced_raw": "05/24/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/country-fresh-cooperation-j-m-smucker-co-voluntarily-recalls-select-items-containing-peanut-butter",
+     "notice_title": "Country Fresh, in Cooperation with the J. M. Smucker Co., Voluntarily Recalls Select Items Containing Peanut Butter Due to Possible Salmonella Contamination",
+     "brands": [
+      "Multiple brand names"
+     ],
+     "brand_text": "Multiple brand names",
+     "product_text": "Fresh Cut Fruit Snack Trays and Fruit Snack Cups",
+     "products": [
+      "Fresh Cut Fruit Snack Trays and Fruit Snack Cups"
+     ],
+     "company": "Country Fresh",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-24",
+     "announced_raw": "05/24/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/garden-cut-llc-recalls-snack-cups-containing-jifr-peanut-butter-due-potential-salmonella",
+     "notice_title": "Garden Cut, LLC Recalls Snack Cups Containing Jif® Peanut Butter Due to the Potential for Salmonella Contamination",
+     "brands": [
+      "Garden Cut"
+     ],
+     "brand_text": "Garden Cut",
+     "product_text": "Apple Wedges and Celery Bites with Peanut Butter",
+     "products": [
+      "Apple Wedges and Celery Bites with Peanut Butter"
+     ],
+     "company": "Garden Cut, LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-24",
+     "announced_raw": "05/24/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/marys-harvest-fresh-foods-inc-issues-voluntary-recall-celery-peanut-butter-cup-gg-and-apple-peanut",
+     "notice_title": "Mary's Harvest Fresh Foods, Inc. Issues Voluntary Recall of Celery Peanut Butter Cup G&G and Apple Peanut Butter Cup G&G Because of Possible Health Risk",
+     "brands": [
+      "Mary's Harvest"
+     ],
+     "brand_text": "Mary's Harvest",
+     "product_text": "Celery and Apple Peanut Butter Cups",
+     "products": [
+      "Celery and Apple Peanut Butter Cups"
+     ],
+     "company": "Mary's Harvest Fresh Foods Inc.",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=90271"
+    },
+    {
+     "announced": "2022-05-24",
+     "announced_raw": "05/24/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/taher-inc-recalls-fresh-seasons-power-packs",
+     "notice_title": "Taher, Inc Recalls “Fresh Seasons Power Packs”",
+     "brands": [
+      "Fresh Seasons"
+     ],
+     "brand_text": "Fresh Seasons",
+     "product_text": "Power Packs",
+     "products": [
+      "Power Packs"
+     ],
+     "company": "TAHER, INC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-25",
+     "announced_raw": "05/25/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/supplier-jm-smucker-cos-jif-recall-prompts-fresh-del-monte-voluntarily-recall-select-ready-eat",
+     "notice_title": "Supplier J.M. Smucker Co.'s Jif Recall Prompts Fresh Del Monte to Voluntarily Recall Select Ready-To-Eat Products Due to Potential Salmonella Contamination",
+     "brands": [
+      "Multiple brand names"
+     ],
+     "brand_text": "Multiple brand names",
+     "product_text": "Fresh cut fruit and vegetable products",
+     "products": [
+      "Fresh cut fruit and vegetable products"
+     ],
+     "company": "Del Monte",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-25",
+     "announced_raw": "05/25/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/fudgeamentals-recalls-fudge-made-jif-peanut-butter-because-possible-health-risk",
+     "notice_title": "Fudgeamentals Recalls Fudge Made With Jif Peanut Butter Because of Possible Health Risk",
+     "brands": [
+      "Walmart and Fudgeamentals"
+     ],
+     "brand_text": "Walmart and Fudgeamentals",
+     "product_text": "Fudge",
+     "products": [
+      "Fudge"
+     ],
+     "company": "Fudgeamentals",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-26",
+     "announced_raw": "05/26/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/bix-produce-company-recalls-egg-and-cheese-curds-power-box-because-possible-health-risk",
+     "notice_title": "Bix Produce Company Recalls \"Egg and Cheese Curds Power Box\" Because of Possible Health Risk",
+     "brands": [
+      "Jack & Olive and Created Fresh!"
+     ],
+     "brand_text": "Jack & Olive and Created Fresh!",
+     "product_text": "Egg and Cheese Curds snack and power boxes",
+     "products": [
+      "Egg and Cheese Curds snack and power boxes"
+     ],
+     "company": "Bix Produce Company",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-26",
+     "announced_raw": "05/26/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/euphoria-chocolate-company-issues-voluntary-recall-peanut-butter-classic-truffles-dark-chocolate",
+     "notice_title": "Euphoria Chocolate Company Issues Voluntary Recall of Peanut Butter Classic Truffles, Dark Chocolate Peanut Butter Meltaways and Milk Chocolate Peanut Butter Meltaways Because of Possible Health Risk",
+     "brands": [
+      "Euphoria Chocolate"
+     ],
+     "brand_text": "Euphoria Chocolate",
+     "product_text": "Chocolate candy",
+     "products": [
+      "Chocolate candy"
+     ],
+     "company": "Euphoria Chocolate Company",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-27",
+     "announced_raw": "05/27/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/g-specialty-foods-inc-issues-voluntary-recall-food-products-containing-jif-and-smuckers-peanut",
+     "notice_title": "A G Specialty Foods Inc. Issues Voluntary Recall of Food Products Containing Jif and Smuckers Peanut Butter Due to the Potential Salmonella Contamination",
+     "brands": [
+      "Multiple brand names"
+     ],
+     "brand_text": "Multiple brand names",
+     "product_text": "Snack Packs and Sandwiches",
+     "products": [
+      "Snack Packs and Sandwiches"
+     ],
+     "company": "A G Specialty Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-27",
+     "announced_raw": "05/27/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/albanese-confectionery-group-inc-recalls-select-peanut-butter-products-because-possible-health-risk",
+     "notice_title": "Albanese Confectionery Group, Inc. Recalls Select Peanut Butter Products Because of Possible Health Risk",
+     "brands": [
+      "Rich's"
+     ],
+     "brand_text": "Rich's",
+     "product_text": "Peanut butter cups",
+     "products": [
+      "Peanut butter cups"
+     ],
+     "company": "Albanese Confectionery Group, Inc.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-28",
+     "announced_raw": "05/28/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/three-giant-eagle-stores-recall-bakery-items-peanut-butter-due-potential-salmonella-contamination",
+     "notice_title": "Three Giant Eagle Stores Recall Bakery Items with Peanut Butter Due to Potential Salmonella Contamination",
+     "brands": [
+      "Giant Eagle"
+     ],
+     "brand_text": "Giant Eagle",
+     "product_text": "Baked items containing peanut butter",
+     "products": [
+      "Baked items containing peanut butter"
+     ],
+     "company": "Giant Eagle",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-05-28",
+     "announced_raw": "05/28/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/safeway-fresh-foods-dba-sunnyside-fresh-vineland-new-jersey-issuing-voluntary-class-1-recall-quick",
+     "notice_title": "Safeway Fresh Foods (dba Sunnyside Fresh) of Vineland New Jersey is Issuing a Voluntary Class 1 Recall of Quick Chek Branded Apple and Peanut Butter Snack Trays Sold in New Jersey Because the JIF Peanut Butter Portion has the Potential to be Contaminated with Salmonella",
+     "brands": [
+      "Quick Chek"
+     ],
+     "brand_text": "Quick Chek",
+     "product_text": "Apple and Peanut Butter Snack Trays",
+     "products": [
+      "Apple and Peanut Butter Snack Trays"
+     ],
+     "company": "Safeway Fresh Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-06-06",
+     "announced_raw": "06/06/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/taharka-brothers-ice-cream-recalls-peanut-butter-cup-ice-cream-because-possible-health-risk",
+     "notice_title": "Taharka Brothers",
+     "brands": [
+      "Taharka Brothers"
+     ],
+     "brand_text": "Taharka Brothers",
+     "product_text": "Peanut Butter Cup Ice Cream",
+     "products": [
+      "Peanut Butter Cup Ice Cream"
+     ],
+     "company": "Taharka Brothers Ice Cream",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-06-07",
+     "announced_raw": "06/07/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/fs-fresh-foods-recalls-725oz-garden-highway-snacks-brand-protein-power-snack-upc-8-26766-00979-4",
+     "notice_title": "Fresh Garden Highway",
+     "brands": [
+      "Fresh Garden Highway"
+     ],
+     "brand_text": "Fresh Garden Highway",
+     "product_text": "Protein Power Snack",
+     "products": [
+      "Protein Power Snack"
+     ],
+     "company": "F&S Fresh Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-06-08",
+     "announced_raw": "06/08/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/prairie-city-bakery-recalls-peanut-butter-chocolate-chip-ooey-gooey-butter-cakes-because-possible",
+     "notice_title": "Prairie City Bakery Recalls Peanut Butter Chocolate Chip Ooey Gooey Butter Cakes Because of Possible Health Risk",
+     "brands": [
+      "Prairie City Bakery"
+     ],
+     "brand_text": "Prairie City Bakery",
+     "product_text": "Peanut Butter Chocolate Chip Ooey Gooey Butter Cake",
+     "products": [
+      "Peanut Butter Chocolate Chip Ooey Gooey Butter Cake"
+     ],
+     "company": "Prairie City Bakery",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2022-06-21",
+     "announced_raw": "06/21/2022",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/deskins-candies-recalls-peanut-butter-fudge-peanut-butter-no-bake-chocolate-no-bake-and-peanut",
+     "notice_title": "Deskins Candies Recalls Peanut Butter Fudge, Peanut Butter No Bake, Chocolate No Bake, and Peanut Butter Pinwheel Because of Possible Health Risk",
+     "brands": [
+      "Deskins Candies"
+     ],
+     "brand_text": "Deskins Candies",
+     "product_text": "Several Candies",
+     "products": [
+      "Several Candies"
+     ],
+     "company": "Deskins Candies",
+     "company_basis": "table"
+    }
+   ],
+   "columns": [
+    "Date",
+    "Brand Name(s)",
+    "Product Description",
+    "Company Name",
+    "FDA Enforcement Report"
+   ],
+   "root_date_basis": "not stated on page; no table row from a root firm"
+  },
+  {
+   "id": "mann-packing-2017",
+   "archived": true,
+   "root": [
+    "Mann Packing"
+   ],
+   "hazard": "Listeria monocytogenes",
+   "root_basis": "Archived page title: Vegetable/Produce Recalls Associated with Mann Packing.",
+   "openfda": {
+    "names_supplier": [
+     "Mann Packing"
+    ],
+    "ingredient": []
+   },
+   "source": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/safety/major-product-recalls/2017-vegetableproduce-recalls-associated-mann-packing-listeria-monocytogenes",
+   "title": "2017 Vegetable/Produce Recalls Associated with Mann Packing (Listeria monocytogenes)",
+   "current_as_of": "2019-04-09",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2017-10-19",
+     "announced_raw": "October 19, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/Safety/Recalls/ucm581389.htm",
+     "notice_title": "Mann Packing Recalls Minimally Processed Vegetable Products Because of Possible Health Risk",
+     "title": "Mann Packing Recalls Minimally Processed Vegetable Products Because of Possible Health Risk",
+     "company": "Mann Packing",
+     "company_basis": "guessed from notice title",
+     "root_firm": true
+    },
+    {
+     "announced": "2017-10-20",
+     "announced_raw": "October 20, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/Safety/Recalls/ucm581548.htm",
+     "notice_title": "Albertsons, Safeway, Vons and Pak N' Save Stores in Eight States Voluntarily Recall Several Fresh Vegetable Trays and Cups in Cooperation with Voluntary Recall by Mann Packing Due to Possible Listeria Monocytogenes Contamination",
+     "title": "Albertsons, Safeway, Vons and Pak N' Save Stores in Eight States Voluntarily Recall Several Fresh Vegetable Trays and Cups in Cooperation with Voluntary Recall by Mann Packing Due to Possible Listeria Monocytogenes Contamination",
+     "company": "Albertsons, Safeway, Vons and Pak N' Save Stores in Eight States",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-10-20",
+     "announced_raw": "October 20, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/Safety/Recalls/ucm581603.htm",
+     "notice_title": "H-E-B Issues a Voluntary Precautionary Recall For Certain Single Serving Soups Sold In The Produce Section",
+     "title": "H-E-B Issues a Voluntary Precautionary Recall For Certain Single Serving Soups Sold In The Produce Section",
+     "company": "H-E-B",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-10-20",
+     "announced_raw": "October 20, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/Safety/Recalls/ucm581534.htm",
+     "notice_title": "Mann Packing Recall Affects Select Whole Foods Market Locations; Grocer Recalls Salads from 10 Northern California Stores",
+     "title": "Mann Packing Recall Affects Select Whole Foods Market Locations; Grocer Recalls Salads from 10 Northern California Stores",
+     "company": "Mann Packing",
+     "company_basis": "guessed from notice title",
+     "root_firm": true
+    },
+    {
+     "announced": "2017-10-21",
+     "announced_raw": "October 21, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/Safety/Recalls/ucm581546.htm",
+     "notice_title": "Meijer Recalls Meijer Brand Packaged Produce Due to Possible Health Risk",
+     "title": "Meijer Recalls Meijer Brand Packaged Produce Due to Possible Health Risk",
+     "company": "Meijer",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-10-21",
+     "announced_raw": "October 21, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/Safety/Recalls/ucm581547.htm",
+     "notice_title": "Randalls, Tom Thumb and Albertsons Stores in Texas, Louisiana and Arkansas Voluntarily Recall Ready. Chef. Go! Seafood Meal Bags in Cooperation with Voluntary Recall by Mann Packing Due to Possible Listeria Monocytogenes Contamination",
+     "title": "Randalls, Tom Thumb and Albertsons Stores in Texas, Louisiana and Arkansas Voluntarily Recall Ready. Chef. Go! Seafood Meal Bags in Cooperation with Voluntary Recall by Mann Packing Due to Possible Listeria Monocytogenes Contamination",
+     "company": "Randalls, Tom Thumb and Albertsons Stores in Texas, Louisiana and Arkansas",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-10-23",
+     "announced_raw": "October 23, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/Safety/Recalls/ucm581856.htm",
+     "notice_title": "King Soopers and City Market Recalls Deli Broccoli Salads and Coleslaw Because of Possible Health Risk",
+     "title": "King Soopers and City Market Recalls Deli Broccoli Salads and Coleslaw Because of Possible Health Risk",
+     "company": "King Soopers and City Market",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-10-23",
+     "announced_raw": "October 23, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/Safety/Recalls/ucm581788.htm",
+     "notice_title": "Pacific Coast Fruit Company Recalls Various Prepared Foods Vegetable Products Because of a Possible Health Risk",
+     "title": "Pacific Coast Fruit Company Recalls Various Prepared Foods Vegetable Products Because of a Possible Health Risk",
+     "company": "Pacific Coast Fruit Company",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-10-23",
+     "announced_raw": "October 23, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/Safety/Recalls/ucm581781.htm",
+     "notice_title": "Paragon Foods Recalls 1.7 Ounce Bagged Broccoli Florets Because of Possible Health Risk",
+     "title": "Paragon Foods Recalls 1.7 Ounce Bagged Broccoli Florets Because of Possible Health Risk",
+     "company": "Paragon Foods",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-10-25",
+     "announced_raw": "October 25, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/Safety/Recalls/ucm582115.htm",
+     "notice_title": "Randalls, Tom Thumb and Albertsons stores in Texas, Louisiana and Arkansas Recall Ready. Chef. Go! Cod Fillet Seafood Meal Bag in Cooperation with Voluntary Recall by Mann Packing Due to Possible Listeria monocytogenes contamination",
+     "title": "Randalls, Tom Thumb and Albertsons stores in Texas, Louisiana and Arkansas Recall Ready. Chef. Go! Cod Fillet Seafood Meal Bag in Cooperation with Voluntary Recall by Mann Packing Due to Possible Listeria monocytogenes contamination",
+     "company": "Randalls, Tom Thumb and Albertsons stores in Texas, Louisiana and Arkansas",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-10-25",
+     "announced_raw": "October 25, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/Safety/Recalls/ucm581577.htm",
+     "notice_title": "Updated - Triple B Corporation Recalls Salad Kits and Stir Fry Mixes Due to Possible Contamination with Listeria Monocytogenes",
+     "title": "Updated - Triple B Corporation Recalls Salad Kits and Stir Fry Mixes Due to Possible Contamination with Listeria Monocytogenes",
+     "company": "Triple B Corporation",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2017-10-25",
+     "announced_raw": "October 25, 2017",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054705/https://www.fda.gov/Safety/Recalls/ucm581569.htm",
+     "notice_title": "Updated - Triple B Corporation (Anchorage, Alaska) Recalls Salad Kits and Stir Fry Mixes Due to Possible Contamination with Listeria Monocytogenes",
+     "title": "Updated - Triple B Corporation (Anchorage, Alaska) Recalls Salad Kits and Stir Fry Mixes Due to Possible Contamination with Listeria Monocytogenes",
+     "company": "Triple B Corporation (Anchorage, Alaska)",
+     "company_basis": "guessed from notice title"
+    }
+   ],
+   "columns": [
+    "Date",
+    "Recall"
+   ],
+   "root_date": "2017-10-19",
+   "root_date_basis": "earliest table row from a root firm (Mann Packing)"
+  },
+  {
+   "id": "mann-packing-2019",
+   "archived": false,
+   "root": [
+    "Mann Packing Co., Inc."
+   ],
+   "hazard": "Listeria monocytogenes",
+   "root_basis": "Page title names Mann Packing Co., Inc.",
+   "openfda": {
+    "names_supplier": [
+     "Mann Packing"
+    ],
+    "ingredient": []
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/2019-recalls-vegetable-products-associated-mann-packing-co-inc-due-potential-risk-listeria",
+   "title": "2019 Recalls of Vegetable Products Associated with Mann Packing Co., Inc. due to the Potential Risk of Listeria monocytogenes",
+   "current_as_of": "2019-11-12",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2019-11-03",
+     "announced_raw": "11/03/2019",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/mann-packing-co-inc-voluntarily-recalls-vegetable-products-sold-united-states-and-canada-due",
+     "notice_title": "Mann Packing Co., Inc. Voluntarily Recalls Vegetable Products Sold in the United States and Canada Due to Potential Health Risks",
+     "title": "Mann Packing Co., Inc. Voluntarily Recalls Vegetable Products Sold in the United States and Canada Due to Potential Health Risks",
+     "company": "Mann Packing Co., Inc.",
+     "company_basis": "guessed from notice title",
+     "root_firm": true
+    },
+    {
+     "announced": "2019-11-04",
+     "announced_raw": "11/04/2019",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/wegmans-veggie-power-blend-tofu-shiitake-slaw",
+     "notice_title": "Wegmans Veggie Power Blend & Tofu Shiitake Slaw",
+     "title": "Wegmans Veggie Power Blend & Tofu Shiitake Slaw"
+    },
+    {
+     "announced": "2019-11-05",
+     "announced_raw": "11/05/2019",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/ghnw-llc-voluntarily-recalls-mushroom-stir-fry-blend-and-stir-fry-blend-because-possible-health-risk",
+     "notice_title": "Ghnw, LLC Voluntarily Recalls Mushroom Stir Fry Blend and Stir Fry Blend Because of Possible Health Risk in Oregon and Washington States",
+     "title": "Ghnw, LLC Voluntarily Recalls Mushroom Stir Fry Blend and Stir Fry Blend Because of Possible Health Risk in Oregon and Washington States",
+     "company": "Ghnw, LLC",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2019-11-05",
+     "announced_raw": "11/05/2019",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/meijer-recalls-select-vegetable-trays-due-potential-health-risk",
+     "notice_title": "Meijer Recalls Select Vegetable Trays Due to Potential Health Risk",
+     "title": "Meijer Recalls Select Vegetable Trays Due to Potential Health Risk",
+     "company": "Meijer",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2019-11-06",
+     "announced_raw": "11/06/2019",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/mann-packing-recall-vegetable-products-affects-whole-foods-market-stores-grocer-issues-voluntary",
+     "notice_title": "Mann Packing Recall of Vegetable Products Affects Whole Foods Market Stores; Grocer Issues Voluntary Recall of Multiple Products",
+     "title": "Mann Packing Recall of Vegetable Products Affects Whole Foods Market Stores; Grocer Issues Voluntary Recall of Multiple Products",
+     "company": "Mann Packing",
+     "company_basis": "guessed from notice title",
+     "root_firm": true
+    },
+    {
+     "announced": "2019-11-08",
+     "announced_raw": "11/08/2019",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/russ-davis-wholesale-voluntarily-recalling-products-due-possible-health-risk",
+     "notice_title": "Russ Davis Wholesale Voluntarily Recalling Products Due to Possible Health Risk",
+     "title": "Russ Davis Wholesale Voluntarily Recalling Products Due to Possible Health Risk",
+     "company": "Russ Davis Wholesale",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2019-11-11",
+     "announced_raw": "11/11/2019",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/taher-voluntarily-recalls-veggie-ranch-cups-cauliflower-because-possible-health-risk",
+     "notice_title": "Taher Voluntarily Recalls Veggie & Ranch Cups With Cauliflower Because of Possible Health Risk",
+     "title": "Taher Voluntarily Recalls Veggie & Ranch Cups With Cauliflower Because of Possible Health Risk",
+     "company": "Taher",
+     "company_basis": "guessed from notice title"
+    }
+   ],
+   "columns": [
+    "Date",
+    "Title"
+   ],
+   "root_date": "2019-11-03",
+   "root_date_basis": "earliest table row from a root firm (Mann Packing Co., Inc.)"
+  },
+  {
+   "id": "mccain-2018",
+   "archived": true,
+   "root": [
+    "McCain Foods USA, Inc."
+   ],
+   "hazard": "Salmonella and Listeria monocytogenes",
+   "root_date": "2018-10-14",
+   "root_basis": "On October 14th, McCain Foods initiated a recall of their products out of an abundance of caution. (Year from page context: 2018.)",
+   "openfda": {
+    "names_supplier": [
+     "McCain"
+    ],
+    "ingredient": []
+   },
+   "source": "https://wayback.archive-it.org/7993/20191212054715/https://www.fda.gov/safety/major-product-recalls/2018-mccain-foods-product-recalls",
+   "title": "2018 McCain Foods Product Recalls",
+   "current_as_of": "2019-04-09",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2018-10-16",
+     "announced_raw": "Oct. 16, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fsis.usda.gov/wps/portal/fsis/topics/recalls-and-public-health-alerts/recall-case-archive/archive/2018/recall-092-2018-release",
+     "notice_title": "USDA News Release",
+     "title": "092-2018 Prime Deli Corporation Recalls Salads Containing Meat Products due to Possible Salmonella and Listeria Monocytogenes Contamination in Corn",
+     "company": "Prime Deli Corporation",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-17",
+     "announced_raw": "Oct. 17, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fsis.usda.gov/wps/portal/fsis/topics/recalls-and-public-health-alerts/recall-case-archive/archive/2018/recall-093-2018-release",
+     "notice_title": "USDA News Release",
+     "title": "093-2018 GH Foods CA, LLC Recalls Salads Containing Chicken Products due to Possible Salmonella and Listeria Monocytogenes Contamination In Corn",
+     "company": "GH Foods CA, LLC",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-17",
+     "announced_raw": "Oct. 17, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fsis.usda.gov/wps/portal/fsis/topics/recalls-and-public-health-alerts/recall-case-archive/archive/2018/recall-096-2018-release",
+     "notice_title": "USDA News Release",
+     "title": "096-2018 GHSE, LLC Recalls Salads Containing Meat Products due to Possible Salmonella and Listeria Monocytogenes Contamination In Corn",
+     "company": "GHSE, LLC",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-17",
+     "announced_raw": "Oct. 17, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fsis.usda.gov/wps/portal/fsis/topics/recalls-and-public-health-alerts/recall-case-archive/archive/2018/recall-094-2018-release",
+     "notice_title": "USDA News Release",
+     "title": "094-2018 Mary's Harvest Fresh Foods, Inc. Recalls Wrap and Salad Meat Products due to Possible Salmonella and Listeria Monocytogenes Contamination In Corn",
+     "company": "Mary's Harvest Fresh Foods, Inc.",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-17",
+     "announced_raw": "Oct. 17, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fsis.usda.gov/wps/portal/fsis/topics/recalls-and-public-health-alerts/recall-case-archive/archive/2018/recall-095-2018-release",
+     "notice_title": "USDA News Release",
+     "title": "095-2018 Taylor Farms Northwest LLC Recalls Pork Carnitas Bowl Products due to Possible Salmonella and Listeria Monocytogenes Contamination In Tomatillos",
+     "company": "Taylor Farms Northwest LLC",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-18",
+     "announced_raw": "Oct. 18, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fda.gov/Safety/Recalls/ucm623808.htm",
+     "notice_title": "FDA Recall",
+     "title": "Hy-Vee Voluntarily Recalls Several Meat and Potato Products",
+     "company": "Hy-Vee",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-19",
+     "announced_raw": "Oct. 19, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fsis.usda.gov/wps/portal/fsis/topics/recalls-and-public-health-alerts/recall-case-archive/archive/2018/recall-101-2018-release",
+     "notice_title": "USDA News Release",
+     "title": "101-2018 Buddy's Kitchen, Inc. Recalls Pork and Chicken Products due to Possible Salmonella and Listeria Monocytogenes Contamination in Vegetables",
+     "company": "Buddy's Kitchen, Inc.",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-19",
+     "announced_raw": "Oct. 19, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fsis.usda.gov/wps/portal/fsis/topics/recalls-and-public-health-alerts/recall-case-archive/archive/2018/recall-099-2018-release",
+     "notice_title": "USDA News Release",
+     "title": "099-2018 Caito Foods, LLC Recalls Salad And Bowl Products Made With Chicken Due To Possible Salmonella and Listeria Monocytogenes Contamination In Corn",
+     "company": "Caito Foods, LLC",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-19",
+     "announced_raw": "Oct. 19, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fsis.usda.gov/wps/portal/fsis/topics/recalls-and-public-health-alerts/recall-case-archive/archive/2018/recall-100-2018-release",
+     "notice_title": "USDA News Release",
+     "title": "100-2018 Envolve Foods Recalls Chicken and Beef Products due to Possible Salmonella and Listeria Monocytogenes Contamination in Vegetables",
+     "company": "Envolve Foods",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-19",
+     "announced_raw": "Oct. 19, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fsis.usda.gov/wps/portal/fsis/topics/recalls-and-public-health-alerts/recall-case-archive/archive/2018/recall-097-2018-release",
+     "notice_title": "USDA News Release",
+     "title": "097-2018 GHSW, LLC Recalls Salad Products Due To Possible Salmonella And Listeria Monocytogenes Contamination In Corn",
+     "company": "GHSW, LLC",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-19",
+     "announced_raw": "Oct. 19, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fsis.usda.gov/wps/portal/fsis/topics/recalls-and-public-health-alerts/recall-case-archive/archive/2018/recall-098-2018-release",
+     "notice_title": "USDA News Release",
+     "title": "098-2018 Ruiz Food Products, Inc. Recalls Beef and Poultry Products due to Possible Salmonella and Listeria Monocytogenes Contamination in Onion Ingredient",
+     "company": "Ruiz Food Products, Inc.",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-19",
+     "announced_raw": "Oct. 19, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fsis.usda.gov/wps/portal/fsis/topics/recalls-and-public-health-alerts/recall-case-archive/archive/2018/recall-102-2018-release",
+     "notice_title": "USDA News Release",
+     "title": "102-2018 SK Food Group Recalls Chicken Products due to Possible Salmonella and Listeria Monocytogenes Contamination in Vegetables",
+     "company": "SK Food Group",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-21",
+     "announced_raw": "Oct. 21, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fsis.usda.gov/wps/portal/fsis/topics/recalls-and-public-health-alerts/recall-case-archive/archive/2018/recall-103-2018-release",
+     "notice_title": "USDA News Release",
+     "title": "103-2018 Bakkavor Foods USA, Inc. Recalls Meat and Poultry Products due to Possible Salmonella and Listeria Monocytogenes Contamination In Onions",
+     "company": "Bakkavor Foods USA, Inc.",
+     "company_basis": "guessed from notice title"
+    },
+    {
+     "announced": "2018-10-25",
+     "announced_raw": "Oct. 25, 2018",
+     "title": "McCain Foods USA, Multiple Products Recalled",
+     "company": "McCain Foods USA, Multiple Products",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81281"
+    },
+    {
+     "announced": "2018-10-29",
+     "announced_raw": "Oct. 29, 2018",
+     "notice_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.fda.gov/Safety/Recalls/ucm624568.htm",
+     "notice_title": "FDA Recall",
+     "title": "Food Recall of Fit & Active Southwest Veggie Stuffed Sandwiches Due to Possible Listeria monocytogenes and Salmonella Contamination in Vegetables"
+    },
+    {
+     "announced": "2018-10-30",
+     "announced_raw": "Oct. 30, 2018",
+     "title": "Buddy's Kitchen is recalling several products due to Possible Salmonella and Listeria Monocytogenes Contamination",
+     "company": "Buddy's Kitchen",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81313"
+    },
+    {
+     "announced": "2018-10-30",
+     "announced_raw": "Oct. 30, 2018",
+     "title": "Karlsburger Kitchens is recalling a Roasted Onion Base product due to Possible Salmonella and Listeria Monocytogenes Contamination",
+     "company": "Karlsburger Kitchens",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81379"
+    },
+    {
+     "announced": "2018-10-30",
+     "announced_raw": "Oct. 30, 2018",
+     "title": "Kwik Trip is recalling 4 Cheese Margherita Pizza due to Possible Salmonella and Listeria Monocytogenes Contamination",
+     "company": "Kwik Trip",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81312"
+    },
+    {
+     "announced": "2018-10-30",
+     "announced_raw": "Oct. 30, 2018",
+     "title": "Sargento IQF veggie Burger, and Sargento IQF Goat Tomato & Kale are being recalled due to Possible Salmonella and Listeria Monocytogenes Contamination",
+     "company": "Sargento IQF veggie Burger, and Sargento IQF Goat Tomato & Kale",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81350"
+    },
+    {
+     "announced": "2018-10-31",
+     "announced_raw": "Oct. 31, 2018",
+     "title": "Ajinomoto Windsor Inc. recalling products due to ingredient supplier's recall of diced green peppers due to the potential contamination of Salmonella and/or Listeria",
+     "company": "Ajinomoto Windsor Inc.",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81386"
+    },
+    {
+     "announced": "2018-10-31",
+     "announced_raw": "Oct. 31, 2018",
+     "title": "D&D Foods, Inc. recalls Hy-Vee twice baked potato due to ingredient supplier's recall of vegetables potentially contaminated with potential Salmonella or Listeria monocytogenes",
+     "company": "D&D Foods, Inc.",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81315"
+    },
+    {
+     "announced": "2018-11-01",
+     "announced_raw": "Nov. 1, 2018",
+     "title": "Bakkavor Foods USA, Inc. recalls Trader Joe's two varieties of hummus due to potential Salmonella and/or Listeria monocytogenes contamination",
+     "company": "Bakkavor Foods USA, Inc.",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81302"
+    },
+    {
+     "announced": "2018-11-02",
+     "announced_raw": "Nov. 2, 2018",
+     "title": "Caito Foods LLC recalls several products due to potential Salmonella or Listeria monocytogenes contamination",
+     "company": "Caito Foods LLC",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81324"
+    },
+    {
+     "announced": "2018-11-05",
+     "announced_raw": "Nov. 5, 2018",
+     "title": "Tyson Foods Discover Center is recalling sandwich and slider products due to ingredient supplier's recall due to the potential contamination of Salmonella and Listeria monocytogenes",
+     "company": "Tyson Foods Discover Center",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81364"
+    },
+    {
+     "announced": "2018-11-06",
+     "announced_raw": "Nov. 6, 2018",
+     "title": "Request Foods Incorporated recalled several frozen products because the firm was notified by their supplier that ingredients used in their products were potentially contaminated with Listeria monocytogenes and Salmonella",
+     "company": "Request Foods Incorporated",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81325"
+    },
+    {
+     "announced": "2018-11-08",
+     "announced_raw": "Nov. 8, 2018",
+     "title": "Trident Seafoods Corporation is recalling frozen non-ready to eat Alaskan Salmon Bites, Kroger brand, due to potential contamination with Listeria monocytogenes or Salmonella in vegetables ingredient",
+     "company": "Trident Seafoods Corporation",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81507"
+    },
+    {
+     "announced": "2018-11-09",
+     "announced_raw": "Nov. 9, 2018",
+     "title": "The Warnick Company is recalling Chef Sensations Fire Roasted onion/pepper blend because the firm received notification from their supplier of a voluntary recall due to the potential contamination of Salmonella and/or Listeria.",
+     "company": "The Warnick Company",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81347"
+    },
+    {
+     "announced": "2018-11-15",
+     "announced_raw": "Nov. 15, 2018",
+     "title": "Simply Fresh Foods, Inc. recalls products after they were notified by McCain Foods that the corn used in their layer dip is being recalled due to potential Salmonella/Listeria monocytogenes contamination.",
+     "company": "Simply Fresh Foods, Inc.",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81392"
+    },
+    {
+     "announced": "2018-11-16",
+     "announced_raw": "Nov. 16 2018",
+     "title": "Cadence Gourmet LLC recalls products manufactured with vegetables from McCain Foods USA and currently under recall for potential Salmonella and/or Listeria monocytogenes contamination",
+     "company": "Cadence Gourmet LLC",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81438"
+    },
+    {
+     "announced": "2018-11-20",
+     "announced_raw": "Nov. 20, 2018",
+     "title": "Harvest Food Group recalls products due to potential contamination with Listeria monocytogenes or Salmonella.",
+     "company": "Harvest Food Group",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81345"
+    },
+    {
+     "announced": "2018-11-27",
+     "announced_raw": "Nov 27, 2018",
+     "title": "Mary's Harvest Fresh Foods, Inc. recalled Mary's Harvest Fiesta Corn and Kroger Southwest Sweet Potato Rice due to potential Salmonella or Listeria monocytogenes contamination",
+     "company": "Mary's Harvest Fresh Foods, Inc.",
+     "company_basis": "guessed from notice title",
+     "enforcement_url": "https://wayback.archive-it.org/7993/20191212054715/https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=81318"
+    }
+   ],
+   "columns": [
+    "Date",
+    "Title",
+    "Recall/Press Release",
+    "FDA Enforcement Report"
+   ]
+  },
+  {
+   "id": "nates-pasta-2025",
+   "archived": false,
+   "root": [
+    "Nate's Fine Foods, Inc."
+   ],
+   "hazard": "Listeria monocytogenes",
+   "root_basis": "On September 30, 2025, the supplier of the affected pasta, Nate's Fine Foods, Inc., expanded their recall (original recall date not stated on page).",
+   "openfda": {
+    "names_supplier": [
+     "Nate's Fine Foods"
+    ],
+    "ingredient": []
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/2025-recalls-prepared-pasta-meals-frozen-and-ready-eat-due-potential-listeria-monocytogenes",
+   "title": "2025 Recalls of Prepared Pasta Meals (Frozen and Ready-To-Eat) Due to Potential Listeria monocytogenes Contamination",
+   "current_as_of": "2025-10-10",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2025-09-30",
+     "announced_raw": "09/30/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/albertsons-companies-voluntarily-recalls-select-store-made-deli-items-containing-bowtie-pasta",
+     "notice_title": "Albertsons Companies",
+     "brands": [
+      "Albertsons Companies"
+     ],
+     "brand_text": "Albertsons Companies",
+     "product_text": "Bowtie Pasta Salads and Meals",
+     "products": [
+      "Bowtie Pasta Salads and Meals"
+     ],
+     "company": "Albertsons Companies",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-10-02",
+     "announced_raw": "10/02/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/update-albertsons-companies-voluntarily-recalls-select-store-made-deli-items-containing-bowtie-pasta",
+     "notice_title": "Albertsons Companies",
+     "brands": [
+      "Albertsons Companies"
+     ],
+     "brand_text": "Albertsons Companies",
+     "product_text": "Bowtie Pasta Salads and Meals",
+     "products": [
+      "Bowtie Pasta Salads and Meals"
+     ],
+     "company": "Albertsons Companies",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-10-02",
+     "announced_raw": "10/02/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/demers-food-group-voluntarily-recalls-select-scott-jons-shrimp-scampi-linguini-bowls-due-ingredient",
+     "notice_title": "Scott & Jon's",
+     "brands": [
+      "Scott & Jon's"
+     ],
+     "brand_text": "Scott & Jon's",
+     "product_text": "Shrimp Scampi with Linguini",
+     "products": [
+      "Shrimp Scampi with Linguini"
+     ],
+     "company": "Demers Food Group",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-10-03",
+     "announced_raw": "10/03/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/giant-eagle-recalls-smoked-mozzarella-pasta-salad-due-potential-listeria-monocytogenes-contamination",
+     "notice_title": "Giant Eagle",
+     "brands": [
+      "Giant Eagle"
+     ],
+     "brand_text": "Giant Eagle",
+     "product_text": "Smoked Mozzarella Pasta Salad",
+     "products": [
+      "Smoked Mozzarella Pasta Salad"
+     ],
+     "company": "Giant Eagle, Inc.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-10-04",
+     "announced_raw": "10/04/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/kroger-voluntarily-recalls-two-varieties-deli-pasta-salads-because-possible-health-risk",
+     "notice_title": "Kroger, Baker's, City Market, Dillons, Fred Meyer, Fry's, Gerbes, King Soopers, Payless, Ralphs and Smith's",
+     "brands": [
+      "Kroger",
+      "Baker's",
+      "City Market",
+      "Dillons",
+      "Fred Meyer",
+      "Fry's",
+      "Gerbes",
+      "King Soopers",
+      "Payless",
+      "Ralphs and Smith's"
+     ],
+     "brand_text": "Kroger, Baker's, City Market, Dillons, Fred Meyer, Fry's, Gerbes, King Soopers, Payless, Ralphs and Smith's",
+     "product_text": "Basil Pesto Bowtie Salad and Smoked Mozzarella Penne Salad",
+     "products": [
+      "Basil Pesto Bowtie Salad and Smoked Mozzarella Penne Salad"
+     ],
+     "company": "The Kroger Co.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2025-10-09",
+     "announced_raw": "10/09/2025",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/sprouts-farmers-market-recalling-smoked-mozzarella-pasta-salad-because-possible-health-risk",
+     "notice_title": "Sprouts",
+     "brands": [
+      "Sprouts"
+     ],
+     "brand_text": "Sprouts",
+     "product_text": "Smoked Mozzarella Pasta Salad",
+     "products": [
+      "Smoked Mozzarella Pasta Salad"
+     ],
+     "company": "Sprouts Farmers Market",
+     "company_basis": "table"
+    }
+   ],
+   "columns": [
+    "Company Announcement Date",
+    "Brand Name",
+    "Product Description",
+    "Company Name"
+   ],
+   "root_date_basis": "not stated on page; no table row from a root firm"
+  },
+  {
+   "id": "prosource-onions-2021",
+   "archived": false,
+   "root": [
+    "ProSource Produce LLC",
+    "Keeler Family Farms"
+   ],
+   "hazard": "Salmonella Oranienburg",
+   "root_date": "2021-10-20",
+   "root_basis": "On October 20, 2021, ProSource Produce LLC issued a company announcement. On October 22, 2021, Keeler Family Farms issued a company announcement.",
+   "openfda": {
+    "names_supplier": [
+     "ProSource",
+     "Keeler"
+    ],
+    "ingredient": []
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/2021-recalls-food-products-associated-onions-prosource-produce-llc-and-keeler-family-farms-due",
+   "title": "2021 Recalls of Food Products Associated with Onions from ProSource Produce LLC and Keeler Family Farms due to the Potential Risk of Salmonella",
+   "current_as_of": "2021-10-27",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2021-10-23",
+     "announced_raw": "10/23/2021",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/everyplate-issues-recall-notice-products-containing-onions-due-possible-health-risk",
+     "notice_title": "EveryPlate Issues Recall Notice for Products Containing Onions Due to Possible Health Risk",
+     "title": "EveryPlate",
+     "product_text": "Onions in Meal Kits",
+     "products": [
+      "Onions in Meal Kits"
+     ],
+     "company": "EveryPlate",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2021-10-23",
+     "announced_raw": "10/23/2021",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/hellofresh-issues-recall-notice-products-containing-onions-due-possible-health-risk",
+     "notice_title": "HelloFresh Issues Recall Notice for Products Containing Onions Due to Possible Health Risk",
+     "title": "HelloFresh",
+     "product_text": "Onions in Meal Kits",
+     "products": [
+      "Onions in Meal Kits"
+     ],
+     "company": "HelloFresh",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2021-10-23",
+     "announced_raw": "10/23/2021",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/potandon-produce-voluntarily-recalls-select-red-white-and-yellow-whole-onions-because-possible",
+     "notice_title": "Potandon Produce Voluntarily Recalls Select Red, White, and Yellow Whole Onions Because of Possible Health Risk",
+     "title": "Potandon Produce LLC",
+     "product_text": "Red, Yellow, and White Onions",
+     "products": [
+      "Red",
+      "Yellow",
+      "White Onions"
+     ],
+     "company": "Potandon Produce LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2021-10-26",
+     "announced_raw": "10/26/2021",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/potandon-produce-voluntarily-recalls-select-white-and-yellow-whole-onions-because-possible-health",
+     "notice_title": "Potandon Produce Voluntarily Recalls Select White and Yellow Whole Onions Because of Possible Health Risk",
+     "title": "Potandon Produce LLC",
+     "product_text": "Yellow and White Onions",
+     "products": [
+      "Yellow and White Onions"
+     ],
+     "company": "Potandon Produce LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2021-11-04",
+     "announced_raw": "11/04/2021",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/pier-c-produce-inc-recalls-2-lb-white-onions-product-mexico-because-possible-health-risk",
+     "notice_title": "Pier-C Produce Inc. Recalls 2 lb White Onions – Product of Mexico Because of Possible Health Risk",
+     "title": "Pier-C Produce Inc",
+     "product_text": "Whole White Onions",
+     "products": [
+      "Whole White Onions"
+     ],
+     "company": "Pier-C Produce Inc",
+     "company_basis": "table"
+    }
+   ],
+   "columns": [
+    "Date",
+    "Title",
+    "Product Description",
+    "Company Name",
+    "FDA Enforcement Report"
+   ]
+  },
+  {
+   "id": "rizo-lopez-2024",
+   "archived": false,
+   "root": [
+    "Rizo Lopez Foods, Inc."
+   ],
+   "hazard": "Listeria monocytogenes",
+   "root_date": "2024-01-11",
+   "root_basis": "voluntarily recalled one batch of Rizo Bros Aged Cotija Mexican Grating Cheese (8oz) on January 11, 2024.",
+   "openfda": {
+    "names_supplier": [
+     "Rizo"
+    ],
+    "ingredient": [
+     "cotija",
+     "queso fresco"
+    ]
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk",
+   "title": "2024 Recalls of Food Products Associated with Dairy Products from Rizo Lopez Foods, Inc. due to the Potential Risk of Listeria monocytogenes",
+   "current_as_of": "2024-02-12",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2024-02-07",
+     "announced_raw": "02/07/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/fresh-creative-foods-announces-voluntary-recall-dressings-and-taco-kit-due-risk-listeria-ingredient",
+     "notice_title": "Fresh Creative Foods Announces Voluntary Recall of Dressings and Taco Kit Due to Risk of Listeria in Ingredient From Cheese Supplier: Rizo-Lopez Foods, Inc.",
+     "brands": [
+      "Don Pancho",
+      "HEB",
+      "Trader Joe's"
+     ],
+     "brand_text": "Don Pancho, HEB, Trader Joe's",
+     "product_text": "Cilantro Lime Crema, Everything Sauce Fiesta, Cilantro Cotija dressing, Poblano Caesar dressing, Cilantro Dressing, Street Taco Express Meal Kit",
+     "products": [
+      "Cilantro Lime Crema",
+      "Everything Sauce Fiesta",
+      "Cilantro Cotija dressing",
+      "Poblano Caesar dressing",
+      "Cilantro Dressing",
+      "Street Taco Express Meal Kit"
+     ],
+     "company": "Fresh Creative Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-07",
+     "announced_raw": "02/07/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/simply-fresh-llc-voluntarily-recalls-rojos-black-bean-layer-dip-220oz-product-because-possible",
+     "notice_title": "Simply Fresh Llc. Voluntarily Recalls Rojos Black Bean Layer Dip 2/20oz Product Because of Possible Health Risk",
+     "brands": [
+      "Rojo's"
+     ],
+     "brand_text": "Rojo's",
+     "product_text": "Black Bean 6 Layer Dip",
+     "products": [
+      "Black Bean 6 Layer Dip"
+     ],
+     "company": "Simply Fresh LLC",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-07",
+     "announced_raw": "02/07/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/trader-joes-recalls-certain-products-containing-cotija-cheese-because-they-may-be-contaminated",
+     "notice_title": "Trader Joe's Recalls Certain Products Containing Cotija Cheese Because They May Be Contaminated With Listeria Monocytogenes",
+     "brands": [
+      "Trader Joe's"
+     ],
+     "brand_text": "Trader Joe's",
+     "product_text": "Chicken Enchiladas Verde, Cilantro Salad Dressing, Elote Chopped Salad Kit, Southwest Salad",
+     "products": [
+      "Chicken Enchiladas Verde",
+      "Cilantro Salad Dressing",
+      "Elote Chopped Salad Kit",
+      "Southwest Salad"
+     ],
+     "company": "Trader Joe's Company",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-08",
+     "announced_raw": "02/08/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/albertsons-companies-voluntarily-recalls-five-readymeals-and-store-made-taco-kits-containing",
+     "notice_title": "Albertsons, Safeway, Eagle, Carrs-Safeway, Pavilions, Vons, Randalls, Tom Thumb, Shaw's, Star Market, Lucky",
+     "brands": [
+      "Albertsons",
+      "Safeway",
+      "Eagle",
+      "Carrs-Safeway",
+      "Pavilions",
+      "Vons",
+      "Randalls",
+      "Tom Thumb",
+      "Shaw's",
+      "Star Market",
+      "Lucky"
+     ],
+     "brand_text": "Albertsons, Safeway, Eagle, Carrs-Safeway, Pavilions, Vons, Randalls, Tom Thumb, Shaw's, Star Market, Lucky",
+     "product_text": "Chicken Taco Kits and Meals",
+     "products": [
+      "Chicken Taco Kits and Meals"
+     ],
+     "company": "Albertsons Companies",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-08",
+     "announced_raw": "02/08/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/brightfarms-announces-voluntary-recall-southwest-chipotle-salad-kit-due-potential-risk-listeria",
+     "notice_title": "BrightFarms Announces Voluntary Recall of Southwest Chipotle Salad Kit Due to Potential Risk of Listeria Monocytogenes in Cheese From Supplier: Rizo Lopez Foods, Inc.",
+     "brands": [
+      "Bright Farms"
+     ],
+     "brand_text": "Bright Farms",
+     "product_text": "Bright Farms Southwest Chipotle Crunch Kit salad kit",
+     "products": [
+      "Bright Farms Southwest Chipotle Crunch Kit salad kit"
+     ],
+     "company": "BrightFarms, Inc.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-08",
+     "announced_raw": "02/08/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/fresh-express-issues-recall-limited-quantities-two-salad-kits-condiment-packs-containing-recalled",
+     "notice_title": "Fresh Express, marketside",
+     "brands": [
+      "Fresh Express",
+      "marketside"
+     ],
+     "brand_text": "Fresh Express, marketside",
+     "product_text": "Fresh Express Salsa! Ensalada Kit, Marketside Southwest Chopped Salad Kit",
+     "products": [
+      "Fresh Express Salsa! Ensalada Kit",
+      "Marketside Southwest Chopped Salad Kit"
+     ],
+     "company": "Fresh Express",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-08",
+     "announced_raw": "02/08/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/ready-pac-foods-inc-recalls-four-salad-kits-due-possible-health-risk-listeria-monocytogenes",
+     "notice_title": "Ready Pac Foods, Inc. Recalls Four Salad Kits Due to Possible Health Risk From Listeria Monocytogenes",
+     "brands": [
+      "Marketside",
+      "Ready Pac Bistro"
+     ],
+     "brand_text": "Marketside, Ready Pac Bistro",
+     "product_text": "Southwest Chopped Salad Kit, Bacon Ranch Crunch Kit, Fresh Mex Chopped Kit, Queso Crunch Salad Kit",
+     "products": [
+      "Southwest Chopped Salad Kit",
+      "Bacon Ranch Crunch Kit",
+      "Fresh Mex Chopped Kit",
+      "Queso Crunch Salad Kit"
+     ],
+     "company": "Ready Pac Foods, Inc.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-09",
+     "announced_raw": "02/09/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/braga-fresh-issues-voluntary-recall-marketside-bacon-ranch-crunch-chopped-salad-kit-due-containing",
+     "notice_title": "Marketside",
+     "brands": [
+      "Marketside"
+     ],
+     "brand_text": "Marketside",
+     "product_text": "Bacon Ranch Crunch Chopped Salad Kit",
+     "products": [
+      "Bacon Ranch Crunch Chopped Salad Kit"
+     ],
+     "company": "Braga Fresh",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-09",
+     "announced_raw": "02/09/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/dole-fresh-vegetables-inc-announces-voluntary-recall-limited-number-salad-kits-due-possible-health",
+     "notice_title": "Dole, Marketside, President's Choice",
+     "brands": [
+      "Dole",
+      "Marketside",
+      "President's Choice"
+     ],
+     "brand_text": "Dole, Marketside, President's Choice",
+     "product_text": "Salad kits",
+     "products": [
+      "Salad kits"
+     ],
+     "company": "Dole Fresh Vegetables, Inc.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-09",
+     "announced_raw": "02/09/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/fresh-ready-foods-voluntarily-recalls-four-torta-sandwiches-containing-cotija-cheese-distributed",
+     "notice_title": "Fresh and Ready, Sprig and Sprout, Jack and Olive",
+     "brands": [
+      "Fresh and Ready",
+      "Sprig and Sprout",
+      "Jack and Olive"
+     ],
+     "brand_text": "Fresh and Ready, Sprig and Sprout, Jack and Olive",
+     "product_text": "Torta sandwiches",
+     "products": [
+      "Torta sandwiches"
+     ],
+     "company": "Fresh and Ready Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-09",
+     "announced_raw": "02/09/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/stater-bros-markets-recalls-chicken-street-taco-kit-because-possible-health-risk",
+     "notice_title": "Stater Bros.",
+     "brands": [
+      "Stater Bros"
+     ],
+     "brand_text": "Stater Bros.",
+     "product_text": "Chicken Street Taco Kit",
+     "products": [
+      "Chicken Street Taco Kit"
+     ],
+     "company": "Stater Bros. Markets",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-09",
+     "announced_raw": "02/09/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/taylor-fresh-foods-voluntarily-recalls-marketside-bacon-ranch-crunch-salad-kit-made-ingredient",
+     "notice_title": "Marketside",
+     "brands": [
+      "Marketside"
+     ],
+     "brand_text": "Marketside",
+     "product_text": "Marketside Bacon Ranch Crunch Salad Kit",
+     "products": [
+      "Marketside Bacon Ranch Crunch Salad Kit"
+     ],
+     "company": "Taylor Fresh Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-09",
+     "announced_raw": "02/09/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/save-mart-lucky-and-lucky-california-stores-recall-service-deli-chicken-street-taco-kit-because",
+     "notice_title": "SaveMart",
+     "brands": [
+      "SaveMart"
+     ],
+     "brand_text": "SaveMart",
+     "product_text": "Chicken Street Taco Kit",
+     "products": [
+      "Chicken Street Taco Kit"
+     ],
+     "company": "The Save Mart Companies",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-10",
+     "announced_raw": "02/10/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/perfect-bite-co-issues-voluntary-recall-mexican-style-street-corn-bite-containing-cotija-cheese-due",
+     "notice_title": "The Perfect Bite Co.",
+     "brands": [
+      "The Perfect Bite Co"
+     ],
+     "brand_text": "The Perfect Bite Co.",
+     "product_text": "Mexican Style Street Corn Bites",
+     "products": [
+      "Mexican Style Street Corn Bites"
+     ],
+     "company": "The Perfect Bite Co.",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-12",
+     "announced_raw": "02/12/024",
+     "announced_basis": "corrected 3-digit year typo",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/rico-brand-recalls-enchilada-trays-due-possible-listeria-monocytogenes-contamination",
+     "notice_title": "Rico",
+     "brands": [
+      "Rico"
+     ],
+     "brand_text": "Rico",
+     "product_text": "Enchiladas",
+     "products": [
+      "Enchiladas"
+     ],
+     "company": "Rico Brand",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-12",
+     "announced_raw": "02/12/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/rizo-lopez-foods-and-fresh-creations-foods-along-fda-have-issued-recall-all-chicken-street-taco-meal",
+     "notice_title": "No Brand",
+     "brand_text": "No Brand",
+     "product_text": "Chicken Street Taco Kit",
+     "products": [
+      "Chicken Street Taco Kit"
+     ],
+     "company": "Sprouts Farmers Market",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-13",
+     "announced_raw": "02/13/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/mg-foods-voluntarily-recalls-ham-cotija-torta-sandwich-distributed-florida-due-possible-listeria",
+     "notice_title": "No Brand",
+     "brand_text": "No Brand",
+     "product_text": "Ham & Cotija Torta Sandwich on Telera Roll",
+     "products": [
+      "Ham & Cotija Torta Sandwich on Telera Roll"
+     ],
+     "company": "MG Foods",
+     "company_basis": "table"
+    },
+    {
+     "announced": "2024-02-14",
+     "announced_raw": "02/14/2024",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/bristol-farms-recalls-chicken-taco-kit-because-possible-health-risk",
+     "notice_title": "No Brand",
+     "brand_text": "No Brand",
+     "product_text": "Chicken Street Taco Kit",
+     "products": [
+      "Chicken Street Taco Kit"
+     ],
+     "company": "Bristol Farms",
+     "company_basis": "table"
+    }
+   ],
+   "columns": [
+    "Company Announcement Date",
+    "Brand(s)",
+    "Product Description",
+    "Company Name",
+    "FDA Enforcement Report (where available)"
+   ]
+  },
+  {
+   "id": "thomson-onions-2020",
+   "archived": false,
+   "root": [
+    "Thomson International, Inc."
+   ],
+   "hazard": "Salmonella Newport",
+   "root_date": "2020-08-01",
+   "root_basis": "On August 1, 2020, Thomson International, Inc. issued a company announcement.",
+   "openfda": {
+    "names_supplier": [
+     "Thomson International"
+    ],
+    "ingredient": []
+   },
+   "source": "https://www.fda.gov/safety/major-product-recalls/2020-recalls-food-products-associated-onions-thomson-international-inc-due-potential-risk-salmonella",
+   "title": "2020 Recalls of Food Products Associated with Onions from Thomson International, Inc. due to the Potential Risk of Salmonella",
+   "current_as_of": "2020-09-16",
+   "tables": 1,
+   "rows": [
+    {
+     "announced": "2020-07-31",
+     "announced_raw": "07/31/2020",
+     "title": "Emerald Fruit & Produce Inc.",
+     "product_text": "Onions",
+     "products": [
+      "Onions"
+     ],
+     "company": "Emerald Fruit & Produce Inc.",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=86207"
+    },
+    {
+     "announced": "2020-08-05",
+     "announced_raw": "08/05/2020",
+     "title": "Charlies Produce Anchorage",
+     "product_text": "White, Red, Yellow peeled onions",
+     "products": [
+      "White",
+      "Red",
+      "Yellow peeled onions"
+     ],
+     "company": "Triple B Corporation",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=86183"
+    },
+    {
+     "announced": "2020-08-06",
+     "announced_raw": "08/06/2020",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/giant-eagle-voluntarily-issued-august-1st-recall-onions-and-prepared-foods-using-onions-ingredient",
+     "notice_title": "Giant Eagle Voluntarily Issued August 1st Recall of Onions and Prepared Foods Using Onions as an Ingredient Due to Potential Salmonella Contamination",
+     "title": "Giant Eagle",
+     "product_text": "Onions and prepared products containing onions",
+     "products": [
+      "Onions and prepared products containing onions"
+     ],
+     "company": "Giant Eagle",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=86176"
+    },
+    {
+     "announced": "2020-08-06",
+     "announced_raw": "08/06/2020",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/taylor-farms-issues-recall-products-containing-onions-because-possible-health-risk",
+     "notice_title": "Taylor Farms Issues Recall of Products Containing Onions Because of Possible Health Risk",
+     "title": "Taylor Farms, Marketside",
+     "product_text": "Diced onions, salads, stir fry and mirepoix",
+     "products": [
+      "Diced onions",
+      "salads",
+      "stir fry and mirepoix"
+     ],
+     "company": "Taylor Farms Texas",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=86177"
+    },
+    {
+     "announced": "2020-08-10",
+     "announced_raw": "08/10/2020",
+     "title": "Lancaster Foods LLC",
+     "product_text": "Red Onions, Bulk",
+     "products": [
+      "Red Onions",
+      "Bulk"
+     ],
+     "company": "Lancaster Foods",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=183266"
+    },
+    {
+     "announced": "2020-08-10",
+     "announced_raw": "08/10/2020",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/progressive-produce-voluntarily-recalls-red-and-yellow-onions-because-possible-health-risk",
+     "notice_title": "Progressive Produce Voluntarily Recalls Red and Yellow Onions Because of Possible Health Risk",
+     "title": "Progressive Produce LLC",
+     "product_text": "Red and yellow onions",
+     "products": [
+      "Red and yellow onions"
+     ],
+     "company": "Progressive Produce LLC",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=86212"
+    },
+    {
+     "announced": "2020-08-11",
+     "announced_raw": "08/11/2020",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/spokane-produce-inc-issues-recall-products-containing-onions-because-possible-health-risk",
+     "notice_title": "Spokane Produce Inc. Issues Recall of Products Containing Onions Because of Possible Health Risk",
+     "title": "Saddlin' Up, Spokane Produce",
+     "product_text": "Salsa",
+     "products": [
+      "Salsa"
+     ],
+     "company": "Spokane Produce, Inc.",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=86216"
+    },
+    {
+     "announced": "2020-08-12",
+     "announced_raw": "08/12/2020",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/fred-meyer-recalls-cheese-dips-because-possible-health-risk",
+     "notice_title": "Fred Meyer Recalls Cheese Dips Because of Possible Health Risk",
+     "title": "Murray's Jarlsberg, Deli",
+     "product_text": "Cheese Dip",
+     "products": [
+      "Cheese Dip"
+     ],
+     "company": "Fred Meyer Stores",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=86203"
+    },
+    {
+     "announced": "2020-08-12",
+     "announced_raw": "08/12/2020",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/frys-food-stores-recalls-cheese-dips-because-possible-health-risk",
+     "notice_title": "Fry's Food Stores Recalls Cheese Dips Because of Possible Health Risk",
+     "title": "Murray's Jarlsberg, Deli",
+     "product_text": "Cheese Dip",
+     "products": [
+      "Cheese Dip"
+     ],
+     "company": "Fry's Food Stores",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=86203"
+    },
+    {
+     "announced": "2020-08-12",
+     "announced_raw": "08/12/2020",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/kroger-recalls-cheese-dips-because-possible-health-risk",
+     "notice_title": "Kroger Recalls Cheese Dips Because of Possible Health Risk",
+     "title": "Murray's Jarlsberg, Deli",
+     "product_text": "Cheese Dip",
+     "products": [
+      "Cheese Dip"
+     ],
+     "company": "Kroger",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=86203"
+    },
+    {
+     "announced": "2020-08-12",
+     "announced_raw": "08/12/2020",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/kroger-delta-division-recalls-cheese-dips-because-possible-health-risk",
+     "notice_title": "Kroger Delta Division Recalls Cheese Dips Because of Possible Health Risk",
+     "title": "Murray's Jarlsberg, Deli",
+     "product_text": "Cheese Dip",
+     "products": [
+      "Cheese Dip"
+     ],
+     "company": "Kroger Delta Division",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=86203"
+    },
+    {
+     "announced": "2020-08-12",
+     "announced_raw": "08/12/2020",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/kroger-mid-atlantic-recalls-cheese-dips-because-possible-health-risk",
+     "notice_title": "Kroger Mid-Atlantic Recalls Cheese Dips Because of Possible Health Risk",
+     "title": "Murray's Jarlsberg, Deli",
+     "product_text": "Cheese Dip",
+     "products": [
+      "Cheese Dip"
+     ],
+     "company": "Kroger Mid-Atlantic",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=86203"
+    },
+    {
+     "announced": "2020-08-12",
+     "announced_raw": "08/12/2020",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/smiths-recalls-cheese-dips-because-possible-health-risk",
+     "notice_title": "Smith's Recalls Cheese Dips Because of Possible Health Risk",
+     "title": "Murray's Jarlsberg, Deli",
+     "product_text": "Cheese Dip",
+     "products": [
+      "Cheese Dip"
+     ],
+     "company": "Smith's",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=86203"
+    },
+    {
+     "announced": "2020-08-19",
+     "announced_raw": "08/19/2020",
+     "notice_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/urgent-onion-recall-notification",
+     "notice_title": "Urgent Onion Recall Notification",
+     "title": "Hello Fresh",
+     "product_text": "Onions",
+     "products": [
+      "Onions"
+     ],
+     "company": "HelloFresh",
+     "company_basis": "table",
+     "enforcement_url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=183246"
+    }
+   ],
+   "columns": [
+    "Date",
+    "Title",
+    "Product Description",
+    "Company Name",
+    "FDA Enforcement Report"
+   ]
+  }
+ ]
+}

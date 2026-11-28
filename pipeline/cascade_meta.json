@@ -1,0 +1,294 @@
+{
+ "_comment": "Hand-curated per cascade. Keys are cached page slugs. root/hazard/root_date come from the page itself; root_basis quotes it. If root_date is null, parse_fda.py uses the earliest table row from a root firm and says so.",
+ "2019-recalls-vegetable-products-associated-mann-packing-co-inc-due-potential-risk-listeria": {
+  "id": "mann-packing-2019",
+  "root": [
+   "Mann Packing Co., Inc."
+  ],
+  "hazard": "Listeria monocytogenes",
+  "root_date": null,
+  "root_basis": "Page title names Mann Packing Co., Inc.",
+  "openfda": {
+   "names_supplier": [
+    "Mann Packing"
+   ],
+   "ingredient": []
+  }
+ },
+ "2020-recalls-food-products-associated-onions-thomson-international-inc-due-potential-risk-salmonella": {
+  "id": "thomson-onions-2020",
+  "root": [
+   "Thomson International, Inc."
+  ],
+  "hazard": "Salmonella Newport",
+  "root_date": "2020-08-01",
+  "root_basis": "On August 1, 2020, Thomson International, Inc. issued a company announcement.",
+  "openfda": {
+   "names_supplier": [
+    "Thomson International"
+   ],
+   "ingredient": []
+  }
+ },
+ "2021-recalls-food-products-associated-onions-prosource-produce-llc-and-keeler-family-farms-due": {
+  "id": "prosource-onions-2021",
+  "root": [
+   "ProSource Produce LLC",
+   "Keeler Family Farms"
+  ],
+  "hazard": "Salmonella Oranienburg",
+  "root_date": "2021-10-20",
+  "root_basis": "On October 20, 2021, ProSource Produce LLC issued a company announcement. On October 22, 2021, Keeler Family Farms issued a company announcement.",
+  "openfda": {
+   "names_supplier": [
+    "ProSource",
+    "Keeler"
+   ],
+   "ingredient": []
+  }
+ },
+ "2022-recalls-food-products-associated-peanut-butter-jm-smucker-company-due-potential-risk-salmonella": {
+  "id": "jif-peanut-butter-2022",
+  "root": [
+   "J.M. Smucker Company"
+  ],
+  "hazard": "Salmonella Senftenberg",
+  "root_date": null,
+  "root_basis": "J.M. Smucker Company has voluntarily recalled certain Jif brand peanut butter products (date not stated on page).",
+  "openfda": {
+   "names_supplier": [
+    "Smucker",
+    "Jif"
+   ],
+   "ingredient": []
+  }
+ },
+ "2023-recalls-food-products-associated-cantaloupes-due-potential-risk-salmonella": {
+  "id": "cantaloupe-2023",
+  "root": [
+   "Sofia Produce, LLC dba TruFresh",
+   "Crown Jewels Produce",
+   "Pacific Trellis Fruit dba Dulcinea"
+  ],
+  "hazard": "Salmonella Sundsvall",
+  "root_date": "2023-11-09",
+  "root_basis": "On 11/9/2023, 11/16/2023 and 11/22/2023, Sofia Produce, LLC dba TruFresh issued company announcements. On 11/22/2023, Crown Jewels Produce issued a company announcement. On 11/24/2023, Pacific Trellis Fruit dba Dulcinea issued a company announcement.",
+  "openfda": {
+   "names_supplier": [
+    "TruFresh",
+    "Sofia Produce",
+    "Crown Jewels",
+    "Dulcinea",
+    "Pacific Trellis",
+    "Malichita"
+   ],
+   "ingredient": [
+    "cantaloupe"
+   ]
+  }
+ },
+ "2024-recalls-food-products-associated-americanslicer-whole-cucumbers-grown-agrotato-sa-de-cv-sonora": {
+  "id": "agrotato-cucumbers-2024",
+  "root": [
+   "Agrotato, S.A. de C.V."
+  ],
+  "hazard": "Salmonella Typhimurium",
+  "root_date": "2024-11-27",
+  "root_basis": "On November 27, 2024, SunFed Produce initiated a voluntary recall of all sizes of American/slicer cucumbers that were grown by Agrotato, S.A. de C.V. (the grower itself issued no recall on this page).",
+  "openfda": {
+   "names_supplier": [
+    "Agrotato"
+   ],
+   "ingredient": [
+    "cucumber",
+    "cucumbers"
+   ]
+  }
+ },
+ "2024-recalls-food-products-associated-dairy-products-rizo-lopez-foods-inc-due-potential-risk": {
+  "id": "rizo-lopez-2024",
+  "root": [
+   "Rizo Lopez Foods, Inc."
+  ],
+  "hazard": "Listeria monocytogenes",
+  "root_date": "2024-01-11",
+  "root_basis": "voluntarily recalled one batch of Rizo Bros Aged Cotija Mexican Grating Cheese (8oz) on January 11, 2024.",
+  "openfda": {
+   "names_supplier": [
+    "Rizo"
+   ],
+   "ingredient": [
+    "cotija",
+    "queso fresco"
+   ]
+  }
+ },
+ "2025-recalls-cucumbers-associated-bedner-growers-inc-boynton-beach-florida-due-potential-risk": {
+  "id": "bedner-cucumbers-2025",
+  "root": [
+   "Bedner Growers, Inc."
+  ],
+  "hazard": "Salmonella",
+  "root_date": "2025-05-19",
+  "root_basis": "On May 19, 2025, Bedner Growers, Inc., recalled cucumbers sold directly to consumers at Bedner's Farm Fresh Market and to its wholesale distributor.",
+  "openfda": {
+   "names_supplier": [
+    "Bedner"
+   ],
+   "ingredient": [
+    "cucumber",
+    "cucumbers"
+   ]
+  }
+ },
+ "2025-recalls-frozen-shrimp-products-associated-cesium-137-contamination-pt-bahari-makmur-sejati-due": {
+  "id": "bms-shrimp-2025",
+  "root": [
+   "PT. Bahari Makmur Sejati"
+  ],
+  "hazard": "Cesium-137",
+  "root_date": null,
+  "root_basis": "Page title: Cesium-137 contamination from PT. Bahari Makmur Sejati (doing business as BMS Foods).",
+  "openfda": {
+   "names_supplier": [
+    "Bahari",
+    "BMS Foods"
+   ],
+   "ingredient": [
+    "Cesium"
+   ]
+  }
+ },
+ "2025-recalls-prepared-pasta-meals-frozen-and-ready-eat-due-potential-listeria-monocytogenes": {
+  "id": "nates-pasta-2025",
+  "root": [
+   "Nate's Fine Foods, Inc."
+  ],
+  "hazard": "Listeria monocytogenes",
+  "root_date": null,
+  "root_basis": "On September 30, 2025, the supplier of the affected pasta, Nate's Fine Foods, Inc., expanded their recall (original recall date not stated on page).",
+  "openfda": {
+   "names_supplier": [
+    "Nate's Fine Foods"
+   ],
+   "ingredient": []
+  }
+ },
+ "2026-recalls-food-products-associated-fresh-jalapenos-sinaloa-mexico-and-distributed-coast-citrus": {
+  "id": "jalapenos-2026",
+  "root": [
+   "Coast Citrus Distributors"
+  ],
+  "hazard": "Salmonella Javiana",
+  "root_date": "2026-07-22",
+  "root_basis": "On July 22, 2026, Coast Citrus Distributors initiated a limited recall of jalapeño peppers packaged in bulk generic Coast Tropical packaging.",
+  "openfda": {
+   "names_supplier": [
+    "Coast Citrus"
+   ],
+   "ingredient": [
+    "jalapeno"
+   ]
+  }
+ },
+ "2026-recalls-food-products-associated-powdered-milk-california-dairies-inc-due-potential-salmonella": {
+  "id": "california-dairies-milk-2026",
+  "root": [
+   "California Dairies Inc."
+  ],
+  "hazard": "Salmonella",
+  "root_date": "2026-04-20",
+  "root_basis": "On April 20, 2026, California Dairies Inc., recalled bulk powdered milk and buttermilk distributed to multiple wholesale distributors and manufacturers.",
+  "openfda": {
+   "names_supplier": [
+    "California Dairies"
+   ],
+   "ingredient": [
+    "powdered milk",
+    "milk powder",
+    "dry milk"
+   ]
+  }
+ },
+ "recalls-associated-almarks-recall-hard-boiled-egg-products": {
+  "id": "almark-eggs-2019",
+  "root": [
+   "Almark Foods"
+  ],
+  "hazard": "Listeria monocytogenes",
+  "root_date": null,
+  "title_is_brand": true,
+  "root_basis": "Page title: Recalls associated with Almark's recall of hard-boiled egg products.",
+  "openfda": {
+   "names_supplier": [
+    "Almark"
+   ],
+   "ingredient": [
+    "hard-boiled egg",
+    "hard boiled egg"
+   ]
+  }
+ },
+ "2016-frozen-vegetable-products-listeria-monocytogenes": {
+  "id": "crf-frozen-veg-2016",
+  "root": [
+   "CRF Frozen Foods"
+  ],
+  "hazard": "Listeria monocytogenes",
+  "root_date": null,
+  "root_basis": "Archived page; first rows are CRF Frozen Foods recall notices.",
+  "openfda": {
+   "names_supplier": [
+    "CRF"
+   ],
+   "ingredient": []
+  }
+ },
+ "2017-dkh-cheese-recalls-listeria-monocytogenes-contamination": {
+  "id": "dkh-cheese-2017",
+  "root": [
+   "Deutsch Kase Haus, LLC"
+  ],
+  "hazard": "Listeria monocytogenes",
+  "root_date": null,
+  "root_basis": "Deutsch Kase Haus, LLC of Middlebury, Ind. has announced a voluntary nationwide recall on various cheese products (date not stated on page).",
+  "openfda": {
+   "names_supplier": [
+    "Deutsch Kase",
+    "DKH"
+   ],
+   "ingredient": []
+  }
+ },
+ "2017-vegetableproduce-recalls-associated-mann-packing-listeria-monocytogenes": {
+  "id": "mann-packing-2017",
+  "root": [
+   "Mann Packing"
+  ],
+  "hazard": "Listeria monocytogenes",
+  "root_date": null,
+  "root_basis": "Archived page title: Vegetable/Produce Recalls Associated with Mann Packing.",
+  "openfda": {
+   "names_supplier": [
+    "Mann Packing"
+   ],
+   "ingredient": []
+  }
+ },
+ "2018-mccain-foods-product-recalls": {
+  "id": "mccain-2018",
+  "root": [
+   "McCain Foods USA, Inc."
+  ],
+  "hazard": "Salmonella and Listeria monocytogenes",
+  "root_date": "2018-10-14",
+  "root_basis": "On October 14th, McCain Foods initiated a recall of their products out of an abundance of caution. (Year from page context: 2018.)",
+  "openfda": {
+   "names_supplier": [
+    "McCain"
+   ],
+   "ingredient": []
+  }
+ },
+ "_comment_openfda": "openfda.names_supplier: terms that name the root supplier (a match in reason_for_recall is documented by the record). openfda.ingredient: generic terms (a match is only 'suspected'). ASCII only: openFDA rejects non-ASCII search terms."
+}

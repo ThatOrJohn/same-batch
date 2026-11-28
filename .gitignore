@@ -7,3 +7,4 @@ node_modules/
 
 # local Relate stores
 *.rl
+data/cache/

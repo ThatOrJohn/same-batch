@@ -1,0 +1,14 @@
+{
+ "_comment": "Brand -> retailer, only for well-established store brands (CLAUDE.md rule). Matched by names.key(). Add an entry only with a public basis.",
+ "brands": [
+  {"brand": "Marketside", "retailer": "Walmart", "basis": "Walmart private label"},
+  {"brand": "Freshness Guaranteed", "retailer": "Walmart", "basis": "Walmart private label"},
+  {"brand": "H-E-B", "retailer": "H-E-B", "basis": "H-E-B house brand (FDA tables also write HEB)"},
+  {"brand": "Trader Joe's", "retailer": "Trader Joe's", "basis": "Trader Joe's sells under its own name"},
+  {"brand": "Sprouts", "retailer": "Sprouts", "basis": "Sprouts Farmers Market house brand"},
+  {"brand": "Sprouts Farmers Market", "retailer": "Sprouts", "basis": "retailer name used as brand on FDA table"},
+  {"brand": "Whole Foods Market", "retailer": "Whole Foods Market", "basis": "Whole Foods house brand"},
+  {"brand": "Albertsons", "retailer": "Albertsons", "basis": "Albertsons Companies banner"},
+  {"brand": "Star Market", "retailer": "Albertsons", "basis": "Albertsons Companies banner"}
+ ]
+}

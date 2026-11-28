@@ -1,0 +1,18 @@
+{
+ "_comment": "Hand-checked package details from linked notices/PDFs, plus entity matches. firm/product must match the FDA table text (compared by names.key). Matches we infer are status 'suspected'.",
+ "packages": [
+  {"firm": "Fresh Creative Foods", "product": "Poblano Caesar dressing", "brand": "H-E-B", "size": "12 oz bottle",
+   "upc": "41220.94807", "use_by": ["2024-01-14", "2024-03-31"], "date_location": "Below label on bottle",
+   "source": "https://www.fda.gov/media/176078/download"},
+  {"firm": "Fresh Creative Foods", "product": "Cilantro Dressing", "brand": "Trader Joe's", "size": "12 oz bottle",
+   "upc": "00003.64201", "use_by": ["2024-02-19", "2024-05-14"], "date_location": "Below label on bottle",
+   "source": "https://www.fda.gov/media/176078/download"}
+ ],
+ "same_as": [
+  {"a_firm": "Trader Joe's Company", "a_product": "Cilantro Salad Dressing",
+   "b_firm": "Fresh Creative Foods", "b_product": "Cilantro Dressing", "status": "suspected",
+   "basis": "TJ SKU 36420 appears inside FCF UPC 00003.64201",
+   "source": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/trader-joes-recalls-certain-products-containing-cotija-cheese-because-they-may-be-contaminated",
+   "source_b": "https://www.fda.gov/media/176078/download"}
+ ]
+}

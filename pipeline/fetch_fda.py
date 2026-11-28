@@ -1,0 +1,60 @@
+"""Fetch the FDA Major Product Recalls index and every cascade page it links.
+
+Raw HTML goes to data/cache/fda/ (gitignored); parse_fda.py turns it into data.
+Standard library only. Usage: python3 -I pipeline/fetch_fda.py [--archived]
+--archived also fetches the four pre-2019 pages that FDA links on archive-it.org.
+"""
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CACHE = os.path.join(ROOT, "data", "cache", "fda")
+INDEX = "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls"
+UA = "same-batch-pipeline/0.1 (+https://github.com/ThatOrJohn/same-batch)"
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:  # network blips: retry, then fail loudly
+            if attempt == 2:
+                raise RuntimeError(f"{url}: {e}") from e
+            time.sleep(2 * (attempt + 1))
+
+
+def slug(url):
+    return re.sub(r"[^a-z0-9-]", "", url.rstrip("/").rsplit("/", 1)[-1].lower())[:120]
+
+
+def main():
+    archived = "--archived" in sys.argv
+    os.makedirs(CACHE, exist_ok=True)
+    index = get(INDEX)
+    open(os.path.join(CACHE, "_index.html"), "w").write(index)
+    urls = sorted({"https://www.fda.gov" + h for h in
+                   re.findall(r'href="(/safety/major-product-recalls/[^"#?]+)"', index)})
+    if archived:
+        urls += sorted(set(re.findall(
+            r'href="(https://wayback\.archive-it\.org/7993/\d+/https://www\.fda\.gov/safety/major-product-recalls/[^"]+)"',
+            index)))
+    manifest = []
+    for u in urls:
+        html = get(u)
+        name = slug(u) + ".html"
+        open(os.path.join(CACHE, name), "w").write(html)
+        manifest.append({"url": u, "file": name, "archived": "archive-it.org" in u, "bytes": len(html)})
+        print(f"{len(html):>7}  {u}")
+        time.sleep(1)  # be polite to fda.gov
+    json.dump({"index": INDEX, "fetched": time.strftime("%Y-%m-%d"), "pages": manifest},
+              open(os.path.join(CACHE, "_manifest.json"), "w"), indent=1)
+    print(f"{len(manifest)} pages")
+
+
+main()

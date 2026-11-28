@@ -1,0 +1,33 @@
+
+## rizo-lopez-2024: seed 18 rows, page 18 rows (page current as of 2024-02-12)
+  BRANDS     2024-02-08 Albertsons Companies: seed ['Albertsons'] vs page ['Albertsons', 'Safeway', 'Eagle', 'Carrs-Safeway', 'Pavilions', 'Vons', 'Randalls', 'Tom Thumb', "Shaw's", 'Star Market', 'Lucky']
+  BRANDS     2024-02-08 BrightFarms: seed [] vs page ['Bright Farms']
+  BRANDS     2024-02-08 Fresh Express: seed ['Marketside'] vs page ['Fresh Express', 'marketside']
+  BRANDS     2024-02-08 Ready Pac Foods: seed [] vs page ['Marketside', 'Ready Pac Bistro']
+  BRANDS     2024-02-09 Dole Fresh Vegetables: seed [] vs page ['Dole', 'Marketside', "President's Choice"]
+  BRANDS     2024-02-09 Fresh and Ready Foods: seed [] vs page ['Fresh and Ready', 'Sprig and Sprout', 'Jack and Olive']
+  BRANDS     2024-02-09 The Save Mart Companies: seed ['Save Mart'] vs page ['SaveMart']
+  BRANDS     2024-02-10 The Perfect Bite Co.: seed [] vs page ['The Perfect Bite Co']
+  BRANDS     2024-02-12 Rico Brand: seed [] vs page ['Rico']
+  BRANDS     2024-02-12 Sprouts Farmers Market: seed ['Sprouts'] vs page []
+  BRANDS     2024-02-14 Bristol Farms: seed ['Bristol Farms'] vs page []
+
+## agrotato-cucumbers-2024: seed 11 rows, page 11 rows (page current as of 2024-12-11)
+  SEED ONLY  2024-11-29 Baloian Farms
+  PAGE ONLY  2024-11-29 Baloian Farms of Arizonia Co., Inc: Whole Fresh American Cucumbers
+  BRANDS     2024-12-04 JFE Franchising: seed ['Snowfox'] vs page ['Snowfruit', 'Snowfox']
+  BRANDS     2024-12-09 Reser's Fine Foods: seed ['Sprouts'] vs page ['Sprouts Farmers Market']
+
+## bedner-cucumbers-2025: seed 9 rows, page 9 rows (page current as of 2025-05-28)
+  SEED ONLY  2025-05-26 Supreme Produce
+  PAGE ONLY  2025-05-26 Supreme Service Solutions, LLC.: Fresh cucumbers and salad and vegetable trays containing fresh cucumbe
+  BRANDS     2025-05-21 Big Y Foods: seed ['Big Y'] vs page ['Big Y Foods']
+  BRANDS     2025-05-22 Albertsons Companies: seed ['Albertsons', 'Star Market'] vs page ['Ready to Eat and Star Market']
+  BRANDS     2025-05-23 JFE Franchising: seed ['Snowfox'] vs page ['Snowfruit & Snowfox']
+
+## cantaloupe-2023: seed 6 rows, page 6 rows (page current as of 2023-12-13)
+  BRANDS     2023-11-22 CF Dallas: seed ['RaceTrac', 'Freshness Guaranteed'] vs page ['Rac Trac', 'Freshness Guaranteed']
+
+## jalapenos-2026: seed 5 rows, page 5 rows (page current as of 2026-08-20)
+
+ {'match': 47, 'seed_only': 2, 'page_only': 2, 'brand_diff': 17}
