@@ -73,6 +73,7 @@ p { text-wrap: pretty; }
 .shared-code ol { margin: .4rem 0 0; padding-left: 1.2rem; }
 .shared-code .demo-tag { margin-right: .5rem; }
 #cart-status { scroll-margin-top: 1rem; }
+#cart-status:focus { outline: none; }
 .selection-label { justify-self: start; font-size: .78rem; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 #browse-reasons { justify-self: start; width: 100%; text-align: left; }
 #browse-reasons[aria-expanded="true"] { border-color: var(--accent); }
