@@ -2,6 +2,11 @@ import { setupRecallMap, packageSummary } from "./recall-map.js";
 import { SQ } from "./site-queries.js";
 import { barcodeLookup, decodePhoto, openFoodFactsProductUrl } from "./barcode.js";
 
+// Touch browsers can activate a bar without giving it focus.
+document.querySelector(".coverage-bars").addEventListener("click", event => {
+  event.target.closest("button")?.focus();
+});
+
 // ---- worker RPC ------------------------------------------------------------
 const worker = new Worker("./db-worker.js", { type: "module" });
 const pending = new Map();

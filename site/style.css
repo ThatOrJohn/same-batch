@@ -60,10 +60,33 @@ p { text-wrap: pretty; }
 .mast-row a:hover { text-decoration: underline; }
 .mast-row .mast-scope a { color: var(--doc); text-decoration: underline; padding-inline: .2em; }
 .mast-status { background: var(--card); border-top: 1px solid var(--line); }
-.freshness { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: .78rem;
+.freshness { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.5rem; font-size: .78rem;
   color: var(--muted); margin-block: 0; padding-block: .45rem; }
-.freshness div { display: flex; flex-wrap: wrap; gap: .1rem .55rem; }
+.freshness > div { display: flex; flex-wrap: wrap; gap: .1rem .55rem; }
 .freshness dd { margin: 0; color: var(--ink); }
+.freshness .coverage { display: grid; gap: 0; inline-size: min(18rem, 100%); margin-inline-start: auto; }
+.coverage dd { display: grid; min-inline-size: 0; }
+.coverage-range { display: flex; justify-content: space-between; gap: .25rem; font-size: .69rem; }
+.coverage-bars { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
+.coverage-bin { position: relative; flex: 1; height: 1.55rem; min-block-size: 0; border: 0;
+  background: transparent; padding: 0; }
+.coverage-bin::before { content: ""; position: absolute; inset: auto 12% 0; height: var(--height);
+  background: var(--accent); }
+.coverage-tip { display: none; position: absolute; z-index: 2; inset-block-end: 100%;
+  inset-inline-start: 50%; transform: translateX(-50%); padding: .15rem .45rem;
+  background: var(--ink); color: var(--bg); font: .75rem/1.5 var(--mono); white-space: nowrap; }
+.coverage-bin:nth-child(-n+3) .coverage-tip { inset-inline-start: 0; transform: none; }
+.coverage-bin:last-child .coverage-tip, .coverage-bin:nth-last-child(2) .coverage-tip {
+  inset-inline-start: auto; inset-inline-end: 0; transform: none; }
+.coverage-bin:focus .coverage-tip { display: block; }
+@media (hover: hover) {
+  .coverage-bars:has(:hover) .coverage-tip { display: none; }
+  .coverage-bars .coverage-bin:hover .coverage-tip { display: block; }
+}
+@media (max-width: 50rem) {
+  .freshness { display: grid; }
+  .freshness .coverage { margin-inline-start: 0; }
+}
 time, code { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .status { font-size: .75rem; color: var(--muted); margin: .6rem 0 0; }
 .status.bad, .bad { color: var(--accent); font-weight: 600; }

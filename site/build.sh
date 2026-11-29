@@ -10,6 +10,7 @@ cp site/how-it-works.{html,css,js} "$OUT/"
 cp site/style.css site/app.js site/barcode.js site/site-queries.js site/recall-map.js site/recall-reasons.js site/cascade-graph.js site/cascade-layout.mjs site/distribution-map.js site/db-worker.js "$OUT/"
 # Render freshness in the initial HTML, independently of the browser graph cache.
 python3 -I - <<'PYBUILD'
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
@@ -42,8 +43,41 @@ name = (f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(company
         else escape(company))
 recent = f"{name} · {stamp_html(day)}" if company else stamp_html(day)
 
+# Count the dated Recall nodes from the same records that populate the graph.
+recalls = json.loads(Path("pipeline/load_params.json").read_text())["recalls"]
+dates = [r["announced"] for r in recalls if r.get("announced")]
+years = Counter(int(date[:4]) for date in dates)
+coverage_title = "Recall notices by year"
+bars = []
+date_range = "No dated notices"
+if years:
+    date_range = f"{stamp_html(min(dates))} – {stamp_html(max(dates))}"
+    first, last = min(years), max(years)
+    # Use calendar-aligned intervals (1, 2, 5, 10, 20, 50, …), capped at 12 bars.
+    scale = 1
+    while last // (5 * scale) - first // (5 * scale) + 1 > 12:
+        scale *= 10
+    width = next(w for w in (scale, 2 * scale, 5 * scale) if last // w - first // w + 1 <= 12)
+    if width > 1:
+        coverage_title = f"Recall notices · {width}-year intervals"
+    bins = Counter()
+    for year, count in years.items():
+        bins[year // width * width] += count
+    peak = max(bins.values())
+    for start in range(first // width * width, last + 1, width):
+        count = bins[start]
+        lo, hi = max(first, start), min(last, start + width - 1)
+        period = str(lo) if lo == hi else f"{lo}–{hi}"
+        label = f"{period} · {count} {'notice' if count == 1 else 'notices'}"
+        bars.append(f'<button type="button" class="coverage-bin" aria-label="{label}" '
+                    f'style="--height:{100 * count / peak:.2f}%">'
+                    f'<span class="coverage-tip" aria-hidden="true">{label}</span></button>')
+
 html = Path("site/index.html").read_text()
 html = (html.replace("<!--checked-time-->", stamp_html(checked))
+        .replace("<!--coverage-title-->", coverage_title)
+        .replace("<!--coverage-bars-->", "".join(bars))
+        .replace("<!--coverage-range-->", date_range)
         .replace("<!--latest-recall-date-->", stamp_html(day))
         .replace("<!--latest-recall-->", recent))
 Path("_site/index.html").write_text(html)
