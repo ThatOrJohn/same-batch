@@ -7,6 +7,7 @@
 <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark"; } catch {}</script>
 <title>FDA Major Product Recalls Explorer · Same Batch</title>
 <meta name="description" content="Trace how one recalled ingredient reached products sold under different brands and stores, from FDA's Major Product Recalls tables, in a graph that runs in your browser.">
+<script>try { if (localStorage.getItem("hide-demo")) document.documentElement.classList.add("demo-hidden"); } catch {}</script>
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.js"></script>
 </head>
@@ -35,6 +36,7 @@
         <p>When one supplier's ingredient is recalled and other companies used it, FDA lists the follow-on recalls together as a <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls" target="_blank" rel="noopener">Major Product Recall</a><sup><a href="#fn-major" id="fn-major-ref" aria-describedby="fn-major-label">*</a></sup>. Choose one to see which companies and products it reached.</p>
         <aside class="demo-card" aria-labelledby="demo-title">
           <span class="demo-tag">Demo</span>
+          <button type="button" id="demo-hide" class="demo-hide quiet" aria-label="Hide demo" title="Hide demo. You can bring it back from Check your cart.">×</button>
           <div>
             <strong id="demo-title">One barcode, two recalls</strong>
             <p>Walmart's Marketside cucumber slices share the code <code>62969</code> across two FDA notices. See why the date code matters.</p>
@@ -121,7 +123,7 @@
     <details id="cart" class="tool">
       <summary><span class="tool-name">Check your cart</span><span class="tool-desc">Search a product name, UPC, PLU or lot code, or scan a barcode</span></summary>
       <div class="tool-body">
-        <p class="hint">Search FDA cascade products, reviewed package notices and food enforcement reports.</p>
+        <p class="hint">Search FDA cascade products, reviewed package notices and food enforcement reports. <button type="button" id="demo-show" class="link-button">Show the demo</button></p>
         <form id="cart-form" class="row" role="search">
           <label class="grow">Search
             <input id="cart-q" type="search" placeholder="Try dressing or 62969" autocomplete="off" spellcheck="false">

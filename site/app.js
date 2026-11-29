@@ -499,6 +499,23 @@ cartInput.addEventListener("input", () => {
   showScan(null);
   setCartStatus("");
 });
+// Hide the demo card for good (remembered in this browser); "Show the demo" in the cart tool brings it back.
+{
+  const root = document.documentElement;
+  const set = (hidden) => {
+    root.classList.toggle("demo-hidden", hidden);
+    try { hidden ? localStorage.setItem("hide-demo", "1") : localStorage.removeItem("hide-demo"); } catch {}
+  };
+  document.getElementById("demo-hide").addEventListener("click", () => {
+    set(true);
+    document.querySelector(".map-selection button:not([disabled])")?.focus({ preventScroll: true });
+  });
+  document.getElementById("demo-show").addEventListener("click", () => {
+    set(false);
+    document.getElementById("try-cart").scrollIntoView({ block: "center" });
+    document.getElementById("try-cart").focus({ preventScroll: true });
+  });
+}
 document.getElementById("try-cart").addEventListener("click", async () => {
   const tool = document.getElementById("cart");
   openTool(tool.id);
