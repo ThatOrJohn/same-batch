@@ -27,20 +27,23 @@ The submission deadline is Friday, December 11, 2026 at 8:00 PM Central (6:00 PM
 - [x] Put a **Try 62969** action near the opening graph. Open Check your cart with that code, show the two Marketside notices and their different date and distribution limits, and use the existing product trace to open the cascade.
 - [x] Show which field matched and put the notice link next to its lot or date limits. Distinguish exact package codes from text hits and use “No match in the records searched” for empty results. Add reviewed package notices where they improve a specific shopper example.
 - [x] Keep each `62969` result’s package limits and source visible when its product opens in the graph. Check the two notice traces, search states, focus handoff, and documented and suspected evidence with the real Relate WASM queries at compact and desktop widths in a DOM harness.
-- [ ] Run the guided flow on a cold load and a repeat visit in mobile Safari and Chrome. Check keyboard navigation, scrolling to the graph, and whether the worker reopens the OPFS store on the repeat visit.
+- [x] Verify on the deployed site that both `62969` traces open the correct notice evidence, keyboard activation moves focus to the graph, and a repeat visit reopens the OPFS store in the desktop in-app browser.
+- [ ] Repeat the guided flow on mobile Safari and Chrome, including scrolling to the graph and reopening the OPFS store.
 
 ## Before submission · Ship
 
-- [ ] Add a short **Try this first** section to the README. Confirm the committed-data site build and offline pipeline from a clean checkout, document how to inspect `graph.rl`, and keep the Relate features, license, and AI and third-party disclosures current. Verify the latest CI run passes all six queries.
+- [x] Add a short **Try this first** section to the README. Verify the committed-data site build and offline Relate rebuild from a clean source tree, including all six queries and ten package identifiers. Document how to inspect `graph.rl`.
+- [x] Verify the latest Pages deployment succeeded.
+- [ ] Verify the first `refresh-data` workflow run passes all six queries and triggers a Pages deployment. The workflow had no runs as of Nov 28.
 - [ ] Verify the required `relate` topic on the public repo. Add the recommended `relate-neo4j-hackathon` topic if missing.
-- [ ] Record a 90-second demo (two minutes maximum). Start with `62969`, open the package evidence, and trace the product into its cascade. Then show the shortest path between Trader Joe’s Chicken Enchiladas Verde and Fresh Creative Foods Poblano Caesar Dressing. Include the deployed site link and a few screenshots.
+- [ ] Record a 90-second demo (two minutes maximum). Start with `62969`, open the package evidence, and trace the product into its cascade. Then show the shortest path between Trader Joe’s Chicken Enchiladas Verde and Fresh Creative Foods Poblano Caesar Dressing. Include the deployed site link and a few screenshots. Devpost also accepts the working demo link in place of the video.
 - [ ] Aim to submit by Thursday, December 10, with Friday as buffer.
 
 ## Stretch · Scan a package barcode
 
 - [x] Prototype **Scan barcode** inside Check your cart (photo flow done 11/28; live camera not started). Start with taking or choosing a photo and decoding UPC-A and EAN-13 on-device. Pass the decoded digits to the existing Relate search and keep manual entry available. Evaluate live rear-camera scanning after the photo flow works on iPhone Safari and Android Chrome.
 - [x] Check how full scanned codes match the formats in reviewed notices (`site/barcode.js`: 12-digit, 11 without check digit, 10-digit manufacturer + item; enforcement code text by regex). Still to do: verify on a physical package with iPhone Safari and Android Chrome. Preserve leading zeros and handle equivalent UPC-A and zero-prefixed EAN-13 values without treating arbitrary shorter codes as matches. Use one physical package to verify decoding and a barcode from a full UPC in a reviewed notice to verify the evidence flow. Keep `62969`, which the notices label UPC/PLU, as the typed demo example.
-- [ ] Show the scanned code and any matching notice's lot and date limits. Shoppers can compare those limits with the separate print on their package. Use the same coverage wording as manual search when no records match.
+- [x] Show the scanned code and any matching notice’s lot and date limits. Shoppers can compare those limits with the separate print on their package. Use the same coverage wording as manual search when no records match.
 
 The native [`BarcodeDetector` API](https://developer.mozilla.org/en-US/docs/Web/API/BarcodeDetector) has limited browser support. Evaluate a lazily loaded local decoder such as [ZXing WASM](https://github.com/Sec-ant/zxing-wasm) so camera images can stay in the browser. Keep the scanner optional for the submission.
 

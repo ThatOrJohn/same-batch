@@ -4,6 +4,12 @@ Trace a recalled grocery item from its package code to the supplier and other pr
 
 [Live demo](https://thatorjohn.github.io/same-batch/) · [Relate by Neo4j Hackathon](https://relate.devpost.com/)
 
+## Try this first
+
+1. [Open Same Batch](https://thatorjohn.github.io/same-batch/) and choose **Run demo: search 62969**. Compare the date codes and distribution limits on the two Marketside cucumber notices.
+2. Select either **Trace the … recall** button. The graph opens the corresponding cascade and keeps the package details and FDA notice in view.
+3. Open **Connect two products** and choose **Trader Joe’s Chicken Enchiladas Verde** and **Fresh Creative Foods Poblano Caesar Dressing** to see the shortest path through their shared upstream supplier.
+
 ## Use case
 
 One recalled ingredient can appear in products from several processors, sold under different brands and listed in separate FDA notices. Same Batch helps shoppers check the identifiers on a package and see which other products and retailers the same recall reached. For example, the code `62969` appears in two Marketside cucumber notices with different suppliers, date codes, and distribution limits.
@@ -15,8 +21,6 @@ One recalled ingredient can appear in products from several processors, sold und
 - **What the graph models** — Supplier firms are linked to recall cascades. Recall notices link each cascade to the processors, products, and brands it reached. Package entries tie UPCs, lot codes, and date codes to specific products and notices. Store brands connect to retailers, and openFDA enforcement records extend the graph with documented or suspected links. Relate traverses these relationships to find paths between products and trace an individual package back to its recall and supplier.
 
 ## Setup and run
-
-Go to **Check your cart** and search `62969` to see the two Marketside cucumber recalls. Select **Trace the recall** on either result to follow it back to its supplier. [Open the live demo in Chrome or Safari](https://thatorjohn.github.io/same-batch/)
 
 ### Query the graph with the CLI
 
@@ -62,6 +66,8 @@ To build a fresh `./graph.rl` from the committed inputs without fetching FDA dat
 relate query --database ./graph.rl --fetch-params seed=pipeline/load_params.json < pipeline/load.cypher
 python3 -I pipeline/run_queries.py ./graph.rl
 ```
+
+To inspect the rebuilt store, use the same read-only CLI query above with `--database ./graph.rl`.
 
 Run `pipeline/build.sh` to fetch fresh FDA and openFDA data, regenerate the graph inputs, replace `./graph.rl`, and run the checks. The site header displays the recorded data-check time in UTC.
 
