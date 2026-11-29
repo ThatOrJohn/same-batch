@@ -368,7 +368,27 @@ async function barcodeSearch(lookup) {
   return [prods, enf];
 }
 
-async function cart(lookup = null) {
+// When one code appears in several recalls, say so: the code alone does not settle
+// whether a package is affected; each notice limits its own date codes.
+function sharedCodeNote(prods, demo) {
+  const byCode = new Map();
+  for (const p of prods.filter((p) => p.code && p.source && p.matched_fields.includes("package code"))) {
+    byCode.set(p.code, [...(byCode.get(p.code) ?? []), p]);
+  }
+  const [code, rows] = [...byCode].find(([, r]) => new Set(r.map((p) => p.recall_id)).size > 1) ?? [];
+  if (!code) return null;
+  const notices = [...new Map(rows.map((p) => [p.recall_id, p])).values()]
+    .sort((a, b) => (a.announced ?? "").localeCompare(b.announced ?? ""));
+  return h("div", { class: "shared-code", role: "group", "aria-label": "What to notice" },
+    demo ? h("span", { class: "demo-tag" }, "Demo") : null,
+    h("strong", {}, `Code ${code} is in ${notices.length} separate recalls`),
+    h("p", {}, "The code alone doesn't tell you whether your package is affected. Each notice covers only its own date codes, so compare the date on your package."),
+    h("ol", {}, notices.map((p) => h("li", {},
+      h("b", {}, p.date_codes ?? "Date codes not stated"), ` · announced ${date(p.announced)} · `,
+      link(p.source, "Notice ↗")))));
+}
+
+async function cart(lookup = null, { demo = false } = {}) {
   const request = ++cartVersion;
   const q = cartInput.value.trim();
   cartOut.replaceChildren();
@@ -390,6 +410,7 @@ async function cart(lookup = null) {
     if (!count) return setCartStatus(`No match for ${label} in the records searched`);
     setCartStatus(`${count} ${count === 1 ? "result" : "results"} for ${label}.`);
     fill(cartOut,
+      sharedCodeNote(prods, demo),
       prods.length ? [h("h3", {}, "Cascade products and package notices"),
         prods.some((p) => p.source) ? note("Compare your package with each notice’s date or lot limits and distribution.", "hint") : null,
         h("ul", { class: "plain cart-results" }, prods.map((p) => productResult(p, traceItem)))] : null,
@@ -478,13 +499,15 @@ cartInput.addEventListener("input", () => {
   showScan(null);
   setCartStatus("");
 });
-document.getElementById("try-cart").addEventListener("click", () => {
+document.getElementById("try-cart").addEventListener("click", async () => {
   const tool = document.getElementById("cart");
   openTool(tool.id);
-  tool.querySelector("summary").focus({ preventScroll: true });
-  tool.scrollIntoView({ block: "start" });
   cartInput.value = "62969";
-  cart();
+  tool.scrollIntoView({ block: "start" });
+  await cart(null, { demo: true });
+  cartStatus.scrollIntoView({ block: "start" });
+  cartStatus.setAttribute("tabindex", "-1");
+  cartStatus.focus({ preventScroll: true });
 });
 document.getElementById("reset").addEventListener("click", () => {
   if (graphError) return location.reload();

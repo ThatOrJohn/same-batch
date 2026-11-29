@@ -32,7 +32,7 @@ export function reasonBadge(hazard, h) {
   return h("span", { class: "reason-badge" }, icon(tags[0].family.icon), hazard || tags[0].label);
 }
 
-export function setupRecallReasons({ cascades, choose, announcement, date, h, link }) {
+export function setupRecallReasons({ cascades, choose, announcement, date, h, link, current = () => null, onOpen = () => {} }) {
   const get = id => document.getElementById(id);
   const opener = get("browse-reasons"), panel = get("reason-panel"), close = get("reason-close");
   const filters = get("reason-families"), detail = get("reason-detail");
@@ -50,7 +50,7 @@ export function setupRecallReasons({ cascades, choose, announcement, date, h, li
     more.hidden = page.length === matches.length;
     const shown = more.hidden ? matches.length : `Showing ${page.length} of ${matches.length}`;
     count.textContent = `${shown} ${matches.length === 1 ? "cascade" : "cascades"} in Same Batch · latest notice first`;
-    results.replaceChildren(...page.map(({ cascade: c }) => h("li", { class: "reason-result" },
+    results.replaceChildren(...page.map(({ cascade: c }) => h("li", { class: "reason-result", "aria-current": c.id === current() ? "true" : null },
       reasonBadge(c.hazard, h), h("h3", {}, c.label),
       h("p", { class: "small muted" }, announcement(c) ? `Latest notice ${date(announcement(c))} · ` : "",
         `${c.recalls} linked ${c.recalls === 1 ? "recall" : "recalls"}`),
@@ -58,7 +58,7 @@ export function setupRecallReasons({ cascades, choose, announcement, date, h, li
         h("button", { type: "button", class: "quiet", "aria-label": `Explore cascade for ${c.label}`, onclick: () => {
           setOpen(false);
           choose(c.id);
-        } }, "Explore cascade →"), link(c.source, "FDA source ↗")))));
+        } }, c.id === current() ? "Showing now · view again →" : "Explore cascade →"), link(c.source, "FDA source ↗")))));
   }
 
   const buttons = new Map();
@@ -76,7 +76,8 @@ export function setupRecallReasons({ cascades, choose, announcement, date, h, li
         ...labels.map(label => h("option", { value: label }, label === "Salmonella" ? "Serotype unspecified" : label)));
       detail.value = "";
       resetResults();
-    } }, group ? [icon(group.icon), group.name] : "All reasons");
+    } }, group ? [icon(group.icon), group.name] : "All reasons",
+      h("span", { class: "reason-n" }, String(entries.filter(({ tags }) => !group || tags.some(tag => tag.family === group)).length)));
     buttons.set(group, button);
     filters.append(button);
   }
@@ -92,7 +93,7 @@ export function setupRecallReasons({ cascades, choose, announcement, date, h, li
   opener.disabled = !entries.length;
   opener.addEventListener("click", () => {
     setOpen(panel.hidden);
-    if (!panel.hidden) buttons.get(family).focus();
+    if (!panel.hidden) { onOpen(); resetResults(); buttons.get(family).focus(); }
   });
   close.addEventListener("click", dismiss);
   panel.addEventListener("keydown", event => {
@@ -113,4 +114,5 @@ export function setupRecallReasons({ cascades, choose, announcement, date, h, li
     results.children[firstNew]?.querySelector("button").focus();
   });
   resetResults();
+  return () => setOpen(false);
 }

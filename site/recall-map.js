@@ -48,6 +48,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
   const canDrag = matchMedia("(hover: hover) and (pointer: fine)");
   const peek = document.getElementById("map-peek");
   const expanded = new Set();
+  let version = 0, currentItem, currentCascade, item, cascadeRows, selected = 0;
   const dragHint = document.getElementById("map-drag-hint");
   const viewport = document.getElementById("map-viewport");
   const renderDistribution = setupDistributionMap({ h, link });
@@ -73,12 +74,13 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
     const terms = searchable(search.value).split(/\s+/);
     const matches = ordered.filter(c => terms.every(term => searchText.get(c.id).includes(term)));
     const page = matches.slice(offset, offset + pageSize);
-    results.replaceChildren(...page.map(c => h("button", { type: "button", class: "item-result", onclick: () => {
+    results.replaceChildren(...page.map(c => h("button", { type: "button", class: "item-result",
+      "aria-current": c.id === currentCascade ? "true" : null, onclick: () => {
       closePanel();
       itemSelect.focus();
       chooseCascade(c.id);
     } }, h("strong", {}, c.label), h("small", {}, date(announcement(c)), " · ",
-      `${c.recalls} linked recall${c.recalls === 1 ? "" : "s"}`))));
+      `${c.recalls} linked recall${c.recalls === 1 ? "" : "s"}`, c.id === currentCascade ? " · showing now" : ""))));
     document.getElementById("item-count").textContent = matches.length ?
       `${offset + 1}–${offset + page.length} of ${matches.length} · newest first` : "No matching cascades";
     prev.disabled = offset === 0;
@@ -95,7 +97,17 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
     renderResults();
     panel.hidden = false;
     itemSelect.setAttribute("aria-expanded", "true");
+    closeReasons();
     search.focus();
+  });
+  // Arrow keys move between the search box and the results.
+  panel.addEventListener("keydown", e => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const items = [search, ...results.querySelectorAll("button")];
+    const i = items.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    items[Math.max(0, Math.min(items.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))].focus();
   });
   search.addEventListener("input", () => { offset = 0; renderResults(); });
   prev.onclick = () => { offset -= pageSize; renderResults(); if (prev.disabled) next.focus(); };
@@ -107,7 +119,8 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
   document.addEventListener("pointerdown", e => { if (!wrapper.contains(e.target)) closePanel(); });
   wrapper.addEventListener("focusout", e => { if (e.relatedTarget && !wrapper.contains(e.relatedTarget)) closePanel(); });
   itemSelect.disabled = !ordered.length;
-  setupRecallReasons({ cascades: ordered, announcement, date, h, link, choose: id => {
+  const closeReasons = setupRecallReasons({ cascades: ordered, announcement, date, h, link,
+    current: () => currentCascade, onOpen: closePanel, choose: id => {
     closePanel();
     chooseCascade(id);
     counts.focus({ preventScroll: true });
@@ -117,7 +130,6 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
   const button = (text, fn) => h("button", { type: "button", class: "map-action", onclick: fn }, text);
   const summary = (...children) => h("p", {}, ...children);
   const packageDetail = k => h("div", { class: "atlas-example" }, packageSummary(k, date), link(k.source, "Package source ↗"), h("small", {}, "Recall announced " + date(k.announced)));
-  let version = 0, currentItem, currentCascade, item, cascadeRows, selected = 0;
 
   async function loadItem(id, cascadeId, recallId) {
     const request = ++version;
@@ -150,8 +162,8 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
     currentCascade = id;
     const c = cascades.get(id);
     document.getElementById("item-name").textContent = c.label;
-    document.getElementById("item-date").textContent = announcement(c)
-      ? `Latest notice ${date(announcement(c))}` : "Recall cascade";
+    document.getElementById("item-date").textContent = (announcement(c)
+      ? `Latest notice ${date(announcement(c))}` : "Recall cascade") + ` · ${c.recalls} linked ${c.recalls === 1 ? "recall" : "recalls"}`;
     itemSelect.setAttribute("aria-label", `Change recall cascade, ${c.label}`);
     cascadeRows = null;
     reset("Opening the recall cascade…");

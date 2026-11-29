@@ -62,7 +62,22 @@ p { text-wrap: pretty; }
 .map-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
 .map-heading h1 { font: 500 clamp(2.75rem, 5.1vw, 4.65rem)/.99 Georgia, serif; letter-spacing: -.06em; margin: 0; }
 .map-heading p { color: var(--muted); margin: .55rem 0 0; }
-#try-cart { margin-top: .75rem; }
+.demo-card { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .3rem .8rem; max-width: 36rem; margin-top: .9rem; padding: .7rem .9rem;
+  border: 1.5px dashed var(--accent); border-radius: .8rem; background: var(--card); }
+.demo-card p { margin: .15rem 0 0; font-size: .9rem; }
+.demo-card button { grid-column: 1 / -1; justify-self: start; }
+.demo-tag { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .15rem .5rem;
+  border-radius: 999px; background: var(--accent); color: var(--bg); }
+.shared-code { margin: .6rem 0 1rem; padding: .8rem 1rem; border: 1.5px solid var(--accent); border-radius: .8rem; background: var(--card); }
+.shared-code p { margin: .3rem 0; }
+.shared-code ol { margin: .4rem 0 0; padding-left: 1.2rem; }
+.shared-code .demo-tag { margin-right: .5rem; }
+#cart-status { scroll-margin-top: 1rem; }
+.selection-label { justify-self: start; font-size: .78rem; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+#browse-reasons { justify-self: start; width: 100%; text-align: left; }
+#browse-reasons[aria-expanded="true"] { border-color: var(--accent); }
+.reason-n { font-size: .75rem; opacity: .7; font-weight: 500; }
+.reason-result[aria-current="true"], button.item-result[aria-current="true"] { box-shadow: inset 3px 0 0 var(--accent); }
 .map-selection { display: grid; justify-items: end; gap: .4rem; width: min(100%, 19rem); flex-shrink: 0; }
 .item-picker { position: relative; width: 100%; min-width: 0; }
 #map-item { width: 100%; display: grid; padding: .45rem 2rem .45rem .8rem; text-align: left; background: var(--card); color: var(--ink); border-color: var(--line); }

@@ -33,16 +33,24 @@
     <div class="map-heading">
       <div><h1 id="map-h">Explore FDA major product recalls</h1>
         <p>When one supplier's ingredient is recalled and other companies used it, FDA lists the follow-on recalls together as a <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls" target="_blank" rel="noopener">Major Product Recall</a><sup><a href="#fn-major" id="fn-major-ref" aria-describedby="fn-major-label">*</a></sup>. Choose one to see which companies and products it reached.</p>
-        <button type="button" id="try-cart" aria-controls="cart">Try 62969</button>
+        <aside class="demo-card" aria-labelledby="demo-title">
+          <span class="demo-tag">Demo</span>
+          <div>
+            <strong id="demo-title">One barcode, two recalls</strong>
+            <p>Walmart's Marketside cucumber slices share the code <code>62969</code> across two FDA notices. See why the date code matters.</p>
+          </div>
+          <button type="button" id="try-cart" aria-controls="cart">Run demo: search 62969 ↓</button>
+        </aside>
       </div>
-      <div class="map-selection">
+      <div class="map-selection" role="group" aria-labelledby="selection-label">
+        <span id="selection-label" class="selection-label">Choose a recall to explore</span>
         <div class="item-picker" id="item-picker">
           <button id="map-item" type="button" aria-controls="item-panel" aria-expanded="false" disabled>
             <small id="item-date">Recall cascade</small><span id="item-name">Loading recalls…</span>
           </button>
           <div id="item-panel" hidden>
             <input type="search" id="item-search" placeholder="Search recalls, products or companies" aria-label="Search recalls, products or companies" autocomplete="off">
-            <div id="item-results"></div>
+            <div id="item-results" role="group" aria-label="Matching recalls"></div>
             <div class="item-pages">
               <span id="item-count" role="status"></span>
               <button type="button" id="item-prev" aria-label="Previous results">←</button>
@@ -50,7 +58,7 @@
             </div>
           </div>
         </div>
-        <button id="browse-reasons" class="quiet" type="button" aria-controls="reason-panel" aria-expanded="false" disabled>Browse by reason</button>
+        <button id="browse-reasons" class="quiet" type="button" aria-controls="reason-panel" aria-expanded="false" disabled>Or browse by reason <span aria-hidden="true">›</span></button>
       </div>
     </div>
     <section id="reason-panel" class="reason-panel" aria-labelledby="reason-heading" hidden>
