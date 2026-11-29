@@ -4,6 +4,7 @@ __pycache__/
 node_modules/
 .env
 .env.*
+scratch/
 
 # Local Relate stores, with one snapshot for hackathon reviewers.
 *.rl
