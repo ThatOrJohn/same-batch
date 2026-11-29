@@ -363,34 +363,41 @@
           <summary>
             <span class="tool-name">Connect two products</span
             ><span class="tool-desc"
-              >The shortest chain of recalls between any two products</span
+              >See whether two recalled products share a notice or trace back to the same source</span
             >
           </summary>
           <div class="tool-body">
-            <form id="connect-form" class="row">
-              <label
-                >First product
-                <input
-                  id="prod-a"
-                  list="product-list"
-                  autocomplete="off"
-                  spellcheck="false"
-                  required
-                />
-              </label>
-              <label
-                >Second product
-                <input
-                  id="prod-b"
-                  list="product-list"
-                  autocomplete="off"
-                  spellcheck="false"
-                  required
-                />
-              </label>
-              <button type="submit">Trace</button>
+            <form id="connect-form">
+              <p class="hint">Search the products named in FDA's major recall summaries.</p>
+              <div class="compare-pickers">
+                <fieldset id="prod-a">
+                  <legend>First product</legend>
+                  <div class="compare-selected" hidden></div>
+                  <div class="compare-find">
+                    <label for="prod-a-search">Search by product, brand, or company</label>
+                    <input type="search" id="prod-a-search" autocomplete="off" spellcheck="false" disabled />
+                    <p class="small muted compare-status" role="status">Loading products…</p>
+                    <div class="compare-results"></div>
+                    <button type="button" class="quiet compare-more" hidden>Show more products</button>
+                  </div>
+                </fieldset>
+                <fieldset id="prod-b">
+                  <legend>Second product</legend>
+                  <div class="compare-selected" hidden></div>
+                  <div class="compare-find">
+                    <label for="prod-b-search">Search by product, brand, or company</label>
+                    <input type="search" id="prod-b-search" autocomplete="off" spellcheck="false" disabled />
+                    <p class="small muted compare-status" role="status">Choose the first product to see suggestions.</p>
+                    <div class="compare-results"></div>
+                    <button type="button" class="quiet compare-more" hidden>Show more products</button>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="compare-actions">
+                <button type="submit" id="connect-trace" disabled>Trace connection</button>
+                <button type="button" class="quiet" id="connect-example" hidden>Try an example</button>
+              </div>
             </form>
-            <datalist id="product-list"></datalist>
             <div id="connect-out" class="out" aria-live="polite"></div>
           </div>
         </details>

@@ -24,7 +24,7 @@ MATCH (a:Product) WHERE a.id = $a OR toLower(a.name) = toLower($a)
 MATCH (b:Product) WHERE b.id = $b OR toLower(b.name) = toLower($b)
 MATCH p = ANY SHORTEST (a)-[:COVERS|PART_OF|SAME_AS]-+(b)
 WITH p, [n IN nodes(p) WHERE n:Recall][0] AS r
-MATCH (r)-[:PART_OF]->(c:Cascade)
+OPTIONAL MATCH (r)-[:PART_OF]->(c:Cascade)
 RETURN [n IN nodes(p) | coalesce(n.name, n.label, n.id)] AS chain, length(p) AS hops,
        c.id AS cascade_id, c.label AS cascade, c.hazard AS hazard, c.root_date AS root_date,
        COLLECT { MATCH (c)-[:ROOTED_AT]->(f:Firm) RETURN f.name } AS roots,

@@ -159,6 +159,7 @@ button.item-result:hover { background: var(--bg); }
 
 .map-action { display: block; text-align: left; }
 button.trace-result { padding: .25rem 0; color: var(--doc); background: transparent; border: none; min-height: 2rem; text-align: left; }
+.trace-result + .trace-result { margin-inline-start: .75rem; }
 #map-plot { display: block; width: 100%; max-height: 24rem; overflow: visible; }
 .map-edge { fill: none; stroke: var(--muted); stroke-width: 1.25; }
 .map-labels .label-kind { font: 9px var(--mono); fill: var(--muted); letter-spacing: .06em; }
@@ -232,6 +233,18 @@ input[type="range"] { inline-size: 100%; margin: 0; min-block-size: 2.6rem; }
 .answer { font-size: 1.15rem; margin-block: 1rem; }
 
 /* Q1 path */
+.compare-pickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.compare-pickers fieldset { min-inline-size: 0; margin: 0; padding: .65rem; border: 1px solid var(--line); }
+.compare-pickers legend { padding-inline: .35rem; font-weight: 600; }
+.compare-find input { width: 100%; margin-top: .3rem; }
+.compare-status { margin: .4rem 0; }
+.compare-results .item-result strong { white-space: normal; overflow-wrap: anywhere; }
+.compare-selected:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; }
+.compare-selected > div { min-inline-size: 0; overflow-wrap: anywhere; }
+.compare-selected small { display: block; }
+.compare-more { margin-top: .4rem; }
+.compare-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.compare-actions button:disabled { opacity: .5; cursor: default; }
 .chain { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.35rem; }
 .chain .node {
   display: grid; gap: 0.15rem; padding: 0.8rem 1rem; border: 1px solid var(--line);

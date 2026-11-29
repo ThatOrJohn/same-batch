@@ -35,7 +35,7 @@ export function packageSummary(k, date) {
     k.date_location, k.lot_prefix && `Lot starts with ${k.lot_prefix}`, k.scope].filter(Boolean).join(" · ");
 }
 
-export async function setupRecallMap({ products, cascades, query, h, link, date, showCascade }) {
+export async function setupRecallMap({ products, cascades, query, h, link, date, showCascade, compareProduct }) {
   const itemSelect = document.getElementById("map-item");
   const picker = document.getElementById("map-node");
   const plot = document.getElementById("map-plot");
@@ -226,7 +226,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
         summary(item.brands.map(b => b.name).join(" / ")),
         ...item.packages.map(packageDetail),
         ...notices.map(r => h("div", { class: "atlas-example" }, date(r.announced), link(r.source, "Company recall notice ↗"))),
-        ...contexts.map(reach)
+        ...contexts.map(reach), button("Compare with another product →", () => compareProduct(currentItem))
       ]);
       const total = notices.length + item.brands.length + item.packages.length + item.matches.length;
       let index = 0;
@@ -287,7 +287,8 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
             ...(p.product === currentItem ? item.packages.filter(k => k.recallId === r.recall).map(packageDetail) : []),
             p.product === currentItem
               ? button("Inspect item connections →", showItem)
-              : button("Trace this product →", () => loadItem(p.product, c.id))
+              : button("Trace this product →", () => loadItem(p.product, c.id)),
+            button("Compare with another product →", () => compareProduct(p.product))
           ], { featured: p.product === currentItem, notice: r, hidden: !open });
           if (r.recall === recallId && p.product === currentItem) selected = index;
         }

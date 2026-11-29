@@ -108,38 +108,132 @@ function brandChip(name) {
 }
 
 // ---- 1. Connect two products (Q1) ------------------------------------------
-const labelToId = new Map();
+const compareOut = document.getElementById("connect-out");
+const traceButton = document.getElementById("connect-trace");
+const productsById = new Map();
+const productPickers = ["a", "b"].map(key => {
+  const el = document.getElementById("prod-" + key);
+  return {
+    id: null, limit: 4, input: el.querySelector("input"), chosen: el.querySelector(".compare-selected"),
+    find: el.querySelector(".compare-find"), results: el.querySelector(".compare-results"),
+    status: el.querySelector(".compare-status"), more: el.querySelector(".compare-more"),
+  };
+});
+const [firstProduct, secondProduct] = productPickers;
+let compareVersion = 0;
+
+const searchable = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/[^a-z0-9]+/g, " ").trim();
+const productContext = p => [...new Set([p.firm, ...p.brands].filter(Boolean))].join(" · ") || "Company and brand unavailable";
+
+function renderProductPicker(picker, excluded) {
+  const selected = productsById.get(picker.id);
+  picker.find.hidden = Boolean(selected);
+  picker.chosen.hidden = !selected;
+  if (selected) {
+    fill(picker.chosen, h("div", {}, h("strong", {}, selected.name), h("small", {}, productContext(selected))),
+      h("button", { type: "button", class: "quiet", onclick: () => {
+        chooseProduct(picker, null);
+        picker.input.focus();
+      } }, "Change"));
+    return;
+  }
+
+  const first = picker === secondProduct ? productsById.get(firstProduct.id) : null;
+  const available = productsById.size > 0 && (picker === firstProduct || first);
+  picker.input.disabled = !available;
+  const terms = searchable(picker.input.value).split(" ").filter(Boolean);
+  const sharedCascade = p => first && p.cascades.some(id => first.cascades.includes(id));
+  const matches = available ? [...productsById.values()]
+    .filter(p => p.id !== excluded && terms.every(term => p.search.includes(term)))
+    .sort((a, b) => Number(Boolean(sharedCascade(b))) - Number(Boolean(sharedCascade(a)))
+      || (b.latest ?? "").localeCompare(a.latest ?? "") || a.name.localeCompare(b.name)) : [];
+  // With an empty second search, lead with actual same-cascade candidates when available.
+  const suggested = first && !terms.length ? matches.filter(sharedCascade) : [];
+  const choices = suggested.length ? suggested : matches;
+  const visible = choices.slice(0, picker.limit);
+  picker.status.textContent = !available ? (picker === firstProduct ? "No products available." : "Choose the first product to see suggestions.")
+    : !visible.length ? "No matching products." : suggested.length
+      ? `${suggested.length} from the same recall cascade. Search to compare with any other product.`
+      : `Showing ${visible.length} of ${choices.length} products.`;
+  fill(picker.results, visible.map(product => h("button", { type: "button", class: "item-result", onclick: () => {
+    chooseProduct(picker, product.id);
+    if (firstProduct.id && secondProduct.id) traceButton.focus();
+    else secondProduct.input.focus();
+  } }, h("strong", {}, product.name),
+  h("small", {}, productContext(product), product.latest ? ` · ${date(product.latest)}` : "",
+    sharedCascade(product) && !suggested.length ? " · Same recall cascade" : ""))));
+  picker.more.hidden = visible.length >= choices.length;
+}
+
+function renderProductPickers() {
+  renderProductPicker(firstProduct, secondProduct.id);
+  renderProductPicker(secondProduct, firstProduct.id);
+  traceButton.disabled = !(firstProduct.id && secondProduct.id);
+}
+
+function chooseProduct(picker, id) {
+  picker.id = id;
+  picker.input.value = "";
+  picker.limit = 4;
+  if (picker === firstProduct) secondProduct.limit = 4;
+  ++compareVersion;
+  fill(compareOut);
+  renderProductPickers();
+}
+
+function compareProduct(id) {
+  openTool("connect");
+  secondProduct.id = null;
+  secondProduct.input.value = "";
+  chooseProduct(firstProduct, id);
+  secondProduct.input.focus({ preventScroll: true });
+  document.getElementById("connect").scrollIntoView({ block: "start" });
+}
 
 async function setupProducts() {
   const rows = await query(SQ.products);
-  const list = document.getElementById("product-list");
-  const seen = new Map();
-  for (const r of rows) {
-    let label = `${r.name} · ${r.firm ?? "firm not named"}${r.brands.length === 1 && r.brands[0] !== r.firm ? ` (${r.brands[0]})` : ""}`;
-    const n = (seen.get(label) ?? 0) + 1;
-    seen.set(label, n);
-    if (n > 1) label += ` #${n}`;
-    labelToId.set(label, r.id);
-    list.append(h("option", { value: label }));
+  for (const p of rows) {
+    productsById.set(p.id, { ...p, search: searchable([p.name, p.firm, ...p.brands].join(" ")) });
   }
-  const pick = (id) => [...labelToId].find(([, v]) => v === id)?.[0] ?? "";
-  document.getElementById("prod-a").value = pick("trader joe s|chicken enchiladas verde");
-  document.getElementById("prod-b").value = pick("fresh creative foods|poblano caesar dressing");
+  for (const [picker, other] of [[firstProduct, secondProduct], [secondProduct, firstProduct]]) {
+    picker.input.addEventListener("input", () => {
+      picker.limit = 4;
+      renderProductPicker(picker, other.id);
+    });
+    picker.more.addEventListener("click", () => {
+      const next = picker.results.children.length;
+      picker.limit += 4;
+      renderProductPicker(picker, other.id);
+      picker.results.children[next]?.focus();
+    });
+  }
+  const example = document.getElementById("connect-example");
+  const exampleIds = ["trader joe s|chicken enchiladas verde", "fresh creative foods|poblano caesar dressing"];
+  example.hidden = !exampleIds.every(id => productsById.has(id));
+  example.onclick = () => {
+    [firstProduct, secondProduct].forEach((picker, i) => chooseProduct(picker, exampleIds[i]));
+    connect();
+  };
+  renderProductPickers();
   return rows;
 }
 
 async function connect() {
-  const out = document.getElementById("connect-out");
-  const a = document.getElementById("prod-a").value.trim(), b = document.getElementById("prod-b").value.trim();
-  const ida = labelToId.get(a) ?? a, idb = labelToId.get(b) ?? b;
+  const out = compareOut;
+  const a = firstProduct.id, b = secondProduct.id;
+  if (!a || !b) return;
+  const request = ++compareVersion;
   fill(out, note("Tracing…", "muted"));
   try {
-    const rows = await query("Q1", { a: ida, b: idb });
-    if (!rows.length) return fill(out, note("No chain of recalls connects these two in the data. They may come from unrelated cascades."));
+    const rows = await query("Q1", { a, b });
+    if (request !== compareVersion) return;
+    if (!rows.length) return fill(out, note("No connection found between these products in the major recall summaries."));
     const r = rows[0];
     const recallIds = r.nodes.filter((n) => n.kind === "Recall").map((n) => n.id);
     const productIds = r.nodes.filter((n) => n.kind === "Product").map((n) => n.id);
     const [recs, prods] = await Promise.all([query(SQ.recallInfo, { ids: recallIds }), query(SQ.productInfo, { ids: productIds })]);
+    if (request !== compareVersion) return;
     const R = new Map(recs.map((x) => [x.id, x]));
     const P = new Map();
     for (const p of prods) if (!P.has(p.id) || p.store) P.set(p.id, p);
@@ -157,35 +251,44 @@ async function connect() {
         steps.push(h("li", { class: "node recall" },
           h("span", { class: "kind" }, "Recall"),
           h("strong", {}, x.firm ?? "firm not named"),
-          h("span", {}, date(x.announced), r.root_date ? h("small", { class: "muted" }, `  ${lag(r.root_date, x.announced)} after the source recall`) : null),
+          h("span", {}, date(x.announced)),
           link(x.source, "company notice ↗")));
       } else if (n.kind === "Cascade") {
+        const c = cascades.get(n.id);
         steps.push(h("li", { class: "node cascade" },
-          h("span", { class: "kind" }, "Shared source"), h("strong", {}, r.roots.join(", ") || n.label),
-          h("span", {}, r.hazard), h("span", { class: "muted" }, r.root_date ? `source recall ${date(r.root_date)}` : "source recall date not stated"),
+          h("span", { class: "kind" }, "Recall cascade"), h("strong", {}, c?.roots.join(", ") || n.label),
+          h("span", {}, n.hazard), h("span", { class: "muted" }, c?.root_date ? `source recall ${date(c.root_date)}` : ""),
           link(n.source, "FDA cascade page ↗")));
       }
     });
+    const pathCascades = r.nodes.filter(n => n.kind === "Cascade");
+    const productMatch = r.rels.some(x => x.type === "SAME_AS");
     const hasSuspect = r.rels.some((x) => x.status === "suspected");
+    let answer = "A chain of recall notices connects these products.";
+    if (hasSuspect) answer = "This path depends on a suspected product match.";
+    else if (!recallIds.length) answer = "The records link these product entries.";
+    else if (recallIds.length === 1 && !productMatch) answer = "Both products appear in the same recall notice.";
+    else if (pathCascades.length === 1 && !productMatch) {
+      answer = ["Both products trace back to the ", h("strong", {}, pathCascades[0].label), " recall cascade."];
+    }
     fill(out,
-      h("p", { class: "answer" }, "Both trace back to ", h("strong", {}, r.roots.join(" and ") || r.cascade),
-        ` (${r.hazard}): the ${r.cascade} recalls, ${r.hops} steps apart.`),
+      h("p", { class: "answer" }, answer),
       h("ol", { class: "chain" }, steps),
-      h("p", { class: "muted small" }, "A shared cascade, not a shared batch: no source here names a common lot.",
-        hasSuspect ? " One link on this path is suspected; its basis is shown." : ""),
-      rows.length > 1 ? h("p", { class: "muted small" }, `${rows.length} products match those names; showing the first path.`) : null);
-  } catch (e) { fail(out, e); }
+      h("p", { class: "muted small" }, "Check the original notices for affected lots and date codes."));
+  } catch (e) { if (request === compareVersion) fail(out, e); }
 }
 
 function edge(rel, from, to) {
   const words = {
     COVERS: from.kind === "Product" ? "recalled by" : "covers",
     PART_OF: from.kind === "Recall" ? "traced to" : "also traced to",
-    SAME_AS: "same product as",
+    SAME_AS: rel.status === "suspected" ? "possible product match" : "same product as",
   }[rel.type] ?? rel.type.toLowerCase();
   return h("li", { class: "edge", "aria-hidden": rel.type === "SAME_AS" ? null : "true" },
     h("span", {}, words),
-    rel.type === "SAME_AS" ? [" ", badge(rel.status ?? "suspected", rel.basis), h("small", { class: "muted" }, ` ${rel.basis ?? ""}`)] : null);
+    rel.type === "SAME_AS" ? [" ", badge(rel.status ?? "suspected", rel.basis),
+      h("small", { class: "muted" }, ` ${rel.basis ?? ""} `, link(rel.source, "First source ↗"),
+        rel.source_b ? [" · ", link(rel.source_b, "Second source ↗")] : null)] : null);
 }
 
 // ---- 2. What else used it? (Q2 + Q6) ---------------------------------------
@@ -342,7 +445,9 @@ function productResult(p, traceItem) {
       traceItem(p.product_id, p.cascade_id, p.recall_id);
       document.getElementById("map-counts").focus({ preventScroll: true });
       document.querySelector(".atlas").scrollIntoView({ block: "start" });
-    } }, p.announced ? `Trace the ${date(p.announced)} recall →` : "Trace this product →"));
+    } }, p.announced ? `Trace the ${date(p.announced)} recall →` : "Trace this product →"),
+    productsById.has(p.product_id) ? h("button", { type: "button", class: "trace-result", onclick: () =>
+      compareProduct(p.product_id) }, "Compare with another product →") : null);
 }
 
 function enforcementResult(e) {
@@ -538,12 +643,12 @@ const mapReady = (async () => {
   await ready;
   await setupCascades(); // cascade labels are used by the other sections
   const products = await setupProducts();
-  return setupRecallMap({ products, cascades, query, h, link, date, showCascade });
+  return setupRecallMap({ products, cascades, query, h, link, date, showCascade, compareProduct });
 })();
 
 mapReady.then(async () => {
   const sync = await setupStore();
-  await Promise.all([connect(), showCascade("rizo-lopez-2024"), showStore(sync()), showRepeat()]);
+  await Promise.all([showCascade("rizo-lopez-2024"), showStore(sync()), showRepeat()]);
 }).catch((e) => setStatus(graphError?.message ?? `Something went wrong: ${e.message}`, true));
 
 // ---- theme: System / Dark / Light, mirrored into <meta name="color-scheme"> ----
