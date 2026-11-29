@@ -375,11 +375,12 @@ button.map-back { background: none; color: var(--doc); border: 0; min-height: 2r
 
 /* Tools accordion */
 .tools > .hint { margin-top: 0; }
-details.tool { border: 1px solid var(--line); background: var(--card); margin-block: .5rem; scroll-margin-top: 4rem; }
+.tool-card { position: relative; margin-block: .5rem; }
+details.tool { border: 1px solid var(--line); background: var(--card); scroll-margin-top: 4rem; }
 details.tool[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 details.tool > summary {
   list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .8rem;
-  padding: .85rem 1rem;
+  padding: .85rem 3.75rem .85rem 1rem;
   &::-webkit-details-marker { display: none; }
   &::before {
     content: ""; align-self: center; inline-size: .55rem; block-size: .55rem; flex: none;
@@ -399,6 +400,33 @@ details.tool:not([open])::details-content { block-size: 0; }
 @media (prefers-reduced-motion: no-preference) {
   details.tool > summary::before { transition: rotate .2s; }
   details.tool::details-content { transition: block-size .25s ease-in-out, content-visibility .25s allow-discrete; }
+}
+
+button.tool-help {
+  position: absolute; inset-block-start: .35rem; inset-inline-end: .5rem;
+  display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem;
+  padding: 0; border: 0; background: transparent; color: var(--muted);
+}
+.tool-help span {
+  display: grid; place-items: center; inline-size: 1.15rem; block-size: 1.15rem;
+  border: 1px solid currentColor; border-radius: 50%; font: 600 .8rem/1 var(--mono);
+}
+.tool-help:hover, .tool-help:focus-visible, .tool-help:has(+ .query-note:popover-open) {
+  color: var(--accent);
+}
+.query-note {
+  inline-size: min(22rem, calc(100vw - 2.5rem)); padding: .7rem .85rem;
+  border: 1px solid var(--line); border-inline-start: 3px solid var(--accent);
+  background: var(--card); color: var(--ink); font-size: .85rem;
+  box-shadow: .2rem .25rem 0 color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.query-note p { margin: .2rem 0 0; color: var(--muted); }
+@supports (position-area: block-end span-inline-start) {
+  .query-note {
+    inset: auto; margin: 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block;
+  }
 }
 .footnote { color: var(--muted); max-width: 48rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
 
