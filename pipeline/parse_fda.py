@@ -1,6 +1,6 @@
 """Parse cached FDA major-recall pages into data/fda/cascades.json (committed, diffable).
 
-Input:  data/cache/fda/*.html from fetch_fda.py, plus pipeline/cascade_meta.json
+Input:  data/cache/fda/*.html from fetch_fda.py, saved archive records, plus pipeline/cascade_meta.json
         (hand-curated per cascade: id, root firm, hazard, root date, each with the
         sentence it came from).
 Output: one record per cascade with every downstream table row, normalized.
@@ -12,6 +12,7 @@ import os
 import re
 import sys
 from datetime import datetime
+from pathlib import Path
 from urllib.parse import urljoin
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -149,14 +150,30 @@ def parse_page(html, url, meta):
 
 
 def main():
-    manifest = json.load(open(os.path.join(CACHE, "_manifest.json")))
-    meta_all = json.load(open(META)) if os.path.exists(META) else {}
+    cache = Path(CACHE)
+    output = Path(OUT)
+    manifest = json.loads((cache / "_manifest.json").read_text(encoding="utf-8"))
+    meta_all = json.loads(Path(META).read_text(encoding="utf-8")) if os.path.exists(META) else {}
+    previous_archived = {}
+    if output.exists():
+        previous_archived = {
+            c["id"]: c for c in json.loads(output.read_text(encoding="utf-8"))["cascades"]
+            if c["archived"] and c["rows"]
+        }
     out = []
     for p in manifest["pages"]:
         key = p["file"][:-5]
         meta = meta_all.get(key, {})
-        page = parse_page(open(os.path.join(CACHE, p["file"])).read(), p["url"], meta)
-        rec = {"id": meta.get("id", key), "archived": p["archived"],
+        cid = meta.get("id", key)
+        previous = previous_archived.pop(cid, None)
+        page = parse_page((cache / p["file"]).read_text(encoding="utf-8"), p["url"], meta)
+        if p["archived"] and not page["rows"]:
+            if previous is None:
+                raise ValueError(f"{cid}: archived page has no recall rows and no saved records")
+            print(f"Warning: {cid}: archived page has no recall rows. Using saved records.", file=sys.stderr)
+            out.append(previous)
+            continue
+        rec = {"id": cid, "archived": p["archived"],
                **{k: meta[k] for k in ("label", "root", "hazard", "root_date", "root_basis", "notes", "openfda") if meta.get(k)},
                **page}
         if not page["tables"]:
@@ -173,10 +190,13 @@ def main():
             else:
                 rec["root_date_basis"] = "not stated on page; no table row from a root firm"
         out.append(rec)
+    if previous_archived:
+        print(f"Using saved archive records for {', '.join(sorted(previous_archived))}")
+        out.extend(previous_archived.values())
     out.sort(key=lambda c: c["id"])
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({"index": manifest["index"], "cascades": out},  # no fetch date: git history has it
-              open(OUT, "w"), indent=1, ensure_ascii=False)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps({"index": manifest["index"], "cascades": out},
+                                 indent=1, ensure_ascii=False), encoding="utf-8")
     for c in out:
         bad = sum(1 for r in c["rows"] if r.get("problems"))
         nc = sum(1 for r in c["rows"] if not r.get("company"))
@@ -184,4 +204,5 @@ def main():
     print(f"{len(out)} cascades, {sum(len(c['rows']) for c in out)} rows -> {os.path.relpath(OUT, ROOT)}")
 
 
-main()
+if __name__ == "__main__":
+    main()

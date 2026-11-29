@@ -15,6 +15,7 @@ Usage: python3 -I pipeline/fetch_openfda.py
 import json
 import os
 import re
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -64,7 +65,8 @@ def phrase(term):
 
 
 def main():
-    data = json.load(open(CASCADES))
+    with open(CASCADES, encoding="utf-8") as source:
+        data = json.load(source)
     records, matches = {}, {}
 
     def add(rec, cid, status, basis):
@@ -77,14 +79,18 @@ def main():
 
     for c in data["cascades"]:
         cfg = c.get("openfda", {})
-        anchor = c.get("root_date") or min((r["announced"] for r in c["rows"] if r.get("announced")), default=None)
-        lo = (date.fromisoformat(anchor) - timedelta(days=14)).strftime("%Y%m%d")
-        hi = (date.fromisoformat(anchor) + timedelta(days=150)).strftime("%Y%m%d")
-        window = f"recall_initiation_date:[{lo}+TO+{hi}]"
         events = sorted({m.group(1) for r in c["rows"] for m in [re.search(r"Event=(\d+)", r.get("enforcement_url", ""))] if m})
         for ev in events:
             for rec in search(f"event_id:{ev}"):
                 add(rec, c["id"], "documented", f"FDA cascade table links enforcement event {ev}")
+        anchor = c.get("root_date") or min((r["announced"] for r in c["rows"] if r.get("announced")), default=None)
+        if anchor is None:
+            print(f"Warning: {c['id']}: no recall date. Skipping date-window searches.", file=sys.stderr)
+            continue
+        anchor_date = date.fromisoformat(anchor)
+        lo = (anchor_date - timedelta(days=14)).strftime("%Y%m%d")
+        hi = (anchor_date + timedelta(days=150)).strftime("%Y%m%d")
+        window = f"recall_initiation_date:[{lo}+TO+{hi}]"
         for term in cfg.get("names_supplier", []):
             for rec in search(f"reason_for_recall:{phrase(term)}+AND+{window}"):
                 add(rec, c["id"], "documented", f"reason_for_recall names '{term}'")
@@ -103,9 +109,10 @@ def main():
         r["cascades"] = sorted(matches[rn].values(), key=lambda m: m["cascade"])
         out.append(r)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({"source": API, "records": out},  # no fetch date: git history has it
-              open(OUT, "w"), indent=1, ensure_ascii=False)
+    with open(OUT, "w", encoding="utf-8") as output:
+        json.dump({"source": API, "records": out}, output, indent=1, ensure_ascii=False)
     print(f"{len(out)} records, {calls} API calls -> {os.path.relpath(OUT, ROOT)}")
 
 
-main()
+if __name__ == "__main__":
+    main()

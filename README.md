@@ -69,7 +69,7 @@ python3 -I pipeline/run_queries.py ./graph.rl
 
 To inspect the rebuilt store, use the same read-only CLI query above with `--database ./graph.rl`.
 
-Run `pipeline/build.sh` to fetch fresh FDA and openFDA data, regenerate the graph inputs, replace `./graph.rl`, and run the checks. The site header displays the recorded data-check time in UTC.
+Run `pipeline/build.sh` to fetch current FDA pages and openFDA data, regenerate the graph inputs, replace `./graph.rl`, and run the checks. The build reuses the committed FDA archive records. To update those records, run `python3 -I pipeline/fetch_fda.py --archived` followed by `python3 -I pipeline/parse_fda.py`. The site header displays the recorded data-check time in UTC.
 
 ## What it answers
 

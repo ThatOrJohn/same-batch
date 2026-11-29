@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Full pipeline: fetch FDA pages + openFDA, parse, build load params, build ./graph.rl, run the queries.
-# Usage: pipeline/build.sh            (fetch fresh data)
+# Usage: pipeline/build.sh            (fetch fresh data, keep committed archive records)
 #        pipeline/build.sh --offline  (reuse data/cache and the committed openFDA pull)
 # Needs python3 and relate on PATH. No API keys.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [ "${1:-}" != "--offline" ]; then
-  python3 -I pipeline/fetch_fda.py --archived
+  python3 -I pipeline/fetch_fda.py
 fi
 python3 -I pipeline/parse_fda.py
 if [ "${1:-}" != "--offline" ]; then
