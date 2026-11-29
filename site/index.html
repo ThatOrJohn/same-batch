@@ -267,172 +267,265 @@
           More ways to query the same graph. Open one to use it.
         </p>
 
-        <details id="cart" class="tool">
-          <summary>
-            <span class="tool-name">Check your groceries</span
-            ><span class="tool-desc"
-              >Search a product name, UPC, PLU or lot code, or scan a
-              barcode</span
-            >
-          </summary>
-          <div class="tool-body">
-            <p class="hint">
-              Search FDA cascade products, reviewed package notices and food
-              enforcement reports.
-              <button type="button" id="demo-show" class="link-button">
-                Show the demo
-              </button>
-            </p>
-            <aside class="demo-card" aria-labelledby="demo-title">
-              <div>
-                <strong id="demo-title"
-                  >Two recalls share code <code>62969</code></strong
+        <div class="tool-card">
+          <details id="cart" class="tool">
+            <summary>
+              <span class="tool-name">Check your groceries</span
+              ><span class="tool-desc"
+                >Search a product name, UPC, PLU or lot code, or scan a
+                barcode</span
+              >
+            </summary>
+            <div class="tool-body">
+              <p class="hint">
+                Search FDA cascade products, reviewed package notices and food
+                enforcement reports.
+                <button type="button" id="demo-show" class="link-button">
+                  Show the demo
+                </button>
+              </p>
+              <aside class="demo-card" aria-labelledby="demo-title">
+                <div>
+                  <strong id="demo-title"
+                    >Two recalls share code <code>62969</code></strong
+                  >
+                  <p>
+                    Compare the date codes on the two Marketside cucumber notices.
+                  </p>
+                </div>
+                <button type="button" id="try-cart">
+                  Run demo: search 62969
+                </button>
+                <button
+                  type="button"
+                  id="demo-hide"
+                  class="demo-hide quiet"
+                  aria-label="Hide demo"
                 >
-                <p>
-                  Compare the date codes on the two Marketside cucumber notices.
-                </p>
-              </div>
-              <button type="button" id="try-cart">
-                Run demo: search 62969
-              </button>
-              <button
-                type="button"
-                id="demo-hide"
-                class="demo-hide quiet"
-                aria-label="Hide demo"
-              >
-                ×
-              </button>
-            </aside>
-            <form id="cart-form" class="row" role="search">
-              <label class="grow"
-                >Search
-                <input
-                  id="cart-q"
-                  type="search"
-                  placeholder="Try dressing or 62969"
-                  autocomplete="off"
-                  spellcheck="false"
-                />
-              </label>
-              <button type="submit">Search</button>
-              <button
-                type="button"
-                id="cart-scan"
-                class="quiet"
-                aria-describedby="cart-scan-note"
-              >
-                Scan barcode
-              </button>
-              <input type="file" id="cart-photo" accept="image/*" hidden />
-            </form>
-            <p id="cart-scan-note" class="small muted">
-              Scan barcode takes or chooses a photo of the barcode on a package.
-              The photo is read in this browser and is not uploaded.
+                  ×
+                </button>
+              </aside>
+              <form id="cart-form" class="row" role="search">
+                <label class="grow"
+                  >Search
+                  <input
+                    id="cart-q"
+                    type="search"
+                    placeholder="Try dressing or 62969"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </label>
+                <button type="submit">Search</button>
+                <button
+                  type="button"
+                  id="cart-scan"
+                  class="quiet"
+                  aria-describedby="cart-scan-note"
+                >
+                  Scan barcode
+                </button>
+                <input type="file" id="cart-photo" accept="image/*" hidden />
+              </form>
+              <p id="cart-scan-note" class="small muted">
+                Scan barcode takes or chooses a photo of the barcode on a package.
+                The photo is read in this browser and is not uploaded.
+              </p>
+              <div id="cart-scan-out" class="scan-out" hidden></div>
+              <p id="cart-status" class="small muted" role="status"></p>
+              <div id="cart-out" class="out"></div>
+            </div>
+          </details>
+          <button
+            type="button"
+            class="tool-help"
+            popovertarget="cart-query-note"
+            aria-label="How it works: Check your groceries"
+          >
+            <span aria-hidden="true">i</span>
+          </button>
+          <div id="cart-query-note" class="query-note" popover>
+            <strong>How it works</strong>
+            <p>
+              Relate ranks product names and enforcement text using full-text indexes.
+              Cypher combines those results with exact package-code and lot-prefix
+              matches, then follows graph links to recall notices and related
+              products.
             </p>
-            <div id="cart-scan-out" class="scan-out" hidden></div>
-            <p id="cart-status" class="small muted" role="status"></p>
-            <div id="cart-out" class="out"></div>
           </div>
-        </details>
+        </div>
 
-        <details id="store" class="tool">
-          <summary>
-            <span class="tool-name">Your store</span
-            ><span class="tool-desc"
-              >Recalls naming a store's own brands, up to a date you
-              choose</span
-            >
-          </summary>
-          <div class="tool-body">
-            <div class="row">
-              <label
-                >Store
-                <select id="store-pick"></select>
-              </label>
-              <label class="grow"
-                >Announced by <output id="asof-label" for="asof"></output>
-                <input id="asof" type="range" step="1" />
-              </label>
-            </div>
-            <div id="store-out" class="out" aria-live="polite"></div>
-          </div>
-        </details>
-
-        <details id="connect" class="tool">
-          <summary>
-            <span class="tool-name">Connect two products</span
-            ><span class="tool-desc"
-              >See whether two recalled products share a notice or trace back to the same source</span
-            >
-          </summary>
-          <div class="tool-body">
-            <form id="connect-form">
-              <p class="hint">Search the products named in FDA's major recall summaries.</p>
-              <div class="compare-pickers">
-                <fieldset id="prod-a">
-                  <legend>First product</legend>
-                  <div class="compare-selected" hidden></div>
-                  <div class="compare-find">
-                    <label for="prod-a-search">Search by product, brand, or company</label>
-                    <input type="search" id="prod-a-search" autocomplete="off" spellcheck="false" disabled />
-                    <p class="small muted compare-status" role="status">Loading products…</p>
-                    <div class="compare-results"></div>
-                    <button type="button" class="quiet compare-more" hidden>Show more products</button>
-                  </div>
-                </fieldset>
-                <fieldset id="prod-b">
-                  <legend>Second product</legend>
-                  <div class="compare-selected" hidden></div>
-                  <div class="compare-find">
-                    <label for="prod-b-search">Search by product, brand, or company</label>
-                    <input type="search" id="prod-b-search" autocomplete="off" spellcheck="false" disabled />
-                    <p class="small muted compare-status" role="status">Choose the first product to see suggestions.</p>
-                    <div class="compare-results"></div>
-                    <button type="button" class="quiet compare-more" hidden>Show more products</button>
-                  </div>
-                </fieldset>
+        <div class="tool-card">
+          <details id="store" class="tool">
+            <summary>
+              <span class="tool-name">Your store</span
+              ><span class="tool-desc"
+                >Recalls naming a store's own brands, up to a date you
+                choose</span
+              >
+            </summary>
+            <div class="tool-body">
+              <div class="row">
+                <label
+                  >Store
+                  <select id="store-pick"></select>
+                </label>
+                <label class="grow"
+                  >Announced by <output id="asof-label" for="asof"></output>
+                  <input id="asof" type="range" step="1" />
+                </label>
               </div>
-              <div class="compare-actions">
-                <button type="submit" id="connect-trace" disabled>Trace connection</button>
-                <button type="button" class="quiet" id="connect-example" hidden>Try an example</button>
-              </div>
-            </form>
-            <div id="connect-out" class="out" aria-live="polite"></div>
-          </div>
-        </details>
-
-        <details id="reach" class="tool">
-          <summary>
-            <span class="tool-name">What else used it?</span
-            ><span class="tool-desc"
-              >Every downstream recall for one source, in announcement
-              order</span
-            >
-          </summary>
-          <div class="tool-body">
-            <div class="row">
-              <label
-                >Recall cascade
-                <select id="cascade-pick"></select>
-              </label>
+              <div id="store-out" class="out" aria-live="polite"></div>
             </div>
-            <div id="reach-out" class="out" aria-live="polite"></div>
+          </details>
+          <button
+            type="button"
+            class="tool-help"
+            popovertarget="store-query-note"
+            aria-label="How it works: Your store"
+          >
+            <span aria-hidden="true">i</span>
+          </button>
+          <div id="store-query-note" class="query-note" popover>
+            <strong>How it works</strong>
+            <p>
+              Cypher follows links from the retailer to its own brands and the notices
+              that name them. A date filter keeps notices announced by your cutoff.
+              The query uses product-level brand links when available.
+            </p>
           </div>
-        </details>
+        </div>
 
-        <details id="repeat" class="tool">
-          <summary>
-            <span class="tool-name">Who keeps showing up?</span
-            ><span class="tool-desc"
-              >Companies that recalled products in more than one cascade</span
-            >
-          </summary>
-          <div class="tool-body">
-            <p class="hint">Only firms FDA's tables name are counted.</p>
-            <div id="repeat-out" class="out"></div>
+        <div class="tool-card">
+          <details id="connect" class="tool">
+            <summary>
+              <span class="tool-name">Connect two products</span
+              ><span class="tool-desc"
+                >See whether two recalled products share a notice or trace back to the same source</span
+              >
+            </summary>
+            <div class="tool-body">
+              <form id="connect-form">
+                <p class="hint">Search the products named in FDA's major recall summaries.</p>
+                <div class="compare-pickers">
+                  <fieldset id="prod-a">
+                    <legend>First product</legend>
+                    <div class="compare-selected" hidden></div>
+                    <div class="compare-find">
+                      <label for="prod-a-search">Search by product, brand, or company</label>
+                      <input type="search" id="prod-a-search" autocomplete="off" spellcheck="false" disabled />
+                      <p class="small muted compare-status" role="status">Loading products…</p>
+                      <div class="compare-results"></div>
+                      <button type="button" class="quiet compare-more" hidden>Show more products</button>
+                    </div>
+                  </fieldset>
+                  <fieldset id="prod-b">
+                    <legend>Second product</legend>
+                    <div class="compare-selected" hidden></div>
+                    <div class="compare-find">
+                      <label for="prod-b-search">Search by product, brand, or company</label>
+                      <input type="search" id="prod-b-search" autocomplete="off" spellcheck="false" disabled />
+                      <p class="small muted compare-status" role="status">Choose the first product to see suggestions.</p>
+                      <div class="compare-results"></div>
+                      <button type="button" class="quiet compare-more" hidden>Show more products</button>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="compare-actions">
+                  <button type="submit" id="connect-trace" disabled>Trace connection</button>
+                  <button type="button" class="quiet" id="connect-example" hidden>Try an example</button>
+                </div>
+              </form>
+              <div id="connect-out" class="out" aria-live="polite"></div>
+            </div>
+          </details>
+          <button
+            type="button"
+            class="tool-help"
+            popovertarget="connect-query-note"
+            aria-label="How it works: Connect two products"
+          >
+            <span aria-hidden="true">i</span>
+          </button>
+          <div id="connect-query-note" class="query-note" popover>
+            <strong>How it works</strong>
+            <p>
+              Cypher’s <code>ANY SHORTEST</code> finds a path with the fewest hops
+              between your selections. It follows product-to-notice,
+              notice-to-cascade, and same-product links, so a shared brand alone
+              cannot connect them.
+            </p>
           </div>
-        </details>
+        </div>
+
+        <div class="tool-card">
+          <details id="reach" class="tool">
+            <summary>
+              <span class="tool-name">What else used it?</span
+              ><span class="tool-desc"
+                >Every downstream recall for one source, in announcement
+                order</span
+              >
+            </summary>
+            <div class="tool-body">
+              <div class="row">
+                <label
+                  >Recall cascade
+                  <select id="cascade-pick"></select>
+                </label>
+              </div>
+              <div id="reach-out" class="out" aria-live="polite"></div>
+            </div>
+          </details>
+          <button
+            type="button"
+            class="tool-help"
+            popovertarget="reach-query-note"
+            aria-label="How it works: What else used it?"
+          >
+            <span aria-hidden="true">i</span>
+          </button>
+          <div id="reach-query-note" class="query-note" popover>
+            <strong>How it works</strong>
+            <p>
+              Cypher starts with the selected recall cascade and follows links to
+              company notices and products, sorted by announcement date. A second
+              query uses <code>NOT EXISTS</code> to find linked enforcement records
+              that aren’t already represented by the cascade’s notices or firms.
+            </p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <details id="repeat" class="tool">
+            <summary>
+              <span class="tool-name">Who keeps showing up?</span
+              ><span class="tool-desc"
+                >Companies that recalled products in more than one cascade</span
+              >
+            </summary>
+            <div class="tool-body">
+              <p class="hint">Only firms FDA's tables name are counted.</p>
+              <div id="repeat-out" class="out"></div>
+            </div>
+          </details>
+          <button
+            type="button"
+            class="tool-help"
+            popovertarget="repeat-query-note"
+            aria-label="How it works: Who keeps showing up?"
+          >
+            <span aria-hidden="true">i</span>
+          </button>
+          <div id="repeat-query-note" class="query-note" popover>
+            <strong>How it works</strong>
+            <p>
+              Cypher groups official notices by the company that issued them.
+              <code>collect(DISTINCT …)</code> counts each cascade only once per
+              company, even if that company issued several notices.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section id="about" aria-labelledby="about-h" class="about">
