@@ -3,17 +3,20 @@
 The submission deadline is Friday, December 11, 2026 at 8:00 PM Central (6:00 PM Pacific). See the [official rules](https://relate.devpost.com/rules).
 
 ## Sat 11/28 – Sun 11/29 · Prove Relate works
+
 - [x] Load `pipeline/seed.json` into `./graph.rl` with the CLI; verify counts.
 - [x] Make the six demo queries in `pipeline/queries.cypher` run; record dialect fixes.
 - [x] Browser spike: Relate WASM in a dedicated worker, OPFS store, load seed via `UNWIND $rows`, run Q1. **Test Safari and Chrome.**
 
 ## Mon 11/30 – Wed 12/2 · Real data pipeline
+
 - [x] HTML parser for all 17 FDA major-recall pages; diff against `pipeline/seed.json`.
 - [x] Fetch linked notices and PDFs and expose reviewed package details. Initial coverage is 14 entries from seven notices across three cascades. Additional notices can be reviewed by cascade with `pipeline/fetch_packages.py --cascade ID`.
 - [x] openFDA food enforcement weekly pull; link records to cascades where a source supports it.
 - [x] Add `refresh-data.yml` to fetch, rebuild, run the six query checks, commit data changes, and trigger deployment.
 
 ## Thu 12/3 – Sat 12/5 · Site (first version done 11/28; deploy via `pages.yml`)
+
 - [x] Shopper entry point: select one item, inspect its package and supply-chain connections, then explore related products in its recall cascade.
 - [x] Connection view: pick two products → path to shared supplier.
 - [x] Reach view: cascade tree, each link opens its source notice.
@@ -28,7 +31,7 @@ The submission deadline is Friday, December 11, 2026 at 8:00 PM Central (6:00 PM
 - [x] Show which field matched and put the notice link next to its lot or date limits. Distinguish exact package codes from text hits and use “No match in the records searched” for empty results. Add reviewed package notices where they improve a specific shopper example.
 - [x] Keep each `62969` result’s package limits and source visible when its product opens in the graph. Check the two notice traces, search states, focus handoff, and documented and suspected evidence with the real Relate WASM queries at compact and desktop widths in a DOM harness.
 - [x] Verify on the deployed site that both `62969` traces open the correct notice evidence, keyboard activation moves focus to the graph, and a repeat visit reopens the OPFS store in the desktop in-app browser.
-- [ ] Repeat the guided flow on mobile Safari and Chrome, including scrolling to the graph and reopening the OPFS store.
+- [x] Repeat the guided flow on mobile Safari and Chrome, including scrolling to the graph and reopening the OPFS store.
 
 ## Before submission · Ship
 
