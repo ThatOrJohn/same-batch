@@ -419,7 +419,8 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
   canDrag.addEventListener("change", () => draw());
   peek.querySelector("button").addEventListener("click", () =>
     details.closest(".atlas-inspector").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
-  if (ordered.length) await chooseCascade(ordered[0].id);
+  const requested = new URLSearchParams(location.search).get("cascade");
+  if (ordered.length) await chooseCascade(cascades.has(requested) ? requested : ordered[0].id);
   else {
     reset("No recall cascades available");
   }

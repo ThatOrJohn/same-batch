@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark"; } catch {}</script>
+  <title>How the graph works · Same Batch</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./how-it-works.css">
+  <script type="module" src="./how-it-works.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap mast-row">
+    <a class="wordmark" href="./">Same Batch</a>
+    <nav aria-label="Site"><a href="./">Recall explorer ↗</a></nav>
+  </div></header>
+  <main class="story">
+    <article>
+      <p class="eyebrow">How the graph works</p>
+      <h1>Why recall a gyro kit over a cucumber?</h1>
+      <p>Follow a grocery item through the FDA’s 2024 Agrotato cucumber recall, one connection at a time.</p>
+      <div class="story-controls">
+        <button id="advance" type="button" disabled>Trace it back ↓</button>
+        <button id="play" class="quiet" type="button" disabled>Play walkthrough</button>
+      </div>
+      <p id="caption" role="status">Opening the recall graph…</p>
+      <noscript>Enable JavaScript to trace this product.</noscript>
+      <details id="technical"><summary>See the Cypher query</summary>
+        <p>Relate runs this query in your browser. It starts with the kit’s product ID, follows its notice to the cascade, then finds products covered by notices in that cascade.</p>
+        <pre><code id="statement"></code></pre>
+      </details>
+      <p><a id="explore" href="./?cascade=agrotato-cucumbers-2024#map">Explore this recall ↗</a></p>
+    </article>
+    <section class="trace" aria-label="Product connections">
+      <div class="point product"><small>Product</small><strong id="product">Gyro Family Kit</strong></div>
+      <div class="hop" hidden><span class="edge">covered by</span>
+        <div class="point notice"><small>Company notice</small><strong id="firm"></strong><a id="notice-link">Read notice ↗</a></div>
+      </div>
+      <div class="hop" hidden><span class="edge">part of</span>
+        <div class="point source"><small>Source recall</small><strong id="root"></strong><a id="source-link">FDA cascade page ↗</a></div>
+      </div>
+      <div class="hop" hidden><span class="edge">also includes</span>
+        <div class="branches" id="branches"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
