@@ -360,20 +360,24 @@
             <summary>
               <span class="tool-name">Your store</span
               ><span class="tool-desc"
-                >Recalls naming a store's own brands, up to a date you
-                choose</span
+                >Recalls naming a store's own brands within an announcement date range</span
               >
             </summary>
             <div class="tool-body">
-              <div class="row">
+              <div class="row store-filters">
                 <label
                   >Store
-                  <select id="store-pick"></select>
+                  <select id="store-pick" disabled></select>
                 </label>
-                <label class="grow"
-                  >Announced by <output id="asof-label" for="asof"></output>
-                  <input id="asof" type="range" step="1" />
+                <label class="store-date"
+                  >Announced from
+                  <input id="store-from" type="date" required disabled />
                 </label>
+                <label class="store-date"
+                  >Announced through
+                  <input id="store-through" type="date" required disabled />
+                </label>
+                <button type="button" class="quiet" id="store-all-dates" disabled>All dates</button>
               </div>
               <div id="store-out" class="out" aria-live="polite"></div>
             </div>
@@ -390,7 +394,7 @@
             <strong>How it works</strong>
             <p>
               Cypher follows links from the retailer to its own brands and the notices
-              that name them. A date filter keeps notices announced by your cutoff.
+              that name them. A date filter keeps notices announced within your selected range.
               The query uses product-level brand links when available.
             </p>
           </div>

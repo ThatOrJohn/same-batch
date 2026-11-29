@@ -40,12 +40,12 @@ RETURN r.announced AS announced, f.name AS firm, p.name AS product, b.name AS br
        COLLECT { MATCH (r)-[:NAMES_BRAND]->(x:Brand) RETURN x.name } AS recall_brands, r.source AS source
 ORDER BY announced, firm, product LIMIT 200;
 
-// ---- Q3  "What reached my store, and what was public on date X?" -----------
+// ---- Q3  "What reached my store within this announcement date range?" -----
 // Retailer reach is recall-level (NAMES_BRAND), because most rows don't tie brands
 // to individual products. Filters on the company announcement date: the seed has
-// no FDA posting dates yet. Pass $asOf as a JSON string: --param 'asOf="2024-03-01"'.
+// no FDA posting dates yet. Pass $from and $through as ISO date strings.
 MATCH (s:Retailer {name: $store})<-[:STORE_BRAND_OF]-(b:Brand)<-[:NAMES_BRAND]-(r:Recall)-[:PART_OF]->(c:Cascade)
-WHERE r.announced <= date($asOf)
+WHERE r.announced >= date($from) AND r.announced <= date($through)
 MATCH (r)-[:COVERS]->(p:Product)
 // A product-level SOLD_AS beats the recall-level brand list: if the product is tied
 // to brands and none is this one, drop it (e.g. FCF Cilantro Dressing is TJ, not H-E-B).

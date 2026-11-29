@@ -348,7 +348,15 @@ async function showCascade(id, scroll = false) {
 }
 
 // ---- 3. Your store (Q3) ----------------------------------------------------
-let storeTimer;
+let storeVersion = 0;
+
+function storeDateRange(now = new Date()) {
+  const year = now.getFullYear(), month = now.getMonth(), day = now.getDate();
+  const through = new Date(Date.UTC(year, month, day));
+  const lastDay = new Date(Date.UTC(year, month - 5, 0)).getUTCDate();
+  const from = new Date(Date.UTC(year, month - 6, Math.min(day, lastDay)));
+  return [from, through].map((value) => value.toISOString().slice(0, 10));
+}
 
 async function setupStore() {
   const [stores, [span]] = await Promise.all([query(SQ.retailers), query(SQ.firstDate)]);
@@ -358,30 +366,34 @@ async function setupStore() {
     for (const b of s.brands) storeOf.set(b, s.name);
   }
   sel.value = "H-E-B";
-  const slider = document.getElementById("asof");
-  const lo = Date.parse(span.lo + "T00:00:00Z") / 864e5, hi = Date.parse(span.hi + "T00:00:00Z") / 864e5;
-  Object.assign(slider, { min: lo, max: hi, value: hi });
-  const sync = () => {
-    const iso = new Date(slider.value * 864e5).toISOString().slice(0, 10);
-    document.getElementById("asof-label").value = date(iso);
-    slider.setAttribute("aria-valuetext", date(iso));
-    slider.style.setProperty("--control-value", slider.value);
-    slider.style.setProperty("--attr-min", slider.min);
-    slider.style.setProperty("--attr-max", slider.max);
-    return iso;
-  };
-  sync();
-  slider.addEventListener("input", () => { const iso = sync(); clearTimeout(storeTimer); storeTimer = setTimeout(() => showStore(iso), 120); });
-  sel.addEventListener("change", () => showStore(sync()));
-  return sync;
+  const from = document.getElementById("store-from");
+  const through = document.getElementById("store-through");
+  const allDates = document.getElementById("store-all-dates");
+  [from.value, through.value] = storeDateRange();
+  const refresh = () => showStore(sel.value, from.value, through.value);
+  for (const field of [sel, from, through]) {
+    field.disabled = false;
+    field.addEventListener("change", refresh);
+  }
+  allDates.disabled = !span?.lo || !span.hi;
+  allDates.addEventListener("click", () => {
+    from.value = span.lo;
+    through.value = span.hi;
+    refresh();
+  });
+  return refresh;
 }
 
-async function showStore(asOf) {
+async function showStore(store, from, through) {
+  const version = ++storeVersion;
   const out = document.getElementById("store-out");
-  const store = document.getElementById("store-pick").value;
+  if (!from || !through) return fill(out, note("Choose both announcement dates."));
+  if (from > through) return fill(out, note("Choose a start date on or before the end date.", "bad"));
+  const range = `${date(from)} through ${date(through)}`;
   try {
-    const rows = await query("Q3", { store, asOf });
-    if (!rows.length) return fill(out, note(`No recalls naming ${store} brands were announced by ${date(asOf)}.`));
+    const rows = await query("Q3", { store, from, through });
+    if (version !== storeVersion) return;
+    if (!rows.length) return fill(out, note(`No recalls naming ${store} brands were announced from ${range}.`));
     const by = new Map();
     for (const r of rows) {
       const k = r.cascade;
@@ -390,7 +402,7 @@ async function showStore(asOf) {
     }
     const nCasc = by.size;
     fill(out,
-      h("p", { class: "answer" }, `${rows.length} product${rows.length > 1 ? "s" : ""} in ${nCasc} cascade${nCasc > 1 ? "s" : ""}, announced by ${date(asOf)}.`),
+      h("p", { class: "answer" }, `${rows.length} product${rows.length > 1 ? "s" : ""} in ${nCasc} cascade${nCasc > 1 ? "s" : ""}, announced from ${range}.`),
       [...by].map(([title, rs]) => h("div", { class: "group" },
         h("h3", {}, [...cascades.values()].find((c) => c.title === title)?.label ?? title),
         h("ul", { class: "plain" }, rs.map((r) => h("li", {},
@@ -398,7 +410,7 @@ async function showStore(asOf) {
           r.link === "product" ? badge("documented", "This product is tied to the brand on the recall row or a package list")
                                : h("span", { class: "muted small" }, "recall row names this brand among others")))))),
       h("p", { class: "muted small" }, "Company announcement dates. FDA's tables don't give posting dates."));
-  } catch (e) { fail(out, e); }
+  } catch (e) { if (version === storeVersion) fail(out, e); }
 }
 
 // ---- 4. Who keeps showing up? (Q4) -----------------------------------------
@@ -647,8 +659,8 @@ const mapReady = (async () => {
 })();
 
 mapReady.then(async () => {
-  const sync = await setupStore();
-  await Promise.all([showCascade("rizo-lopez-2024"), showStore(sync()), showRepeat()]);
+  const refreshStore = await setupStore();
+  await Promise.all([showCascade("rizo-lopez-2024"), refreshStore(), showRepeat()]);
 }).catch((e) => setStatus(graphError?.message ?? `Something went wrong: ${e.message}`, true));
 
 // ---- theme: System / Dark / Light, mirrored into <meta name="color-scheme"> ----

@@ -77,7 +77,7 @@ Run `pipeline/build.sh` to fetch fresh FDA and openFDA data, regenerate the grap
 - **Where was it distributed?** The map shows explicitly listed U.S. states from reviewed company notices and clearly enumerated distribution lists in documented openFDA reports. Select a company or product in the graph to see its notice's coverage, or choose a state to check the map. The optional browser location lookup runs on-device. Reviewed notice coverage is maintained in `data/fda/distribution.json`.
 - **What did these have in common?** Shortest path between two products to their shared upstream supplier.
 - **What else used it?** Everything a cascade reached, with the notice behind every link.
-- **What reached my store, and when was it announced?** Store view with a date slider. (FDA's tables give company announcement dates, not FDA posting dates.)
+- **What reached my store, and when was it announced?** Filter by company announcement date, with the past six months selected by default.
 - **Who keeps showing up?** Processors and store brands that recur across cascades.
 - **Is this thing affected?** Search product names, UPCs and lot codes across the tables and openFDA enforcement reports.
 - **Beyond the table:** enforcement reports from firms FDA's cascade table doesn't list, each marked documented or suspected.

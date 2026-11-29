@@ -7,7 +7,7 @@ import { isWasmTrap } from "../node_modules/@relate/relate-wasm/trap.js";
 const QUERY_PARAMS = [
   { a: "Chicken Enchiladas Verde", b: "Poblano Caesar Dressing" },
   { cascade: "rizo-lopez-2024" },
-  { store: "H-E-B", asOf: "2026-08-31" },
+  { store: "H-E-B", from: "2026-02-28", through: "2026-08-31" },
   {},
   { q: "cilantro dressing" },
   { cascade: "jif-peanut-butter-2022" },
