@@ -53,12 +53,17 @@ node site/build-state-map.mjs "$OUT/data/us-states.json"
 cp pipeline/load_params.json pipeline/load.cypher pipeline/queries.cypher "$OUT/data/"
 cp -R site/node_modules/@relate/relate-wasm "$OUT/vendor/relate"
 rm -f "$OUT/vendor/relate/package.json" "$OUT/vendor/relate/README.md"
-# Barcode decoder (zxing-wasm reader, MIT), loaded only when someone scans.
+# Barcode decoder, loaded only when someone scans.
 Z=site/node_modules/zxing-wasm
 mkdir -p "$OUT/vendor/zxing/es/reader"
 cp "$Z/dist/es/reader/index.js" "$OUT/vendor/zxing/es/reader/"
 cp "$Z/dist/es/share.js" "$OUT/vendor/zxing/es/"
 cp "$Z/dist/reader/zxing_reader.wasm" "$Z/LICENSE" "$OUT/vendor/zxing/"
+# Publish the notices for the software and map data served by Pages.
+cp -R site/licenses "$OUT/licenses"
+cp LICENSE "$OUT/licenses/same-batch-MIT.txt"
+cp "$Z/LICENSE" "$OUT/licenses/zxing-wasm-MIT.txt"
+cp site/node_modules/us-atlas/LICENSE "$OUT/licenses/us-atlas-ISC.txt"
 # Data version: the worker reloads the browser store only when this changes.
 cat pipeline/load_params.json pipeline/load.cypher | shasum -a 256 | cut -c1-16 > "$OUT/data/version.txt"
 touch "$OUT/.nojekyll"

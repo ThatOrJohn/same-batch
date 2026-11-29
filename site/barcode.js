@@ -1,7 +1,6 @@
 // Package barcodes: decode a photo on the device and turn the digits into the forms
 // FDA notices print. The photo never leaves the browser: the ZXing WASM decoder is
-// served from ./vendor/zxing and loaded only when someone scans. The optional product
-// name lookup sends only the barcode number to Open Food Facts.
+// served from ./vendor/zxing and loaded only when someone scans.
 
 let reader;
 function loadReader() {
@@ -60,20 +59,10 @@ export async function decodePhoto(file) {
   return null;
 }
 
-// Product name for a barcode from Open Food Facts (community-contributed, no key).
-// Only on request: this sends the barcode number, and nothing else, to their server.
-export async function lookupProductName(lookup) {
+// Open the community product record using the same UPC/EAN normalization as lookup.
+export function openFoodFactsProductUrl(lookup) {
   const code = lookup.upc ? "0" + lookup.upc : lookup.digits;
-  if (!/^\d{8,13}$/.test(code)) return null;
-  const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,brands,quantity`,
-    { signal: AbortSignal.timeout(10000), credentials: "omit", referrerPolicy: "no-referrer" });
-  if (r.status === 404) return null;
-  if (!r.ok) throw new Error(`Open Food Facts: HTTP ${r.status}`);
-  const j = await r.json();
-  const text = (v) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 200) : null);
-  const name = text(j?.product?.product_name);
-  if (j?.status !== 1 || !name) return null;
-  return { name, brands: text(j.product.brands), quantity: text(j.product.quantity), url: `https://world.openfoodfacts.org/product/${code}` };
+  return `https://world.openfoodfacts.org/product/${code}`;
 }
 
 function checkDigitOk(d) {

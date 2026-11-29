@@ -1,6 +1,6 @@
 import { setupRecallMap, packageSummary } from "./recall-map.js";
 import { SQ } from "./site-queries.js";
-import { barcodeLookup, decodePhoto, lookupProductName } from "./barcode.js";
+import { barcodeLookup, decodePhoto, openFoodFactsProductUrl } from "./barcode.js";
 
 // ---- worker RPC ------------------------------------------------------------
 const worker = new Worker("./db-worker.js", { type: "module" });
@@ -541,7 +541,7 @@ async function cart(lookup = null, { demo = false } = {}) {
 
 // Scan barcode: a photo (camera or library) decoded in the browser, then the search above.
 // The panel shows what was read (number + crop of the photo) so a miss can be told apart
-// from a misread, and offers a product name lookup that only runs when asked.
+// from a misread, and links to the matching Open Food Facts product page.
 const cartPhoto = document.getElementById("cart-photo");
 const scanOut = document.getElementById("cart-scan-out");
 let cropUrl = null;
@@ -556,25 +556,6 @@ function showScan(lookup, crop) {
   scanOut.dataset.digits = lookup ? lookup.digits.replace(/^0(?=\d{12}$)/, "") : "";
   scanOut.hidden = !lookup;
   if (!lookup) return scanOut.replaceChildren();
-  const nameOut = h("div", { class: "small" });
-  const lookupBtn = h("button", { type: "button", class: "quiet", onclick: async () => {
-    lookupBtn.disabled = true;
-    fill(nameOut, h("p", { class: "muted" }, "Asking Open Food Facts…"));
-    try {
-      const found = await lookupProductName(lookup);
-      if (!scanOut.contains(nameOut)) return; // a newer scan replaced this one
-      lookupBtn.remove();
-      fill(nameOut, found
-        ? h("p", {}, h("strong", {}, found.name), [found.brands, found.quantity].filter(Boolean).map((t) => ` · ${t}`),
-            h("span", { class: "muted" }, " · name from "), link(found.url, "Open Food Facts ↗"),
-            h("span", { class: "muted" }, " (community-contributed, not FDA)"))
-        : h("p", { class: "muted" }, "Open Food Facts has no product name for this number."));
-    } catch (e) {
-      if (!scanOut.contains(nameOut)) return;
-      lookupBtn.disabled = false;
-      fill(nameOut, h("p", { class: "bad" }, `Name lookup failed. ${e.message}`));
-    }
-  } }, "Look up product name");
   fill(scanOut,
     cropUrl ? h("img", { src: cropUrl, alt: `Part of your photo where barcode ${lookup.display} was read` }) : null,
     h("div", {},
@@ -582,9 +563,9 @@ function showScan(lookup, crop) {
       h("p", { class: "small muted" }, cropUrl
         ? `${lookup.format}, check digit valid. Compare with the numbers printed under the bars.`
         : `${lookup.format}, check digit valid.`),
-      lookupBtn,
-      h("p", { class: "small muted" }, "Sends only this number to Open Food Facts."),
-      nameOut));
+      h("p", { class: "small" },
+        h("a", { href: openFoodFactsProductUrl(lookup), target: "_blank", rel: "noreferrer" },
+          "Look up this barcode on Open Food Facts ↗"))));
 }
 
 document.getElementById("cart-scan").addEventListener("click", () => cartPhoto.click());

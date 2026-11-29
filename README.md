@@ -115,10 +115,13 @@ All public, no API keys.
 
 ## Third-party and AI tools
 
-- Runtime: Relate (`@relate/relate-wasm`, Apache-2.0). **Scan barcode** loads the [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) reader (MIT, self-hosted under `vendor/zxing/`) only when someone scans; photos are decoded in the browser and never uploaded. After a scan, **Look up product name** sends only the barcode number to [Open Food Facts](https://world.openfoodfacts.org) (community data, ODbL; no key) and labels the name as coming from there, not FDA. The pipeline uses only the Python standard library.
+- Runtime: Relate (`@relate/relate-wasm`, Apache-2.0). **Scan barcode** loads the [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) reader, which uses an MIT JavaScript wrapper and Apache-2.0 ZXing-C++ code. Photos are decoded in the browser. After a scan, an optional link opens the barcode’s product page on [Open Food Facts](https://world.openfoodfacts.org). The pipeline uses only the Python standard library.
+- Maps: [us-atlas](https://github.com/topojson/us-atlas) (ISC) provides geometry derived from the U.S. Census Bureau’s 2017 Cartographic Boundary Files. D3 Geo and TopoJSON Client process the geometry at build time.
 - Data: FDA.gov pages and openFDA (public, no keys). Not affiliated with FDA.
 - AI: Claude Code (Anthropic) and Codex (OpenAI) helped write the pipeline, queries and site.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Relate itself is Apache-2.0. Recall data comes from FDA.gov and openFDA, which are public domain U.S. government works.
+Same Batch’s original code is licensed under MIT. See [LICENSE](LICENSE). Third-party components and map data retain their own terms. The Pages build serves the [licenses and data credits](https://thatorjohn.github.io/same-batch/licenses/) with the site.
+
+Recall records preserve source links to FDA tables, company notices, and openFDA enforcement reports. FDA website content is generally public domain, and openFDA makes its data available under CC0 1.0 unless otherwise noted. Company-authored materials can carry third-party rights even when FDA hosts them. Same Batch extracts factual details such as UPCs, lot codes, dates, and distribution areas and links to the original notices and attachments. See the [FDA website policies](https://www.fda.gov/about-fda/about-website/website-policies) and [openFDA terms](https://open.fda.gov/terms/).
