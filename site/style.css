@@ -135,7 +135,7 @@ button.item-result:hover { background: var(--bg); }
 .reason-badge svg, .reason-families svg { flex: none; width: 1.05rem; height: 1.05rem; }
 .atlas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(15rem, 1fr);
   overflow: clip; background: var(--bg); border: 1px solid var(--line); }
-.atlas-plot { min-width: 0; background-color: var(--card);
+.atlas-plot { min-width: 0; container-type: inline-size; background-color: var(--card);
   background-image: linear-gradient(color-mix(in srgb, var(--line) 32%, transparent) 1px, transparent 1px);
   background-size: 100% 24px; }
 .atlas-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -150,6 +150,11 @@ button.item-result:hover { background: var(--bg); }
 .legend-notice::before { background: var(--doc); rotate: 45deg; }
 .legend-product::before { background: var(--muted); border-radius: 50%; scale: .7; }
 #map-viewport { min-height: 12rem; }
+#map-viewport[data-initial]::before { content: ""; display: block; aspect-ratio: var(--wide-ratio); }
+#map-viewport[data-initial] #map-plot { display: none; }
+@container (width < 560px) {
+  #map-viewport[data-initial]::before { aspect-ratio: var(--compact-ratio); }
+}
 .map-kind { display: block; color: var(--muted); font: .72rem var(--mono); text-transform: uppercase; letter-spacing: .06em; }
 
 .map-action { display: block; text-align: left; }

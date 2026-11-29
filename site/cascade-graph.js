@@ -1,3 +1,5 @@
+import { branchRows, cascadeHeight, cascadeLayout } from "./cascade-layout.mjs";
+
 export function svg(tag, attrs, value) {
   const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const [key, val] of Object.entries(attrs)) el.setAttribute(key, val);
@@ -6,28 +8,27 @@ export function svg(tag, attrs, value) {
 }
 
 export function renderCascadeGraph(plot, nodes, compact, onSelect) {
-  const width = compact ? 360 : 760;
+  const layout = cascadeLayout(compact);
+  const { width, firstRow, rowHeight, productColumns } = layout;
   const labelWidth = compact ? 155 : 166;
   const center = labelWidth / 2;
   const symbolY = 16;
   const nodeHeight = 56;
-  const rowHeight = compact ? 58 : 51;
-  const productColumns = compact ? [193] : [391, 582];
   const companyX = compact ? 12 : 202;
   const cascadeX = compact ? (width - labelWidth) / 2 : 13;
   const stagger = 12;
-  let nextBranch = compact ? 84 : 39;
+  let totalRows = 0;
   let branchTop, productIndex;
   for (const node of nodes.slice(1)) {
     if (node.hidden) continue;
     if (node.kind === "recall") {
-      branchTop = nextBranch;
+      branchTop = firstRow + totalRows * rowHeight;
       productIndex = 0;
       const shown = node.collapsed ? 0 : node.productCount;
-      const rows = Math.max(1, Math.ceil(shown / productColumns.length));
+      const rows = branchRows(shown, layout);
       node.x = companyX;
       node.y = branchTop + (rows - 1) * rowHeight / 2;
-      nextBranch += rows * rowHeight;
+      totalRows += rows;
     } else {
       const column = productIndex % productColumns.length;
       node.x = productColumns[column];
@@ -35,7 +36,7 @@ export function renderCascadeGraph(plot, nodes, compact, onSelect) {
       productIndex++;
     }
   }
-  const height = Math.max(nextBranch + (compact ? 8 : stagger + 4), 215);
+  const height = cascadeHeight(totalRows, layout);
   nodes[0].x = cascadeX;
   nodes[0].y = compact ? 12 : Math.min((height - nodeHeight) / 2, 180);
   plot.setAttribute("viewBox", `0 0 ${width} ${height}`);

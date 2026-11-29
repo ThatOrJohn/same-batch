@@ -163,11 +163,12 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
 
   async function openCascade(id, recallId) {
     const request = ++version;
+    const initial = viewport.hasAttribute("data-initial") && !currentCascade;
     currentCascade = id;
     const c = cascades.get(id);
     heading.textContent = c.label;
     cascadeRows = null;
-    reset("Opening the recall cascade…");
+    if (!initial) reset("Opening the recall cascade…");
     try {
       const result = await query(cascadeQuery, { id });
       if (request !== version) return;
@@ -181,6 +182,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
   }
 
   function reset(message) {
+    viewport.removeAttribute("data-initial");
     plot.replaceChildren();
     plot.classList.remove("cascade-plot");
     dragHint.hidden = true;
@@ -296,6 +298,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
     plot.setAttribute("aria-label", `${counts.textContent} for ${graphName}. Explore the nodes with Inspect a connection.`);
     const labels = svg("g", { class: "map-labels" });
     if (currentCascade) {
+      viewport.removeAttribute("data-initial");
       renderCascadeGraph(plot, nodes, compact, index => {
         const n = nodes[index];
         const id = n.notice?.recall;

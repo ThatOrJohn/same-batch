@@ -23,6 +23,15 @@ export function setupDistributionMap({ h, link }) {
   const stateNames = new Map();
   const paths = new Map();
   let assets, evidence, state = "", notices = [];
+  // Fetch geometry near the viewport so it does not compete with the recall graph.
+  const visibility = typeof IntersectionObserver === "function"
+    ? new IntersectionObserver(entries => {
+      if (!panel.hidden && entries.some(entry => entry.isIntersecting)) {
+        visibility.unobserve(panel);
+        load();
+      }
+    }, { rootMargin: "120px" })
+    : null;
 
   function fetchJson(url) {
     return fetch(url).then(response => {
@@ -45,11 +54,14 @@ export function setupDistributionMap({ h, link }) {
           chart.append(path);
           paths.set(item.code, { ...item, path });
         }
-      }).catch(error => {
-        assets = null;
-        summary.textContent = "The distribution map could not load.";
-        throw error;
       });
+  }
+
+  function load() {
+    assets ??= loadAssets().then(render).catch(() => {
+      assets = null;
+      summary.textContent = "The distribution map could not load.";
+    });
   }
 
   function getRecords(notice) {
@@ -148,16 +160,17 @@ export function setupDistributionMap({ h, link }) {
   return (scope, rows) => {
     panel.hidden = !rows?.length;
     if (panel.hidden) {
+      visibility?.unobserve(panel);
       resetLocation();
       return;
     }
     title.textContent = scope;
     notices = rows;
     if (evidence) render();
-    else {
+    else if (!assets) {
       summary.textContent = "Loading distribution data…";
-      assets ??= loadAssets();
-      assets.then(render).catch(() => {});
+      if (visibility) visibility.observe(panel);
+      else load();
     }
   };
 }

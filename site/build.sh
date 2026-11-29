@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=_site
 rm -rf "$OUT" && mkdir -p "$OUT/data" "$OUT/vendor"
-cp site/style.css site/app.js site/barcode.js site/site-queries.js site/recall-map.js site/recall-reasons.js site/cascade-graph.js site/distribution-map.js site/db-worker.js "$OUT/"
+cp site/style.css site/app.js site/barcode.js site/site-queries.js site/recall-map.js site/recall-reasons.js site/cascade-graph.js site/cascade-layout.mjs site/distribution-map.js site/db-worker.js "$OUT/"
 # Render freshness in the initial HTML, independently of the browser graph cache.
 python3 -I - <<'PYBUILD'
 from datetime import datetime
@@ -47,6 +47,7 @@ html = (html.replace("<!--checked-time-->", stamp_html(checked))
         .replace("<!--latest-recall-->", recent))
 Path("_site/index.html").write_text(html)
 PYBUILD
+node site/build-graph-placeholder.mjs "$OUT"
 cp data/fda/distribution.json "$OUT/data/"
 node site/build-state-map.mjs "$OUT/data/us-states.json"
 cp pipeline/load_params.json pipeline/load.cypher pipeline/queries.cypher "$OUT/data/"

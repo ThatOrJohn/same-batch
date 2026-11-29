@@ -43,13 +43,15 @@ async function dropOldStores(keep) {
 async function boot(force = false) {
   const t0 = performance.now();
   status("Starting Relate (WebAssembly)…");
-  await init();
-  const tInit = performance.now();
   // version.txt is a hash of load_params.json + load.cypher written by site/build.sh.
   // Each data version gets its own OPFS store (a fresh store reopens much faster than
   // one that was wiped and reloaded), and stores from older versions are deleted.
-  const [version, queriesText] = (await Promise.all(
-    ["./data/version.txt", "./data/queries.cypher"].map(fetchText))).map((t, i) => (i ? t : t.trim()));
+  const [tInit, versionText, queriesText] = await Promise.all([
+    init().then(() => performance.now()),
+    fetchText("./data/version.txt"),
+    fetchText("./data/queries.cypher"),
+  ]);
+  const version = versionText.trim();
   if (!db) {
     const name = `sb-${version}`;
     await dropOldStores(name);

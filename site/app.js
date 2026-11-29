@@ -42,6 +42,8 @@ function graphFailed(message) {
   if (document.getElementById("map-item").disabled) {
     document.getElementById("map-h").textContent = "Recalls unavailable";
     document.getElementById("map-counts").textContent = "Could not open the recall graph.";
+    document.getElementById("map-viewport").removeAttribute("data-initial");
+    document.getElementById("map-legend").hidden = true;
     document.getElementById("map-node").replaceChildren(h("option", {}, "Connections unavailable"));
   }
 }
