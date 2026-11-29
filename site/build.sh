@@ -42,7 +42,9 @@ name = (f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(company
 recent = f"{name} · {stamp_html(day)}" if company else stamp_html(day)
 
 html = Path("site/index.html").read_text()
-html = html.replace("<!--checked-time-->", stamp_html(checked)).replace("<!--latest-recall-->", recent)
+html = (html.replace("<!--checked-time-->", stamp_html(checked))
+        .replace("<!--latest-recall-date-->", stamp_html(day))
+        .replace("<!--latest-recall-->", recent))
 Path("_site/index.html").write_text(html)
 PYBUILD
 cp data/fda/distribution.json "$OUT/data/"

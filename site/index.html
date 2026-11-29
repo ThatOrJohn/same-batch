@@ -1,234 +1,553 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark"; } catch {}</script>
-<title>FDA Major Product Recalls Explorer · Same Batch</title>
-<meta name="description" content="Trace how one recalled ingredient reached products sold under different brands and stores, from FDA's Major Product Recalls tables, in a graph that runs in your browser.">
-<script>try { if (localStorage.getItem("hide-demo")) document.documentElement.classList.add("demo-hidden"); } catch {}</script>
-<link rel="stylesheet" href="./style.css">
-<script type="module" src="./app.js"></script>
-</head>
-<body>
-<header class="masthead">
-  <div class="wrap mast-row">
-    <a class="wordmark" href="#map"><span class="brand-icon" aria-hidden="true"></span> Same Batch</a>
-    <nav aria-label="Sections">
-      <a href="#map">Recall map</a><a href="#tools">Tools</a><a href="#about">About</a>
-      <label class="theme-pick"><span class="theme-word">Theme</span>
-        <select id="theme">
-          <option value="light dark">◐ System</option>
-          <option value="dark">☾ Dark</option>
-          <option value="light">☀ Light</option>
-        </select>
-      </label>
-    </nav>
-  </div>
-  <p class="wrap freshness">Data last checked <!--checked-time--> <span aria-hidden="true">·</span> Most recent recall in the data: <!--latest-recall--></p>
-</header>
-
-<main class="wrap">
-  <section id="map" aria-labelledby="map-h">
-    <div class="map-heading">
-      <div><h1 id="map-h">Explore FDA major product recalls</h1>
-        <p>When one supplier's ingredient is recalled and other companies used it, FDA lists the follow-on recalls together as a <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls" target="_blank" rel="noopener">Major Product Recall</a><sup><a href="#fn-major" id="fn-major-ref" aria-describedby="fn-major-label">*</a></sup>. Choose one to see which companies and products it reached.</p>
-        <aside class="demo-card" aria-labelledby="demo-title">
-          <span class="demo-tag">Demo</span>
-          <button type="button" id="demo-hide" class="demo-hide quiet" aria-label="Hide demo" title="Hide demo. You can bring it back from Check your cart.">×</button>
-          <div>
-            <strong id="demo-title">One package code, two recalls</strong>
-            <p>Walmart's Marketside cucumber slices share the code <code>62969</code> across two FDA notices. See why the date code matters.</p>
-          </div>
-          <button type="button" id="try-cart" aria-controls="cart">Run demo: search 62969 ↓</button>
-        </aside>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem("color-scheme") ?? "light dark";
+      } catch {}
+    </script>
+    <title>FDA Major Product Recalls Explorer · Same Batch</title>
+    <meta
+      name="description"
+      content="Trace how one recalled ingredient reached products sold under different brands and stores, from FDA's Major Product Recalls tables, in a graph that runs in your browser."
+    />
+    <script>
+      try {
+        if (localStorage.getItem("hide-demo"))
+          document.documentElement.classList.add("demo-hidden");
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap mast-row">
+        <div class="mast-brand">
+          <a class="wordmark" href="#map">Same Batch</a>
+          <span class="mast-scope">FDA major food recalls<sup
+            ><a
+              href="#fn-major"
+              id="fn-major-ref"
+              aria-label="About FDA Major Product Recalls"
+              >*</a
+            ></sup
+          ></span>
+        </div>
+        <nav aria-label="Sections">
+          <a href="#cart">Check your groceries</a><a href="#tools">Tools</a
+          ><a href="#about">About</a>
+          <label class="theme-pick"
+            ><span class="theme-word">Theme</span>
+            <select id="theme">
+              <option value="light dark">◐ System</option>
+              <option value="dark">☾ Dark</option>
+              <option value="light">☀ Light</option>
+            </select>
+          </label>
+        </nav>
       </div>
-      <div class="map-selection" role="group" aria-labelledby="selection-label">
-        <span id="selection-label" class="selection-label">Choose a recall to explore</span>
-        <div class="item-picker" id="item-picker">
-          <button id="map-item" type="button" aria-controls="item-panel" aria-expanded="false" disabled>
-            <small id="item-date">Recall cascade</small><span id="item-name">Loading recalls…</span>
+      <div class="mast-status">
+        <dl class="wrap freshness">
+          <div>
+            <dt>Data last checked</dt>
+            <dd><!--checked-time--></dd>
+          </div>
+          <div>
+            <dt>Last major recall</dt>
+            <dd><!--latest-recall-date--></dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="map" aria-labelledby="map-h">
+        <div class="map-heading">
+          <h1 id="map-h">FDA major product recalls</h1>
+          <div class="map-selection" role="group" aria-label="Find a recall">
+            <div class="item-picker" id="item-picker">
+              <button
+                id="map-item"
+                class="quiet"
+                type="button"
+                aria-controls="item-panel"
+                aria-expanded="false"
+                disabled
+              >
+                Change recall
+              </button>
+              <div id="item-panel" hidden>
+                <input
+                  type="search"
+                  id="item-search"
+                  placeholder="Search recalls, products or companies"
+                  aria-label="Search recalls, products or companies"
+                  autocomplete="off"
+                />
+                <div
+                  id="item-results"
+                  role="group"
+                  aria-label="Matching recalls"
+                ></div>
+                <div class="item-pages">
+                  <span id="item-count" role="status"></span>
+                  <button
+                    type="button"
+                    id="item-prev"
+                    aria-label="Previous results"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    id="item-next"
+                    aria-label="Next results"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button
+              id="browse-reasons"
+              class="quiet"
+              type="button"
+              aria-controls="reason-panel"
+              aria-expanded="false"
+              disabled
+            >
+              Browse by reason <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+        <section
+          id="reason-panel"
+          class="reason-panel"
+          aria-labelledby="reason-heading"
+          hidden
+        >
+          <div class="reason-heading">
+            <h2 id="reason-heading">Browse by recall reason</h2>
+            <button id="reason-close" class="quiet" type="button">Close</button>
+          </div>
+          <div
+            id="reason-families"
+            class="reason-families"
+            role="group"
+            aria-label="Recall reason"
+          ></div>
+          <label id="reason-detail-label" hidden
+            ><span id="reason-detail-name">Specific hazard</span>
+            <select id="reason-detail"></select>
+          </label>
+          <p id="reason-count" class="small muted" role="status"></p>
+          <ul id="reason-results" class="reason-results"></ul>
+          <button id="reason-more" class="quiet" type="button" hidden>
+            Show more cascades
           </button>
-          <div id="item-panel" hidden>
-            <input type="search" id="item-search" placeholder="Search recalls, products or companies" aria-label="Search recalls, products or companies" autocomplete="off">
-            <div id="item-results" role="group" aria-label="Matching recalls"></div>
-            <div class="item-pages">
-              <span id="item-count" role="status"></span>
-              <button type="button" id="item-prev" aria-label="Previous results">←</button>
-              <button type="button" id="item-next" aria-label="Next results">→</button>
+        </section>
+        <div class="atlas">
+          <div class="atlas-plot">
+            <div class="atlas-header">
+              <div
+                id="map-counts"
+                class="atlas-caption"
+                tabindex="-1"
+                aria-live="polite"
+              >
+                Opening the recall graph…
+              </div>
+              <ul
+                id="map-legend"
+                class="map-legend"
+                aria-label="Graph legend"
+                hidden
+              >
+                <li class="legend-source">Source recall</li>
+                <li class="legend-notice">Company notice</li>
+                <li class="legend-product">Product</li>
+              </ul>
+              <div class="map-tools">
+                <span id="map-drag-hint" hidden>Drag nodes to rearrange</span
+                ><button type="button" id="map-back" class="map-back" hidden>
+                  Item connections
+                </button>
+              </div>
+            </div>
+            <div id="map-viewport">
+              <svg
+                id="map-plot"
+                viewBox="0 0 660 370"
+                role="img"
+                aria-label="Recall cascade, company notices and products"
+              ></svg>
+            </div>
+            <div id="map-peek" class="map-peek" hidden>
+              <div><small class="map-kind"></small><strong></strong></div>
+              <button type="button">Details ↓</button>
             </div>
           </div>
+          <aside class="atlas-inspector" aria-label="Map details">
+            <label
+              >Inspect a connection<select id="map-node" disabled>
+                <option>Loading connections…</option>
+              </select></label
+            >
+            <div id="map-details" aria-live="polite"></div>
+          </aside>
         </div>
-        <button id="browse-reasons" class="quiet" type="button" aria-controls="reason-panel" aria-expanded="false" disabled>Or browse by reason <span aria-hidden="true">›</span></button>
-      </div>
-    </div>
-    <section id="reason-panel" class="reason-panel" aria-labelledby="reason-heading" hidden>
-      <div class="reason-heading">
-        <h2 id="reason-heading">Browse by recall reason</h2>
-        <button id="reason-close" class="quiet" type="button">Close</button>
-      </div>
-      <div id="reason-families" class="reason-families" role="group" aria-label="Recall reason"></div>
-      <label id="reason-detail-label" hidden><span id="reason-detail-name">Specific hazard</span>
-        <select id="reason-detail"></select>
-      </label>
-      <p id="reason-count" class="small muted" role="status"></p>
-      <ul id="reason-results" class="reason-results"></ul>
-      <button id="reason-more" class="quiet" type="button" hidden>Show more cascades</button>
-    </section>
-    <div class="atlas">
-      <div class="atlas-plot">
-        <div id="map-counts" class="atlas-caption" tabindex="-1" aria-live="polite">Opening the recall graph…</div>
-        <div id="map-viewport"><svg id="map-plot" viewBox="0 0 660 370" role="img" aria-label="Recall cascade, company notices and products"></svg></div>
-        <div class="map-tools"><span id="map-drag-hint" hidden>Drag nodes to rearrange</span><button type="button" id="map-back" class="map-back" hidden>Item connections</button></div>
-        <div id="map-peek" class="map-peek" hidden><div><small class="map-kind"></small><strong></strong></div><button type="button">Details ↓</button></div>
-      </div>
-      <aside class="atlas-inspector" aria-label="Map details">
-        <label>Inspect a connection<select id="map-node" disabled><option>Loading connections…</option></select></label>
-        <div id="map-details" aria-live="polite"></div>
-      </aside>
-    </div>
-    <div id="distribution" class="distribution" hidden>
-      <div class="distribution-heading">
-        <div><h2>Where recalled products were distributed</h2><p id="distribution-scope"></p></div>
-        <div class="distribution-controls">
-          <label>Check a state<select id="distribution-state" disabled><option value="">All states</option></select></label>
-          <button type="button" id="distribution-locate" disabled>Use my location</button>
-        </div>
-      </div>
-      <p id="distribution-location" class="small" role="status"></p>
-      <div class="distribution-body">
-        <div class="distribution-figure">
-          <svg id="distribution-plot" viewBox="0 0 620 380" role="img" aria-label="U.S. map of reported recall distribution. Use Check a state to read the matching notices."></svg>
-          <div class="distribution-empty" aria-hidden="true">
-            <strong>No state list for this recall</strong>
-            <span>The notices don't name specific states, so nothing is mapped. Check each company notice for where it was sold.</span>
+        <p class="recall-context">
+          The FDA groups notices linked to a shared ingredient under
+          <a
+            href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls"
+            target="_blank"
+            rel="noopener"
+            >Major Product Recalls</a
+          >.
+        </p>
+        <div id="distribution" class="distribution" hidden>
+          <div class="distribution-heading">
+            <div>
+              <h2>Where recalled products were distributed</h2>
+              <p id="distribution-scope"></p>
+            </div>
+            <div class="distribution-controls" hidden>
+              <label
+                >Check a state<select id="distribution-state" disabled>
+                  <option value="">All states</option>
+                </select></label
+              >
+              <button type="button" id="distribution-locate" disabled>
+                Use my location
+              </button>
+            </div>
           </div>
-          <p class="distribution-legend"><span aria-hidden="true"></span> Explicitly listed in distribution evidence</p>
+          <p id="distribution-location" class="small" role="status"></p>
+          <div class="distribution-body">
+            <div class="distribution-figure">
+              <svg
+                id="distribution-plot"
+                viewBox="0 0 620 380"
+                role="img"
+                aria-label="U.S. map of reported recall distribution"
+              ></svg>
+              <div class="distribution-empty" aria-hidden="true">
+                <strong>No state list for this recall</strong>
+                <span
+                  >The notices don't name specific states, so nothing is mapped.
+                  Check each company notice for where it was sold.</span
+                >
+              </div>
+              <p class="distribution-legend">
+                <span aria-hidden="true"></span> Explicitly listed in
+                distribution evidence
+              </p>
+            </div>
+            <div>
+              <p id="distribution-summary" role="status"></p>
+              <div id="distribution-matches"></div>
+            </div>
+          </div>
+          <p class="small muted">
+            Distribution can vary by product and store. Check the company notice
+            for package details. Location stays in your browser.
+          </p>
         </div>
-        <div>
-          <p id="distribution-summary" role="status"></p>
-          <div id="distribution-matches"></div>
+        <p id="status" class="status" role="status" aria-live="polite">
+          Starting Relate…
+        </p>
+      </section>
+      <section id="tools" class="tools" aria-labelledby="tools-h">
+        <h2 id="tools-h">Tools</h2>
+        <p class="hint">
+          More ways to query the same graph. Open one to use it.
+        </p>
+
+        <details id="cart" class="tool">
+          <summary>
+            <span class="tool-name">Check your groceries</span
+            ><span class="tool-desc"
+              >Search a product name, UPC, PLU or lot code, or scan a
+              barcode</span
+            >
+          </summary>
+          <div class="tool-body">
+            <p class="hint">
+              Search FDA cascade products, reviewed package notices and food
+              enforcement reports.
+              <button type="button" id="demo-show" class="link-button">
+                Show the demo
+              </button>
+            </p>
+            <aside class="demo-card" aria-labelledby="demo-title">
+              <div>
+                <strong id="demo-title"
+                  >Two recalls share code <code>62969</code></strong
+                >
+                <p>
+                  Compare the date codes on the two Marketside cucumber notices.
+                </p>
+              </div>
+              <button type="button" id="try-cart">
+                Run demo: search 62969
+              </button>
+              <button
+                type="button"
+                id="demo-hide"
+                class="demo-hide quiet"
+                aria-label="Hide demo"
+              >
+                ×
+              </button>
+            </aside>
+            <form id="cart-form" class="row" role="search">
+              <label class="grow"
+                >Search
+                <input
+                  id="cart-q"
+                  type="search"
+                  placeholder="Try dressing or 62969"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </label>
+              <button type="submit">Search</button>
+              <button
+                type="button"
+                id="cart-scan"
+                class="quiet"
+                aria-describedby="cart-scan-note"
+              >
+                Scan barcode
+              </button>
+              <input type="file" id="cart-photo" accept="image/*" hidden />
+            </form>
+            <p id="cart-scan-note" class="small muted">
+              Scan barcode takes or chooses a photo of the barcode on a package.
+              The photo is read in this browser and is not uploaded.
+            </p>
+            <div id="cart-scan-out" class="scan-out" hidden></div>
+            <p id="cart-status" class="small muted" role="status"></p>
+            <div id="cart-out" class="out"></div>
+          </div>
+        </details>
+
+        <details id="store" class="tool">
+          <summary>
+            <span class="tool-name">Your store</span
+            ><span class="tool-desc"
+              >Recalls naming a store's own brands, up to a date you
+              choose</span
+            >
+          </summary>
+          <div class="tool-body">
+            <div class="row">
+              <label
+                >Store
+                <select id="store-pick"></select>
+              </label>
+              <label class="grow"
+                >Announced by <output id="asof-label" for="asof"></output>
+                <input id="asof" type="range" step="1" />
+              </label>
+            </div>
+            <div id="store-out" class="out" aria-live="polite"></div>
+          </div>
+        </details>
+
+        <details id="connect" class="tool">
+          <summary>
+            <span class="tool-name">Connect two products</span
+            ><span class="tool-desc"
+              >The shortest chain of recalls between any two products</span
+            >
+          </summary>
+          <div class="tool-body">
+            <form id="connect-form" class="row">
+              <label
+                >First product
+                <input
+                  id="prod-a"
+                  list="product-list"
+                  autocomplete="off"
+                  spellcheck="false"
+                  required
+                />
+              </label>
+              <label
+                >Second product
+                <input
+                  id="prod-b"
+                  list="product-list"
+                  autocomplete="off"
+                  spellcheck="false"
+                  required
+                />
+              </label>
+              <button type="submit">Trace</button>
+            </form>
+            <datalist id="product-list"></datalist>
+            <div id="connect-out" class="out" aria-live="polite"></div>
+          </div>
+        </details>
+
+        <details id="reach" class="tool">
+          <summary>
+            <span class="tool-name">What else used it?</span
+            ><span class="tool-desc"
+              >Every downstream recall for one source, in announcement
+              order</span
+            >
+          </summary>
+          <div class="tool-body">
+            <div class="row">
+              <label
+                >Recall cascade
+                <select id="cascade-pick"></select>
+              </label>
+            </div>
+            <div id="reach-out" class="out" aria-live="polite"></div>
+          </div>
+        </details>
+
+        <details id="repeat" class="tool">
+          <summary>
+            <span class="tool-name">Who keeps showing up?</span
+            ><span class="tool-desc"
+              >Companies that recalled products in more than one cascade</span
+            >
+          </summary>
+          <div class="tool-body">
+            <p class="hint">Only firms FDA's tables name are counted.</p>
+            <div id="repeat-out" class="out"></div>
+          </div>
+        </details>
+      </section>
+
+      <section id="about" aria-labelledby="about-h" class="about">
+        <h2 id="about-h">About the data</h2>
+        <div class="cols">
+          <div>
+            <h3>Sources</h3>
+            <ul>
+              <li>
+                Most recent recall notice in the data:
+                <!--latest-recall-->
+              </li>
+              <li>
+                <a
+                  href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls"
+                  target="_blank"
+                  rel="noopener"
+                  >FDA Major Product Recalls</a
+                >: 17 pages, each listing the downstream recalls tied to one
+                source. Every row links to the company's own notice.
+              </li>
+              <li>
+                <a
+                  href="https://open.fda.gov/apis/food/enforcement/"
+                  target="_blank"
+                  rel="noopener"
+                  >openFDA food enforcement reports</a
+                >, with UPCs, lot codes and use-by dates.
+              </li>
+              <li>
+                Checked about every six hours by a GitHub Action. Each data
+                change is a commit, so the repository history is the changelog.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>What a link means</h3>
+            <ul>
+              <li>
+                <span class="badge documented">documented</span> A public source
+                states it: an FDA table, or an enforcement record naming the
+                supplier.
+              </li>
+              <li>
+                <span class="badge suspected">suspected</span> Our inference,
+                shown with its basis (for example, a record mentions the
+                ingredient within the outbreak's dates).
+              </li>
+              <li>
+                “Same batch” is the hook, not a claim. Products share a
+                <em>cascade</em>; a shared lot is claimed only when a source
+                names one.
+              </li>
+              <li>
+                Dates are company announcement dates. FDA's tables don't give
+                posting dates.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>How it runs</h3>
+            <ul>
+              <li>
+                <a href="https://relatedb.ai" target="_blank" rel="noopener"
+                  >Relate</a
+                >, an embedded Cypher graph database, compiled to WebAssembly
+                and run in a worker. The graph is stored in your browser's
+                private file system (OPFS), so later visits skip loading.
+              </li>
+              <li id="engine-status" class="muted">Starting Relate…</li>
+              <li>
+                No server and no account. Nothing you type leaves the page.
+              </li>
+              <li>
+                Not affiliated with FDA. For current recalls, check
+                <a
+                  href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+                  target="_blank"
+                  rel="noopener"
+                  >fda.gov</a
+                >.
+              </li>
+            </ul>
+            <p>
+              <button type="button" id="reset" class="quiet">
+                Reload the graph from scratch
+              </button>
+            </p>
+          </div>
         </div>
-      </div>
-      <p class="small muted">Distribution can vary by product and store. Check the company notice for package details. Location stays in your browser.</p>
-    </div>
-    <nav class="explore-links" aria-label="More ways to explore"><a href="#cart">Check your cart ↓</a><a href="#store">Your store ↓</a><a href="#connect">Compare two products ↓</a><a href="#reach">Recall timeline ↓</a><a href="#repeat">Recurring companies ↓</a></nav>
-    <p id="status" class="status" role="status" aria-live="polite">Starting Relate…</p>
-  </section>
-  <section id="tools" class="tools" aria-labelledby="tools-h">
-    <h2 id="tools-h">Tools</h2>
-    <p class="hint">More ways to query the same graph. Open one to use it.</p>
+        <p id="fn-major" class="footnote small" tabindex="-1">
+          <strong>* Major Product Recalls vs. other food recalls.</strong>
+          Most food and beverage recalls are one company recalling its own
+          product. FDA posts each of those as a separate company announcement on
+          its
+          <a
+            href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts"
+            target="_blank"
+            rel="noopener"
+            >Recalls, Market Withdrawals &amp; Safety Alerts</a
+          >
+          list. A few recalls spread further: a supplier's ingredient (onions,
+          cheese, eggs, milk powder) was used or repackaged by many other firms,
+          and each of them issued its own recall. For those, FDA keeps a Major
+          Product Recalls page with a table of the follow-on recalls. This site
+          covers only those pages, so it is not a complete list of food recalls.
+          <a href="#fn-major-ref" aria-label="Back to the masthead">↩</a>
+        </p>
+      </section>
+    </main>
 
-    <details id="cart" class="tool">
-      <summary><span class="tool-name">Check your cart</span><span class="tool-desc">Search a product name, UPC, PLU or lot code, or scan a barcode</span></summary>
-      <div class="tool-body">
-        <p class="hint">Search FDA cascade products, reviewed package notices and food enforcement reports. <button type="button" id="demo-show" class="link-button">Show the demo</button></p>
-        <form id="cart-form" class="row" role="search">
-          <label class="grow">Search
-            <input id="cart-q" type="search" placeholder="Try dressing or 62969" autocomplete="off" spellcheck="false">
-          </label>
-          <button type="submit">Search</button>
-          <button type="button" id="cart-scan" class="quiet" aria-describedby="cart-scan-note">Scan barcode</button>
-          <input type="file" id="cart-photo" accept="image/*" hidden>
-        </form>
-        <p id="cart-scan-note" class="small muted">Scan barcode takes or chooses a photo of the barcode on a package. The photo is read in this browser and is not uploaded.</p>
-        <div id="cart-scan-out" class="scan-out" hidden></div>
-        <p id="cart-status" class="small muted" role="status"></p>
-        <div id="cart-out" class="out"></div>
-      </div>
-    </details>
-
-    <details id="store" class="tool">
-      <summary><span class="tool-name">Your store</span><span class="tool-desc">Recalls naming a store's own brands, up to a date you choose</span></summary>
-      <div class="tool-body">
-        <div class="row">
-          <label>Store
-            <select id="store-pick"></select>
-          </label>
-          <label class="grow">Announced by <output id="asof-label" for="asof"></output>
-            <input id="asof" type="range" step="1">
-          </label>
-        </div>
-        <div id="store-out" class="out" aria-live="polite"></div>
-      </div>
-    </details>
-
-    <details id="connect" class="tool">
-      <summary><span class="tool-name">Connect two products</span><span class="tool-desc">The shortest chain of recalls between any two products</span></summary>
-      <div class="tool-body">
-        <form id="connect-form" class="row">
-          <label>First product
-            <input id="prod-a" list="product-list" autocomplete="off" spellcheck="false" required>
-          </label>
-          <label>Second product
-            <input id="prod-b" list="product-list" autocomplete="off" spellcheck="false" required>
-          </label>
-          <button type="submit">Trace</button>
-        </form>
-        <datalist id="product-list"></datalist>
-        <div id="connect-out" class="out" aria-live="polite"></div>
-      </div>
-    </details>
-
-    <details id="reach" class="tool">
-      <summary><span class="tool-name">What else used it?</span><span class="tool-desc">Every downstream recall for one source, in announcement order</span></summary>
-      <div class="tool-body">
-        <div class="row">
-          <label>Recall cascade
-            <select id="cascade-pick"></select>
-          </label>
-        </div>
-        <div id="reach-out" class="out" aria-live="polite"></div>
-      </div>
-    </details>
-
-    <details id="repeat" class="tool">
-      <summary><span class="tool-name">Who keeps showing up?</span><span class="tool-desc">Companies that recalled products in more than one cascade</span></summary>
-      <div class="tool-body">
-        <p class="hint">Only firms FDA's tables name are counted.</p>
-        <div id="repeat-out" class="out"></div>
-      </div>
-    </details>
-  </section>
-
-  <section id="about" aria-labelledby="about-h" class="about">
-    <h2 id="about-h">About the data</h2>
-    <div class="cols">
-      <div>
-        <h3>Sources</h3>
-        <ul>
-          <li><a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls" target="_blank" rel="noopener">FDA Major Product Recalls</a>: 17 pages, each listing the downstream recalls tied to one source. Every row links to the company's own notice.</li>
-          <li><a href="https://open.fda.gov/apis/food/enforcement/" target="_blank" rel="noopener">openFDA food enforcement reports</a>, with UPCs, lot codes and use-by dates.</li>
-          <li>Checked about every six hours by a GitHub Action. Each data change is a commit, so the repository history is the changelog.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>What a link means</h3>
-        <ul>
-          <li><span class="badge documented">documented</span> A public source states it: an FDA table, or an enforcement record naming the supplier.</li>
-          <li><span class="badge suspected">suspected</span> Our inference, shown with its basis (for example, a record mentions the ingredient within the outbreak's dates).</li>
-          <li>“Same batch” is the hook, not a claim. Products share a <em>cascade</em>; a shared lot is claimed only when a source names one.</li>
-          <li>Dates are company announcement dates. FDA's tables don't give posting dates.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>How it runs</h3>
-        <ul>
-          <li><a href="https://relatedb.ai" target="_blank" rel="noopener">Relate</a>, an embedded Cypher graph database, compiled to WebAssembly and run in a worker. The graph is stored in your browser's private file system (OPFS), so later visits skip loading.</li>
-          <li id="engine-status" class="muted">Starting Relate…</li>
-          <li>No server and no account. Nothing you type leaves the page.</li>
-          <li>Not affiliated with FDA. For current recalls, check <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts" target="_blank" rel="noopener">fda.gov</a>.</li>
-        </ul>
-        <p><button type="button" id="reset" class="quiet">Reload the graph from scratch</button></p>
-      </div>
-    </div>
-    <p id="fn-major" class="footnote small"><strong id="fn-major-label">* Major Product Recalls vs. other food recalls.</strong> Most food and beverage recalls are one company recalling its own product. FDA posts each of those as a separate company announcement on its <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts" target="_blank" rel="noopener">Recalls, Market Withdrawals &amp; Safety Alerts</a> list. A few recalls spread further: a supplier's ingredient (onions, cheese, eggs, milk powder) was used or repackaged by many other firms, and each of them issued its own recall. For those, FDA keeps a Major Product Recalls page with a table of the follow-on recalls. This site covers only those pages, so it is not a complete list of food recalls. <a href="#fn-major-ref" aria-label="Back to the introduction">↩</a></p>
-  </section>
-</main>
-
-<footer class="wrap foot">
-  <p>Same Batch · built for the Relate hackathon · <a href="https://github.com/ThatOrJohn/same-batch" target="_blank" rel="noopener">source on GitHub</a></p>
-</footer>
-</body>
+    <footer class="wrap foot">
+      <p>
+        Same Batch · built for the Relate hackathon ·
+        <a
+          href="https://github.com/ThatOrJohn/same-batch"
+          target="_blank"
+          rel="noopener"
+          >source on GitHub</a
+        >
+      </p>
+    </footer>
+  </body>
 </html>

@@ -40,7 +40,7 @@ function graphFailed(message) {
   pending.clear();
   setStatus(message, true);
   if (document.getElementById("map-item").disabled) {
-    document.getElementById("item-name").textContent = "Recalls unavailable";
+    document.getElementById("map-h").textContent = "Recalls unavailable";
     document.getElementById("map-counts").textContent = "Could not open the recall graph.";
     document.getElementById("map-node").replaceChildren(h("option", {}, "Connections unavailable"));
   }
@@ -307,7 +307,7 @@ async function showRepeat() {
   } catch (e) { fail(out, e); }
 }
 
-// ---- 5. Check your cart (Q5 + enforcement search) --------------------------
+// ---- 5. Check your groceries (Q5 + enforcement search) ---------------------
 const cartInput = document.getElementById("cart-q");
 const cartOut = document.getElementById("cart-out");
 const cartStatus = document.getElementById("cart-status");
@@ -416,7 +416,7 @@ async function cart(lookup = null, { demo = false } = {}) {
         h("ul", { class: "plain cart-results" }, prods.map((p) => productResult(p, traceItem)))] : null,
       enf.length ? [h("h3", {}, "Enforcement reports"), h("ul", { class: "plain cart-results" }, enf.map(enforcementResult))] : null);
   } catch (e) {
-    if (request === cartVersion) setCartStatus(`Cart search failed. ${e.message}`, true);
+    if (request === cartVersion) setCartStatus(`Grocery search failed. ${e.message}`, true);
   }
 }
 
@@ -508,7 +508,7 @@ cartInput.addEventListener("input", () => {
   };
   document.getElementById("demo-hide").addEventListener("click", () => {
     set(true);
-    document.querySelector(".map-selection button:not([disabled])")?.focus({ preventScroll: true });
+    document.getElementById("demo-show").focus({ preventScroll: true });
   });
   document.getElementById("demo-show").addEventListener("click", () => {
     set(false);

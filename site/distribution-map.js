@@ -13,6 +13,7 @@ export function listedStates(raw, stateNames) {
 export function setupDistributionMap({ h, link }) {
   const panel = document.getElementById("distribution");
   const chart = document.getElementById("distribution-plot");
+  const controls = panel.querySelector(".distribution-controls");
   const picker = document.getElementById("distribution-state");
   const locate = document.getElementById("distribution-locate");
   const locationMessage = document.getElementById("distribution-location");
@@ -44,8 +45,6 @@ export function setupDistributionMap({ h, link }) {
           chart.append(path);
           paths.set(item.code, { ...item, path });
         }
-        picker.disabled = false;
-        locate.disabled = !navigator.geolocation;
       }).catch(error => {
         assets = null;
         summary.textContent = "The distribution map could not load.";
@@ -74,6 +73,14 @@ export function setupDistributionMap({ h, link }) {
     if (!evidence || panel.hidden) return;
     const records = notices.map(notice => ({ notice, entries: getRecords(notice) }));
     const allStates = new Set(records.flatMap(r => r.entries.flatMap(entry => entry.states)));
+    const wasHidden = controls.hidden;
+    controls.hidden = !allStates.size;
+    picker.disabled = controls.hidden;
+    if (controls.hidden) {
+      state = "";
+      picker.value = "";
+    }
+    if (controls.hidden || wasHidden) resetLocation();
     const shown = records.filter(r => !state || r.entries.some(entry => entry.states.includes(state)));
     for (const [code, item] of paths) {
       item.path.classList.toggle("reported", allStates.has(code));
@@ -100,12 +107,17 @@ export function setupDistributionMap({ h, link }) {
   }
 
   let locationRequest = 0;
-  function chooseState(code) {
+  function resetLocation() {
     locationRequest++;
-    locate.disabled = !navigator.geolocation;
+    locate.disabled = controls.hidden || !navigator.geolocation;
+    locationMessage.textContent = "";
+  }
+
+  function chooseState(code) {
+    if (panel.hidden || controls.hidden) return;
+    resetLocation();
     state = code;
     picker.value = code;
-    locationMessage.textContent = "";
     render();
   }
 
@@ -135,7 +147,10 @@ export function setupDistributionMap({ h, link }) {
 
   return (scope, rows) => {
     panel.hidden = !rows?.length;
-    if (panel.hidden) return;
+    if (panel.hidden) {
+      resetLocation();
+      return;
+    }
     title.textContent = scope;
     notices = rows;
     if (evidence) render();

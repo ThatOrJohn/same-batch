@@ -11,11 +11,11 @@ export function renderCascadeGraph(plot, nodes, compact, onSelect) {
   const center = labelWidth / 2;
   const symbolY = 16;
   const nodeHeight = 56;
-  const rowHeight = compact ? 58 : 56;
+  const rowHeight = compact ? 58 : 51;
   const productColumns = compact ? [193] : [391, 582];
   const companyX = compact ? 12 : 202;
   const cascadeX = compact ? (width - labelWidth) / 2 : 13;
-  const stagger = 15;
+  const stagger = 12;
   let nextBranch = compact ? 84 : 39;
   let branchTop, productIndex;
   for (const node of nodes.slice(1)) {
