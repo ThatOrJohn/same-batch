@@ -1,5 +1,6 @@
 import { renderCascadeGraph, svg } from "./cascade-graph.js";
 import { setupDistributionMap } from "./distribution-map.js";
+import { reasonBadge, setupRecallReasons } from "./recall-reasons.js";
 
 const itemQuery = `
   MATCH (p:Product {id: $id})
@@ -59,7 +60,7 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
   const announcement = c => c.latest_recall || c.root_date || c.first_recall || "";
   const ordered = [...cascades.values()].filter(c => c.recalls)
     .sort((a, b) => announcement(b).localeCompare(announcement(a)) || a.label.localeCompare(b.label));
-  const aliases = new Map(ordered.map(c => [c.id, [c.label, c.title, ...c.roots]]));
+  const aliases = new Map(ordered.map(c => [c.id, [c.label, c.title, c.hazard, ...c.roots]]));
   for (const product of products) {
     for (const id of product.cascades) {
       aliases.get(id)?.push(product.name, product.firm, ...product.brands);
@@ -106,6 +107,12 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
   document.addEventListener("pointerdown", e => { if (!wrapper.contains(e.target)) closePanel(); });
   wrapper.addEventListener("focusout", e => { if (e.relatedTarget && !wrapper.contains(e.relatedTarget)) closePanel(); });
   itemSelect.disabled = !ordered.length;
+  setupRecallReasons({ cascades: ordered, announcement, date, h, link, choose: id => {
+    closePanel();
+    chooseCascade(id);
+    counts.focus({ preventScroll: true });
+    viewport.closest(".atlas").scrollIntoView({ block: "start" });
+  } });
 
   const button = (text, fn) => h("button", { type: "button", class: "map-action", onclick: fn }, text);
   const summary = (...children) => h("p", {}, ...children);
@@ -244,8 +251,8 @@ export async function setupRecallMap({ products, cascades, query, h, link, date,
       const featuredNotice = r => r.products.some(p => p.product === currentItem);
       distributionRows.sort((a, b) => Number(featuredNotice(b)) - Number(featuredNotice(a)));
       counts.textContent = `${groups.size} linked recall${groups.size === 1 ? "" : "s"} · ${cascadeRows.filter(r => r.product).length} product links`;
-      add("origin", c.label, null, 0, 0, () => [summary(c.roots.join(" / ")), summary(c.hazard),
-        link(c.source, "FDA cascade ↗"), button("Explore the timeline ↓", () => showCascade(c.id, true))]);
+      add("origin", c.label, null, 0, 0, () => [reasonBadge(c.hazard, h), summary(c.roots.join(" / ")),
+        link(c.source, c.title || "FDA cascade ↗"), button("Explore the timeline ↓", () => showCascade(c.id, true))]);
       for (const r of distributionRows) {
         const rec = add("recall", r.firm || r.title || "Company notice", 0, 0, 0, () => [
           summary(date(r.announced)), link(r.source, "Company notice ↗"),

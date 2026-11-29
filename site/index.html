@@ -35,21 +35,37 @@
         <p>When one supplier's ingredient is recalled and other companies used it, FDA lists the follow-on recalls together as a <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/major-product-recalls" target="_blank" rel="noopener">Major Product Recall</a><sup><a href="#fn-major" id="fn-major-ref" aria-describedby="fn-major-label">*</a></sup>. Choose one to see which companies and products it reached.</p>
         <button type="button" id="try-cart" aria-controls="cart">Try 62969</button>
       </div>
-      <div class="item-picker" id="item-picker">
-        <button id="map-item" type="button" aria-controls="item-panel" aria-expanded="false" disabled>
-          <small id="item-date">Recall cascade</small><span id="item-name">Loading recalls…</span>
-        </button>
-        <div id="item-panel" hidden>
-          <input type="search" id="item-search" placeholder="Search recalls, products or companies" aria-label="Search recalls, products or companies" autocomplete="off">
-          <div id="item-results"></div>
-          <div class="item-pages">
-            <span id="item-count" role="status"></span>
-            <button type="button" id="item-prev" aria-label="Previous results">←</button>
-            <button type="button" id="item-next" aria-label="Next results">→</button>
+      <div class="map-selection">
+        <div class="item-picker" id="item-picker">
+          <button id="map-item" type="button" aria-controls="item-panel" aria-expanded="false" disabled>
+            <small id="item-date">Recall cascade</small><span id="item-name">Loading recalls…</span>
+          </button>
+          <div id="item-panel" hidden>
+            <input type="search" id="item-search" placeholder="Search recalls, products or companies" aria-label="Search recalls, products or companies" autocomplete="off">
+            <div id="item-results"></div>
+            <div class="item-pages">
+              <span id="item-count" role="status"></span>
+              <button type="button" id="item-prev" aria-label="Previous results">←</button>
+              <button type="button" id="item-next" aria-label="Next results">→</button>
+            </div>
           </div>
         </div>
+        <button id="browse-reasons" class="quiet" type="button" aria-controls="reason-panel" aria-expanded="false" disabled>Browse by reason</button>
       </div>
     </div>
+    <section id="reason-panel" class="reason-panel" aria-labelledby="reason-heading" hidden>
+      <div class="reason-heading">
+        <h2 id="reason-heading">Browse by recall reason</h2>
+        <button id="reason-close" class="quiet" type="button">Close</button>
+      </div>
+      <div id="reason-families" class="reason-families" role="group" aria-label="Recall reason"></div>
+      <label id="reason-detail-label" hidden><span id="reason-detail-name">Specific hazard</span>
+        <select id="reason-detail"></select>
+      </label>
+      <p id="reason-count" class="small muted" role="status"></p>
+      <ul id="reason-results" class="reason-results"></ul>
+      <button id="reason-more" class="quiet" type="button" hidden>Show more cascades</button>
+    </section>
     <div class="atlas">
       <div class="atlas-plot">
         <div id="map-counts" class="atlas-caption" tabindex="-1" aria-live="polite">Opening the recall graph…</div>
