@@ -17,7 +17,7 @@ One recalled ingredient can appear in products from several processors, sold und
 ## How it uses Relate
 
 - **Mode** — Single file (`.rl`) for the repo snapshot and CLI. The web app runs Relate WebAssembly in a dedicated worker, using the browser’s Origin Private File System (OPFS) with an in-memory fallback.
-- **Why this mode** — A single file gives judges a portable graph they can query with the CLI as soon as they clone the repo. OPFS lets the static site run Cypher without a database server and lets returning visitors reopen the graph without reloading the data.
+- **Why this mode** — A single file gives users a portable graph they can query with the CLI as soon as they clone the repo. OPFS lets the static site run Cypher without a database server and lets returning visitors reopen the graph without reloading the data.
 - **What the graph models** — Supplier firms are linked to recall cascades. Recall notices link each cascade to the processors, products, and brands it reached. Package entries tie UPCs, lot codes, and date codes to specific products and notices. Store brands connect to retailers, and openFDA enforcement records extend the graph with documented or suspected links. Relate traverses these relationships to find paths between products and trace an individual package back to its recall and supplier.
 
 ## Setup and run
