@@ -218,7 +218,7 @@ async function setupProducts() {
   example.hidden = !exampleIds.every(id => productsById.has(id));
   example.onclick = () => {
     [firstProduct, secondProduct].forEach((picker, i) => chooseProduct(picker, exampleIds[i]));
-    connect();
+    traceButton.focus();
   };
   renderProductPickers();
   return rows;
@@ -243,9 +243,12 @@ async function connect() {
     const P = new Map();
     for (const p of prods) if (!P.has(p.id) || p.store) P.set(p.id, p);
 
+    // Only this path shape has a notice on each side of a single shared source.
+    const sharedSource = r.nodes.map(n => n.kind).join("/") === "Product/Recall/Cascade/Recall/Product"
+      && r.rels.map(rel => rel.type).join("/") === "COVERS/PART_OF/PART_OF/COVERS";
     const steps = [];
     r.nodes.forEach((n, i) => {
-      if (i > 0) steps.push(edge(r.rels[i - 1], r.nodes[i - 1], n));
+      if (i > 0 && !sharedSource) steps.push(edge(r.rels[i - 1], r.nodes[i - 1], n));
       if (n.kind === "Product") {
         const p = P.get(n.id) ?? {};
         steps.push(h("li", { class: "node product" },
@@ -261,7 +264,7 @@ async function connect() {
       } else if (n.kind === "Cascade") {
         const c = cascades.get(n.id);
         steps.push(h("li", { class: "node cascade" },
-          h("span", { class: "kind" }, "Recall cascade"), h("strong", {}, c?.roots.join(", ") || n.label),
+          h("span", { class: "kind" }, sharedSource ? "Shared recall source" : "Recall cascade"), h("strong", {}, c?.roots.join(", ") || n.label),
           h("span", {}, n.hazard), h("span", { class: "muted" }, c?.root_date ? `source recall ${date(c.root_date)}` : ""),
           link(n.source, "FDA cascade page ↗")));
       }
@@ -277,8 +280,8 @@ async function connect() {
       answer = ["Both products trace back to the ", h("strong", {}, pathCascades[0].label), " recall cascade."];
     }
     fill(out,
-      h("p", { class: "answer" }, answer),
-      h("ol", { class: "chain" }, steps),
+      sharedSource ? null : h("p", { class: "answer" }, answer),
+      h("ol", { class: sharedSource ? "chain shared-source" : "chain" }, steps),
       h("p", { class: "muted small" }, "Check the original notices for affected lots and date codes."));
   } catch (e) { if (request === compareVersion) fail(out, e); }
 }

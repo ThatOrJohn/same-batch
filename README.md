@@ -8,7 +8,7 @@ Trace a recalled grocery item from its package code to the supplier and other pr
 
 1. [Open Same Batch](https://thatorjohn.github.io/same-batch/), open **Check your groceries**, and choose **Run demo: search 62969**. Compare the date codes and distribution limits on the two Marketside cucumber notices.
 2. Select either **Trace the … recall** button. The graph opens the corresponding cascade and keeps the package details and FDA notice in view.
-3. Choose **Compare with another product** from a grocery result or a product on the recall map. Pick a suggested product from the same cascade or search by name, brand, or company. Use **Try an example** to trace Trader Joe’s Chicken Enchiladas Verde and Fresh Creative Foods Poblano Caesar Dressing back to the Rizo Lopez recall.
+3. Choose **Compare with another product** from a grocery result or a product on the recall map. Pick a suggested product from the same cascade or search by name, brand, or company. Use **Try an example**, then **Trace connection**, to trace Trader Joe’s Chicken Enchiladas Verde and Fresh Creative Foods Poblano Caesar Dressing back to the Rizo Lopez recall.
 
 ## Use case
 

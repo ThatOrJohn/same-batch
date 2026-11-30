@@ -277,6 +277,30 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .chain .edge { color: var(--muted); font-size: 0.85rem; padding-inline-start: 1.25rem; border-inline-start: 2px dotted var(--line); margin-inline-start: 1.5rem; }
 .kind { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 
+/* Two product/notice branches meet at the source named by both notices. */
+.shared-source {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "first second" "left right" "source source";
+  gap: 1.25rem .75rem;
+}
+.shared-source .node { position: relative; max-inline-size: none; overflow-wrap: anywhere; }
+.shared-source .product:first-child { grid-area: first; }
+.shared-source .product:last-child { grid-area: second; }
+.shared-source .recall:nth-child(2) { grid-area: left; }
+.shared-source .recall:nth-child(4) { grid-area: right; }
+.shared-source .node.cascade { grid-area: source; margin: 0; text-align: center; }
+.shared-source .recall::before, .shared-source .recall::after {
+  content: ""; position: absolute; left: 50%; height: 1.25rem; border-left: 2px solid var(--doc);
+}
+.shared-source .recall::before { bottom: 100%; }
+.shared-source .recall::after { top: 100%; border-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .shared-source .node { animation: trace-appear .3s ease-out backwards; }
+  .shared-source .recall { animation-delay: .3s; }
+  .shared-source .cascade { animation-delay: .7s; }
+  @keyframes trace-appear { from { opacity: 0; transform: translateY(-.25rem); } }
+}
+
 /* Q2 timeline */
 .facts p { margin: 0.2rem 0; }
 .timeline { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.1rem; }
