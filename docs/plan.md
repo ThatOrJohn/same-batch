@@ -38,9 +38,9 @@ The submission deadline is Friday, December 11, 2026 at 8:00 PM Central (6:00 PM
 - [x] Add a short **Try this first** section to the README. Verify the committed-data site build and offline Relate rebuild from a clean source tree, including all six queries and ten package identifiers. Document how to inspect `graph.rl`.
 - [x] Verify the latest Pages deployment succeeded.
 - [x] Verify the first `refresh-data` workflow run passes all six queries and triggers a Pages deployment. The workflow had no runs as of Nov 28.
-- [ ] Verify the required `relate` topic on the public repo. Add the recommended `relate-neo4j-hackathon` topic if missing.
-- [ ] Record a 90-second demo (two minutes maximum). Start with `62969`, open the package evidence, and trace the product into its cascade. Then show the shortest path between Trader Joe’s Chicken Enchiladas Verde and Fresh Creative Foods Poblano Caesar Dressing. Include the deployed site link and a few screenshots. Devpost also accepts the working demo link in place of the video.
-- [ ] Aim to submit by Thursday, December 10, with Friday as buffer.
+- [x] Verify the required `relate` topic on the public repo. Add the recommended `relate-neo4j-hackathon` topic if missing.
+- [x] Record a 90-second demo (two minutes maximum). Start with `62969`, open the package evidence, and trace the product into its cascade. Then show the shortest path between Trader Joe’s Chicken Enchiladas Verde and Fresh Creative Foods Poblano Caesar Dressing. Include the deployed site link and a few screenshots. Devpost also accepts the working demo link in place of the video.
+- [x] Aim to submit by Thursday, December 10, with Friday as buffer.
 
 ## Stretch · Scan a package barcode
 
