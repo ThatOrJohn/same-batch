@@ -16,9 +16,14 @@ One recalled ingredient can appear in products from several processors, sold und
 
 ## How it uses Relate
 
-- **Mode** — Single file (`.rl`) for the repo snapshot and CLI. The web app runs Relate WebAssembly in a dedicated worker, using the browser’s Origin Private File System (OPFS) with an in-memory fallback.
-- **Why this mode** — A single file gives users a portable graph they can query with the CLI as soon as they clone the repo. OPFS lets the static site run Cypher without a database server and lets returning visitors reopen the graph without reloading the data.
-- **What the graph models** — Supplier firms are linked to recall cascades. Recall notices link each cascade to the processors, products, and brands it reached. Package entries tie UPCs, lot codes, and date codes to specific products and notices. Store brands connect to retailers, and openFDA enforcement records extend the graph with documented or suspected links. Relate traverses these relationships to find paths between products and trace an individual package back to its recall and supplier.
+- **Mode:** a single `.rl` file for the repo snapshot and CLI. The web app runs Relate WebAssembly in a dedicated worker, with the graph persisted in the browser's Origin Private File System (OPFS) and an in-memory fallback. No database server is needed, and returning visitors reopen the graph without reloading the data.
+- **Graph model:** supplier firms root recall cascades. Recall notices link a cascade to the processors, products, and brands it reached. Package entries tie UPCs, lot codes, and date codes to products and notices. Store brands connect to retailers. openFDA enforcement records add links marked `documented` or `suspected`.
+- **Relate features:**
+  - Bulk load from one JSON parameter: `UNWIND $seed.recalls AS r MERGE …`, the same script in the CLI (`--fetch-params`) and the browser.
+  - Shortest-path selectors: `ANY SHORTEST (a)-[:COVERS|PART_OF|SAME_AS]-+(b)` connects two products through their cascade.
+  - Full-text search: `SEARCH p IN (FULLTEXT INDEX … FOR $q) SCORE AS score` over product names and enforcement UPC and lot text.
+  - Subquery expressions (`COLLECT { }`, `COUNT { }`, `EXISTS { }`), map projections, and uniqueness constraints with `IF NOT EXISTS`.
+  - CLI in CI: the scheduled Action builds the store with the `relate` CLI and fails if a query breaks.
 
 ## Setup and run
 
@@ -56,31 +61,29 @@ Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) and try the same search. T
 
 ## Where the data lives
 
-- [`data/same-batch.rl`](data/same-batch.rl) is the persistent single-file snapshot for inspection. It was built from [`pipeline/load_params.json`](pipeline/load_params.json) and [`pipeline/load.cypher`](pipeline/load.cypher).
-- `./graph.rl` is the local store created by the rebuild commands below.
-- `opfs://sb-<data-version>` is the site’s store in each browser. The worker builds it from the same graph inputs served with the site.
+- [`data/same-batch.rl`](data/same-batch.rl): the committed single-file snapshot, built from [`pipeline/load_params.json`](pipeline/load_params.json) and [`pipeline/load.cypher`](pipeline/load.cypher).
+- `./graph.rl`: your local store, created by the commands below (untracked).
+- `opfs://sb-<data-version>`: the site's store in each browser, built from the same inputs.
 
-To build a fresh `./graph.rl` from the committed inputs without fetching FDA data, run these commands from the root of a fresh checkout. With Python 3 installed, the second command checks the node counts, all six demo queries, and the package-code lookups.
+Rebuild `./graph.rl` from the committed inputs, with no fetching. The second command checks node counts, all six demo queries, and the package-code lookups.
 
 ```sh
 relate query --database ./graph.rl --fetch-params seed=pipeline/load_params.json < pipeline/load.cypher
 python3 -I pipeline/run_queries.py ./graph.rl
 ```
 
-To inspect the rebuilt store, use the same read-only CLI query above with `--database ./graph.rl`.
-
-Run `pipeline/build.sh` to fetch current FDA pages and openFDA data, regenerate the graph inputs, replace `./graph.rl`, and run the checks. The build reuses the committed FDA archive records. To update those records, run `python3 -I pipeline/fetch_fda.py --archived` followed by `python3 -I pipeline/parse_fda.py`. The site header displays the recorded data-check time in UTC.
+`pipeline/build.sh` fetches current FDA pages and openFDA data, regenerates the inputs, replaces `./graph.rl`, and runs the checks. It reuses the committed FDA archive records; to refresh those, run `python3 -I pipeline/fetch_fda.py --archived` then `python3 -I pipeline/parse_fda.py`. The site header shows when the data was last checked, in your local time.
 
 ## What it answers
 
-- **What connects to this recall?** The opening graph shows the cascade with the newest company announcement. Browse cascades four at a time or search by product, brand or company. Drag nodes to rearrange them or select one for its evidence. Trace a product from the graph or grocery search to open its package identifiers, brands and supplier links.
-- **Where was it distributed?** The map shows explicitly listed U.S. states from reviewed company notices and clearly enumerated distribution lists in documented openFDA reports. Select a company or product in the graph to see its notice's coverage, or choose a state to check the map. The optional browser location lookup runs on-device. Reviewed notice coverage is maintained in `data/fda/distribution.json`.
+- **What connects to this recall?** The opening graph shows the cascade with the newest company announcement. Browse cascades or search by product, brand, or company, then select a node for its evidence.
+- **Where was it distributed?** The map shows U.S. states explicitly listed in reviewed company notices and in enumerated openFDA distribution lists. Reviewed coverage lives in `data/fda/distribution.json`. The optional location lookup runs on-device.
 - **What did these have in common?** Shortest path between two products to their shared upstream supplier.
 - **What else used it?** Everything a cascade reached, with the notice behind every link.
-- **What reached my store, and when was it announced?** Filter by company announcement date, with the past six months selected by default.
+- **What reached my store, and when?** Filter by company announcement date (past six months by default).
 - **Who keeps showing up?** Processors and store brands that recur across cascades.
-- **Is this thing affected?** Search product names, UPCs and lot codes across the tables and openFDA enforcement reports.
-- **Beyond the table:** enforcement reports from firms FDA's cascade table doesn't list, each marked documented or suspected.
+- **Is this thing affected?** Search product names, UPCs, and lot codes across the tables and openFDA enforcement reports.
+- **Beyond the table:** enforcement reports from firms the FDA cascade table doesn't list, each marked documented or suspected.
 
 ## How it's built
 
@@ -91,34 +94,19 @@ Run `pipeline/build.sh` to fetch current FDA pages and openFDA data, regenerate 
 
 ## Package evidence
 
-The initial set covers 14 package entries from seven notices across the cotija and two cucumber cascades. Search `62969` to see the two Marketside notices with their own date codes and distribution limits. The graph keeps package entries specific to a recall, including variants without a UPC.
-
-An online build downloads the seven reviewed notices and the linked Fresh Creative Foods PDF into `data/cache/notices/`. It extracts the supported Walmart and Ukrop’s tables into `data/fda/package_tables.json`. PDF and prose details are reviewed transcriptions in `pipeline/packages.json`. Offline builds use the committed extracts.
-
-To review more notices, run `python3 -I pipeline/fetch_packages.py --cascade rizo-lopez-2024`. It prints the URL and cached filename for each notice and PDF. Review the source before adding a product mapping.
+14 package entries from seven reviewed notices (the cotija and two cucumber cascades) are in the graph, each specific to its recall. `pipeline/fetch_packages.py` downloads the notices and extracts the supported HTML tables into `data/fda/package_tables.json`; PDF and prose details are reviewed transcriptions in `pipeline/packages.json`. To review more notices, run `python3 -I pipeline/fetch_packages.py --cascade rizo-lopez-2024` and check each source before adding a product mapping.
 
 ## Data sources
 
-- FDA Major Product Recalls downstream tables and linked company notices
-- openFDA food enforcement reports (weekly)
-
-All public, no API keys.
-
-## Relate capabilities used
-
-- **Browser build** (`@relate/relate-wasm`) in a dedicated worker, with the graph persisted in **OPFS**.
-- **Bulk load from one JSON parameter**: `UNWIND $seed.recalls AS r MERGE …`, the same script in the CLI (`--fetch-params`) and the browser.
-- **Shortest path selectors**: `ANY SHORTEST (a)-[:COVERS|PART_OF|SAME_AS]-+(b)` connects two products through their cascade.
-- **Full-text search**: `SEARCH p IN (FULLTEXT INDEX … FOR $q) SCORE AS score` over product names and enforcement UPC/lot text.
-- **Subquery expressions**: `COLLECT { }`, `COUNT { }`, `EXISTS { }`; map projections; uniqueness constraints with `IF NOT EXISTS`.
-- **CLI in CI**: the scheduled Action builds the store with the `relate` CLI and fails if a query breaks.
+FDA Major Product Recalls downstream tables and linked company notices, and openFDA food enforcement reports. All public, no API keys.
 
 ## Third-party and AI tools
 
 - Runtime: Relate (`@relate/relate-wasm`, Apache-2.0). **Scan barcode** loads the [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) reader, which uses an MIT JavaScript wrapper and Apache-2.0 ZXing-C++ code. Photos are decoded in the browser. After a scan, an optional link opens the barcode’s product page on [Open Food Facts](https://world.openfoodfacts.org). The pipeline uses only the Python standard library.
 - Maps: [us-atlas](https://github.com/topojson/us-atlas) (ISC) provides geometry derived from the U.S. Census Bureau’s 2017 Cartographic Boundary Files. D3 Geo and TopoJSON Client process the geometry at build time.
-- Data: FDA.gov pages and openFDA (public, no keys). Not affiliated with FDA.
-- AI: Claude Code (Anthropic) and Codex (OpenAI) helped write the pipeline, queries and site.
+- Data: FDA.gov pages and openFDA. Not affiliated with FDA.
+- AI: Claude Code (Anthropic) and Codex (OpenAI) helped write the pipeline, queries, and site.
+- Reused code: none. All work was done during the hackathon period (first commit 2026-11-28).
 
 ## License
 

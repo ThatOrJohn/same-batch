@@ -1,6 +1,6 @@
 // Same Batch -- graph model and demo queries.
 // Verified on Relate v1.4.0 (2026-11-28) against ./graph.rl loaded by pipeline/load.cypher.
-// Run all five: pipeline/run_queries.py. Dialect and model fixes: docs/feasibility.md.
+// Run all six: pipeline/run_queries.py. Dialect and model fixes: docs/feasibility.md.
 
 // ---- Model ----------------------------------------------------------------
 // (:Cascade {id, title, hazard, root_date, root_basis, source, archived})-[:ROOTED_AT {basis}]->(:Firm {key, name, aliases})
