@@ -2,6 +2,17 @@ import { setupRecallMap, packageSummary } from "./recall-map.js";
 import { SQ } from "./site-queries.js";
 import { barcodeLookup, decodePhoto, openFoodFactsProductUrl } from "./barcode.js";
 
+const checkedTime = document.querySelector("#data-last-checked time");
+if (checkedTime?.dateTime.includes("T")) {
+  const checkedDate = new Date(checkedTime.dateTime);
+  if (!Number.isNaN(checkedDate.getTime())) {
+    checkedTime.textContent = new Intl.DateTimeFormat(undefined, {
+      year: "numeric", month: "short", day: "numeric",
+      hour: "numeric", minute: "2-digit", timeZoneName: "short",
+    }).format(checkedDate);
+  }
+}
+
 // Touch browsers can activate a bar without giving it focus.
 document.querySelector(".coverage-bars").addEventListener("click", event => {
   event.target.closest("button")?.focus();
