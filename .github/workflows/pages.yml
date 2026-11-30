@@ -1,28 +1,31 @@
 # Build the static site (site/ + pipeline data + Relate WASM) and publish it to GitHub Pages.
-# Runs on pushes to main and and is dispatched by refresh-data after every successful check (bot commits don't trigger push workflows).
+# Runs on site changes and after refresh-data completes successfully, even when the data is unchanged.
 name: pages
 
 on:
   push:
     branches: [main]
     paths: ["LICENSE", "site/**", "pipeline/**", "data/fda/distribution.json", ".github/workflows/pages.yml"]
+  workflow_run:
+    workflows: [refresh-data]
+    branches: [main]
+    types: [completed]
   workflow_dispatch:
-    inputs:
-      checked:
-        description: "Time of the last successful data check (set by refresh-data)"
-        required: false
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
 
 concurrency:
-  group: pages
+  # A failed refresh should neither deploy nor cancel a Pages build already in progress.
+  group: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' && format('pages-skipped-{0}', github.run_id) || 'pages' }}
   cancel-in-progress: true
 
 jobs:
   build:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,9 +35,23 @@ jobs:
         with:
           node-version: 22
       - run: cd site && npm ci
+      - name: Resolve last successful data check
+        id: freshness
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_CHECKED_AT: ${{ github.event.workflow_run.updated_at }}
+        run: |
+          checked=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/refresh-data.yml/runs" \
+            -f branch=main -f status=success -F per_page=100 \
+            --jq '[.workflow_runs[].updated_at] | max // empty')
+          # The completion event can reach Pages before the API lists the triggering run.
+          if [[ "$TRIGGER_CHECKED_AT" > "$checked" ]]; then
+            checked=$TRIGGER_CHECKED_AT
+          fi
+          echo "checked_at=$checked" >> "$GITHUB_OUTPUT"
       - run: site/build.sh
         env:
-          CHECKED_AT: ${{ inputs.checked }}
+          CHECKED_AT: ${{ steps.freshness.outputs.checked_at }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

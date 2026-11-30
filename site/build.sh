@@ -24,8 +24,8 @@ def stamp_html(stamp):
     label = when.strftime("%b %d, %Y" if len(stamp) == 10 else "%b %d, %Y at %H:%M UTC")
     return f'<time datetime="{stamp}">{label}</time>'
 
-# Checked: the refresh workflow passes the time of its last successful check (CHECKED_AT);
-# otherwise fall back to the last data change recorded in data/last-sync.txt.
+# Pages resolves the last successful refresh (CHECKED_AT). For local builds or a
+# repository with no successful refresh yet, use the timestamp from the data snapshot.
 checked = os.environ.get("CHECKED_AT") or Path("data/last-sync.txt").read_text().strip()
 
 # Most recent recall: the latest company announcement among the FDA cascade rows.
