@@ -17,16 +17,25 @@ INDEX = "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/maj
 UA = "same-batch-pipeline/0.1 (+https://github.com/ThatOrJohn/same-batch)"
 
 
+# fda.gov sits behind Akamai bot management, which now and then answers a CI runner with a
+# 302 to a challenge URL that returns 403. Those blocks last longer than a network blip, so
+# wait longer before retrying. A run that is still blocked fails, and the data is not marked as checked.
+BLOCKED = {403, 429, 503}
+
+
 def get_bytes(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read()
-        except Exception as e:  # network blips: retry, then fail loudly
+        except Exception as e:  # retry, then fail loudly
+            code = getattr(e, "code", None)
             if attempt == 2:
-                raise RuntimeError(f"{url}: {e}") from e
-            time.sleep(2 * (attempt + 1))
+                final = getattr(e, "url", url)
+                via = f" (redirected to {final})" if final != url else ""
+                raise RuntimeError(f"GET {url} failed{via}: {e}") from e
+            time.sleep((20, 60)[attempt] if code in BLOCKED else 2 * (attempt + 1))
 
 
 def get(url):
@@ -55,7 +64,7 @@ def main():
         open(os.path.join(CACHE, name), "w").write(html)
         manifest.append({"url": u, "file": name, "archived": "archive-it.org" in u, "bytes": len(html)})
         print(f"{len(html):>7}  {u}")
-        time.sleep(1)  # be polite to fda.gov
+        time.sleep(2)  # be polite to fda.gov (and less likely to trip its bot manager)
     json.dump({"index": INDEX, "fetched": time.strftime("%Y-%m-%d"), "pages": manifest},
               open(os.path.join(CACHE, "_manifest.json"), "w"), indent=1)
     print(f"{len(manifest)} pages")
