@@ -18,9 +18,10 @@ UA = "same-batch-pipeline/0.1 (+https://github.com/ThatOrJohn/same-batch)"
 
 
 # fda.gov sits behind Akamai bot management, which now and then answers a CI runner with a
-# 302 to a challenge URL that returns 403. Those blocks last longer than a network blip, so
+# 302 to a challenge URL that returns 403, or with a bare 401 (no page here needs a login).
+# Those blocks last longer than a network blip, so
 # wait longer before retrying. A run that is still blocked fails, and the data is not marked as checked.
-BLOCKED = {403, 429, 503}
+BLOCKED = {401, 403, 429, 503}
 
 
 def get_bytes(url):
