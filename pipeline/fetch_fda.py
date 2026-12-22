@@ -18,10 +18,16 @@ UA = "same-batch-pipeline/0.1 (+https://github.com/ThatOrJohn/same-batch)"
 
 
 # fda.gov sits behind Akamai bot management, which now and then answers a CI runner with a
-# 302 to a challenge URL that returns 403, or with a bare 401 (no page here needs a login).
+# 302 to a challenge URL that returns 403, a 302 to its "abuse-detection-apology" page (which
+# itself returns 404), or a bare 401 (no page here needs a login).
 # Those blocks last longer than a network blip, so
 # wait longer before retrying. A run that is still blocked fails, and the data is not marked as checked.
 BLOCKED = {401, 403, 429, 503}
+
+
+def is_blocked(e):
+    # A plain 404 is a missing page; a 404 on the apology page is a block.
+    return getattr(e, "code", None) in BLOCKED or "abuse-detection" in (getattr(e, "url", None) or "")
 
 
 def get_bytes(url):
@@ -31,12 +37,11 @@ def get_bytes(url):
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read()
         except Exception as e:  # retry, then fail loudly
-            code = getattr(e, "code", None)
             if attempt == 2:
                 final = getattr(e, "url", url)
                 via = f" (redirected to {final})" if final != url else ""
                 raise RuntimeError(f"GET {url} failed{via}: {e}") from e
-            time.sleep((20, 60)[attempt] if code in BLOCKED else 2 * (attempt + 1))
+            time.sleep((20, 60)[attempt] if is_blocked(e) else 2 * (attempt + 1))
 
 
 def get(url):
